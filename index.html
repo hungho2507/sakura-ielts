@@ -356,6 +356,20 @@ table.gb{border-collapse:collapse;width:100%;min-width:520px;background:var(--su
 .back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--pink-ink);font-weight:600;cursor:pointer;padding:4px 0}
 .paper{white-space:pre-wrap;line-height:1.8;padding:18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);font-size:1rem}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}
+#tedPlayer{scroll-margin-top:150px}
+.ytwrap{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1d1016;box-shadow:0 4px 0 var(--line-strong)}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tedgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tedcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.tedcard:hover{border-color:var(--pink);transform:translateY(-2px)}
+.tedcard.on{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.tedcard .th{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--pink-soft),var(--surface))}
+.tedcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+.tedcard .ck{position:absolute;top:6px;right:6px;background:var(--ok);color:#fff;border-radius:99px;padding:3px;display:flex}
+.tedcard b{font-size:.92rem;line-height:1.3}
+.tedcard .s{font-size:.8rem;color:var(--muted)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--pink-ink)}
+ol.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -604,6 +618,60 @@ const SPEAK_PHRASES = [
   {g:'Part 2', items:['I\u2019d like to talk about','What I remember most is','All in all,']}
 ];
 
+/* --- TED-Ed: official videos from the TED-Ed YouTube channel (IDs verified via YouTube oEmbed, Nov 2026) --- */
+const TED_UPLOADS='UUsooa4yRKGN_zEE8iknghZA';
+const TED_TOPICS=[['all','Tất cả'],['health','Sức khỏe'],['mind','Tâm lý & học tập'],['sci','Khoa học'],['soc','Xã hội & môi trường'],['animal','Động vật'],['hist','Lịch sử & văn hóa'],['myth','Thần thoại']];
+const TED_VIDEOS=[
+['TjPFZaMe2yw','3 tips on how to study effectively','mind','3 mẹo học hiệu quả'],
+['FWTNMzK9vG4','Why you procrastinate even when it feels bad','mind','Vì sao ta cứ trì hoãn dù thấy tệ'],
+['II5h6uJPvvs','How to get motivated even when you don’t feel like it','mind','Tạo động lực khi chẳng muốn làm gì'],
+['X7j8F16eSqs','How to make smart decisions more easily','mind','Ra quyết định thông minh dễ hơn'],
+['iNyUmbmQQZg','Is it normal to talk to yourself?','mind','Tự nói chuyện với mình có bình thường?'],
+['jLOuMXnM5wk','The best way to become good at something might surprise you','mind','Cách giỏi một việc có thể khiến bạn bất ngờ'],
+['USW8yf4L-R4','What happens to your brain without any social contact?','mind','Não ra sao khi không tiếp xúc xã hội?'],
+['Z_gV1hEqlA8','Can you "see" images in your mind? Some people can’t','mind','Bạn có “thấy” hình ảnh trong đầu không?'],
+['S3jqTWXwzJc','If you had the chance to be immortal, would you take it?','mind','Được bất tử, bạn có nhận không?'],
+['bFIVYRfyb3E','What if you experienced every human life in history?','mind','Nếu sống mọi kiếp người trong lịch sử?'],
+['jDg8DQl7ZeQ','Food expiration dates don’t mean what you think','health','Hạn sử dụng không như bạn nghĩ'],
+['g1pb2aK2we4','How stretching actually changes your muscles','health','Giãn cơ thay đổi cơ bắp thế nào'],
+['eEWa7cpiyD8','Do you really need to take 10,000 steps a day?','health','Có cần đi 10.000 bước mỗi ngày?'],
+['idrbwnWLJ7w','What staying up all night does to your brain','health','Thức trắng đêm ảnh hưởng não ra sao'],
+['BN9yqF6Um98','How long should your naps be?','health','Ngủ trưa bao lâu là vừa?'],
+['EixIyh1gshM','What actually causes high cholesterol?','health','Điều gì gây cholesterol cao?'],
+['MzzOKh6gbGg','Why is it so dangerous to step on a rusty nail?','health','Vì sao giẫm đinh gỉ lại nguy hiểm?'],
+['qwZypa0iKq8','What happens to your brain during a migraine','health','Não ra sao khi bị đau nửa đầu'],
+['o1z2DfFZBS4','How does heart transplant surgery work?','health','Ca ghép tim diễn ra thế nào?'],
+['li1kO3hg4iE','Why do we have crooked teeth when our ancestors didn’t?','health','Vì sao răng ta mọc lệch còn tổ tiên thì không?'],
+['x6DUOokXZAo','What causes dandruff, and how do you get rid of it?','health','Gàu do đâu và cách trị'],
+['iKYHf22qVdM','What happens if you don’t put your phone in airplane mode?','sci','Không bật chế độ máy bay thì sao?'],
+['p4VHMsIuPmk','How do airplanes actually fly?','sci','Máy bay bay được bằng cách nào?'],
+['ZExGV6jSuBw','Why can’t you put metal in a microwave?','sci','Vì sao không cho kim loại vào lò vi sóng?'],
+['yRwoReHd7XU','What is the rarest color in nature?','sci','Màu hiếm nhất trong tự nhiên là gì?'],
+['IdWXT391FJE','Why a sausage can do what your gloves cannot','sci','Điều xúc xích làm được mà găng tay thì không'],
+['TbcEXnNrvIA','You could have a secret twin (but not the way you think)','sci','Bạn có thể có một “song sinh bí mật”'],
+['wd18yfQqa8A','Why do we have hair in such random places?','sci','Vì sao lông tóc mọc ở những chỗ kỳ lạ?'],
+['D9N7QaIOkG8','Why is it so hard to escape poverty?','soc','Vì sao thoát nghèo lại khó?'],
+['_gTgloPR0Aw','What’s the best way to lift people out of poverty?','soc','Cách tốt nhất để giúp người thoát nghèo'],
+['WcLlpWmEpQ8','Why don’t we cover the desert with solar panels?','soc','Sao không phủ pin mặt trời lên sa mạc?'],
+['jdOjB0j329g','Why don’t we get our drinking water from the ocean?','soc','Sao không lấy nước uống từ biển?'],
+['KF6rClLH4n4','Scientists are obsessed with this lake','soc','Hồ nước khiến các nhà khoa học mê mẩn'],
+['jdrNjHPYKz4','Why do cats have vertical pupils?','animal','Vì sao mèo có con ngươi dọc?'],
+['wQ-GmWy_zmM','How smart are crows?','animal','Quạ thông minh đến mức nào?'],
+['lkdLg0Nq4SQ','Why are cockroaches so hard to kill?','animal','Vì sao gián khó diệt?'],
+['uooR4293p_4','Axolotls: The salamanders that snack on each other (but don’t die)','animal','Kỳ giông axolotl tự hồi phục'],
+['e9-l34TcV_U','6 myths about the Middle Ages that everyone believes','hist','6 lầm tưởng về thời Trung Cổ'],
+['xQ156y4TtJs','How humanity got hooked on coffee','hist','Loài người “nghiện” cà phê thế nào'],
+['7K3KdgDcdYc','How did ancient civilizations make ice cream?','hist','Người xưa làm kem ra sao?'],
+['yRK_uCMwZPY','Why is the Mona Lisa so famous?','hist','Vì sao Mona Lisa nổi tiếng?'],
+['x-qsWTPul9Y','Why do so many cultures have dragon legends?','hist','Vì sao nhiều nền văn hóa có truyền thuyết rồng?'],
+['DcdufLc3QSA','How could so many people support Hitler?','hist','Vì sao nhiều người từng ủng hộ Hitler?'],
+['zLAYGZeVTPQ','The myth of Hades and Persephone','myth','Thần thoại Hades và Persephone'],
+['zAxfrI8zHU4','The tragic myth of the Sun God’s son','myth','Bi kịch con trai Thần Mặt Trời'],
+['BV9t3Cp18Rc','The epic of Gilgamesh, the king who tried to conquer death','myth','Sử thi Gilgamesh'],
+['1vB0gFi8uow','Savitri and Satyavan: The legend of the princess who outwitted Death','myth','Nàng Savitri thắng Thần Chết'],
+['ByCTeTI3SDg','The Norse myth that inspired “The Lord of the Rings”','myth','Thần thoại Bắc Âu gợi cảm hứng cho Chúa Nhẫn']
+];
+
 /* ================= UTILITIES ================= */
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
@@ -690,7 +758,7 @@ const LEVELS = [
   {from:'7.5', to:'8.0', cefr:'C1+', name:'Về đích'}
 ];
 const DAILY_GOAL = 60;
-function defaultProg(){ return {xp:0, streak:0, lastDay:'', day:'', dayXP:0, level:null, myFormulas:[], known:{}, done:{}, cur:{}, notebook:[]}; }
+function defaultProg(){ return {xp:0, streak:0, lastDay:'', day:'', dayXP:0, level:null, myFormulas:[], known:{}, done:{}, cur:{}, notebook:[], ted:{}}; }
 const S = {
   caps:{db:null,user:null,sample:null,tts:null,dict:null},
   ready:false, online:false, contentReady:false, contentErr:false,
@@ -702,7 +770,7 @@ const S = {
   gen:[], feed:{news:[], bne:[], loaded:false},
   busy:{}, fb:{}, lastTA:null, dictState:'idle', mf:{}, tip:0,
   ui:{
-    listen:{mode:'dict', lvl:null, di:0, dIn:'', dRes:null, num:null, numIn:'', numRes:null, numN:0, numOK:0, part:1, testId:null, ans:{}, checked:false, filter:'all', script:false, playing:false},
+    listen:{mode:'dict', lvl:null, di:0, dIn:'', dRes:null, num:null, numIn:'', numRes:null, numN:0, numOK:0, part:1, testId:null, ans:{}, checked:false, filter:'all', script:false, playing:false, ted:null, tedTopic:'all', tedCC:false},
     speak:{mode:'aloud', src:'news', artId:null, speed:6, paste:'', pasting:false, part:1, qi:{1:0,2:0,3:0}, filter:'all'},
     read:{mode:'news', testId:null, ans:{}, checked:false, artId:null, showAns:{}, filter:'all'},
     write:{mode:'trans', topic:null, ti:0, tIn:'', tRes:null, pIdx:null, pAns:['','','','',''], pRes:null, pModel:null, task:'t2', promptId:null},
@@ -852,7 +920,7 @@ const viaClaude = s => S.web ? '' : s;
 
 /* ================= VOICE / DICTATION / AI ================= */
 /* --- voices: auto-pick the most natural US English voice (TED-style presenter), user can override --- */
-S.voicePref = Object.assign({name:'', rate:1, claude:'buttery'}, loadLS('sk_voice', {}));
+S.voicePref = Object.assign({name:'', rate:1, claude:'buttery', narr:true}, loadLS('sk_voice', {}));
 const saveVoicePref = () => saveLS('sk_voice', S.voicePref);
 let VOICES=[];
 function loadVoices(){ try{ VOICES=window.speechSynthesis ? (speechSynthesis.getVoices()||[]) : []; }catch(e){ VOICES=[]; } return VOICES; }
@@ -866,6 +934,18 @@ function voiceScore(v){
 }
 const rankedVoices = () => loadVoices().map(v=>({v, s:voiceScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v);
 function pickVoice(){ const r=rankedVoices(); return (S.voicePref.name && r.find(v=>v.name===S.voicePref.name)) || r[0] || null; }
+/* --- TED-Ed-style narrator: warm storyteller voice, calm pace, a breath after every sentence --- */
+const NARR_NAMES=['andrew','ava','brian','emma','christopher','guy','aria','jenny','evan','zoe','nathan','samantha','google us english'];
+function narrScore(v){ const n=((v.name||'')+' '+(v.voiceURI||'')).toLowerCase(); let s=voiceScore(v); if(s<0) return s; if(/multilingual/.test(n)) s+=6; const i=NARR_NAMES.findIndex(k=>n.includes(k)); if(i>=0) s+=Math.max(2, 14-i); return s; }
+function narrVoice(){ const all=loadVoices(); if(S.voicePref.name){ const v=all.find(x=>x.name===S.voicePref.name); if(v) return v; } return all.map(v=>({v, s:narrScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v)[0]||null; }
+const narrOn = () => S.voicePref.narr!==false;
+const NARR = {rate:.92, gap:340, turn:650};
+const ABBR_RX=/^(mr|mrs|ms|dr|st|prof|sr|jr|vs|etc|e\.g|i\.e|a\.m|p\.m|no|approx|dept|mt|ft|co|ltd)\.$/i;
+function sentences(t){
+  const w=String(t||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean), out=[]; let cur=[];
+  w.forEach((x,i)=>{ cur.push(x); const bare=x.replace(/["'”’)\]]+$/,''); const end=/[.!?…]$/.test(bare) && !ABBR_RX.test(bare) && !/^[A-Z]\.$/.test(bare); if(end || i===w.length-1){ out.push(cur.join(' ')); cur=[]; } });
+  return out.reduce((a,s)=>{ if(a.length && s.split(' ').length<3) a[a.length-1]+=' '+s; else a.push(s); return a; }, []);
+}
 const CLAUDE_VOICES=['buttery','airy','glassy','rounded'];
 function setSpeaking(on){ Voice.active=on; const b=document.getElementById('voiceStop'); if(b) b.hidden=!on; $$('[data-act="tpListen"]').forEach(x=>x.innerHTML=on?`${icon('stop',16)} Dừng nghe`:`${icon('sound',16)} Nghe mẫu`); }
 const Voice = {
@@ -877,7 +957,8 @@ const Voice = {
   async _say(input, rate=1, force){
     const ls = Array.isArray(input) ? input : [{text:String(input)}];
     const keys=[...new Set(ls.map(l=>l.voice||'_'))], multi=keys.length>1;
-    const R=Math.max(.6, Math.min(1.6, rate*(S.voicePref.rate||1)));
+    const narr=!!(force && force.narr), my=this.seq;
+    const R=Math.max(.55, Math.min(1.6, rate*(S.voicePref.rate||1)*(narr?NARR.rate:1)));
     const t=S.caps.tts;
     if(t && !(force && force.device)){
       try{
@@ -887,7 +968,8 @@ const Voice = {
     }
     if('speechSynthesis' in window){
       if(!loadVoices().length) await new Promise(r=>{ try{ speechSynthesis.onvoiceschanged=()=>r(); }catch(e){} setTimeout(r,700); });
-      const ranked=rankedVoices(), main=(force&&force.voice)||pickVoice(), others=ranked.filter(v=>v!==main);
+      const ranked=rankedVoices(), main=(force&&force.voice)||(narr?narrVoice():pickVoice()), others=ranked.filter(v=>v!==main);
+      if(narr) return this._narrate(ls, keys, multi, main, others, R, my);
       return new Promise(res=>{
         const ss=window.speechSynthesis; ss.cancel();
         ls.forEach((l,i)=>{
@@ -902,13 +984,45 @@ const Voice = {
     }
     toast('Thiết bị này chưa đọc to được. Hãy bấm "Xem lời thoại".'); return false;
   },
+  /* sentence-by-sentence on the device voice, with storyteller pauses; first chunk starts inside the click (iOS) */
+  _narrate(ls, keys, multi, main, others, R, my){
+    const chunks=[];
+    ls.forEach((l,li)=>{
+      const k=keys.indexOf(l.voice||'_'), v=(!multi || k<=0) ? main : (others[k-1]||main);
+      const pitch=(multi && k>0 && v===main) ? (k%2?.88:1.12) : 1, ss=sentences(l.text);
+      ss.forEach((s,si)=>chunks.push({text:s, v, pitch, pause: si<ss.length-1 ? NARR.gap : (li<ls.length-1 ? NARR.turn : 0)}));
+    });
+    const ss=window.speechSynthesis; try{ ss.cancel(); }catch(e){}
+    return new Promise(res=>{
+      let i=0, dog=null;
+      const next=()=>{
+        if(my!==this.seq) return res(false);
+        if(i>=chunks.length) return res(true);
+        const c=chunks[i++], u=new SpeechSynthesisUtterance(c.text); let fin=false;
+        if(c.v){ u.voice=c.v; u.lang=c.v.lang; } else u.lang='en-US';
+        u.rate=R; u.pitch=c.pitch;
+        const done=()=>{ if(fin) return; fin=true; clearTimeout(dog); if(my!==this.seq) return res(false); setTimeout(next, Math.round(c.pause/Math.max(.7,R))); };
+        u.onend=done;
+        u.onerror=e=>{ if(e && /interrupted|canceled/.test(e.error||'')){ fin=true; clearTimeout(dog); return res(false); } done(); };
+        const est=2500+c.text.split(' ').length*520/R, t0=Date.now();   /* watchdog: some browsers never fire onend */
+        dog=setTimeout(function chk(){ if(fin) return; if(ss.speaking && Date.now()-t0<est*2.5){ dog=setTimeout(chk, 800); } else done(); }, est);
+        ss.speak(u);
+      };
+      next();
+    });
+  },
   stop(){ this.seq++; setSpeaking(false); try{ S.caps.tts && S.caps.tts.stop(); }catch(e){} try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} }
 };
+const NARR_SAMPLE='Twelve thousand years ago, in a quiet river valley, a small group of people made a decision. They would stop wandering, plant seeds, and wait. It was a risky idea. But it would change everything.';
 const VOICE_SAMPLE='Today I want to share a simple idea that changed the way I learn. It starts with one small habit, repeated every single day.';
 function voiceModalHTML(){
   const r=rankedVoices().slice(0,10), cur=pickVoice(), t=S.caps.tts;
   const row=(label, sub, on, pickAct, tryAct, attrs)=>`<div class="row" style="flex-wrap:nowrap"><button class="titem ${on?'done':''}" data-act="${pickAct}" ${attrs}><span class="num">${on?icon('check',18):icon('speaker',18)}</span><span class="grow"><b>${esc(label)}</b><span class="s">${esc(sub)}</span></span></button><button class="btn soft sm" data-act="${tryAct}" ${attrs}>${icon('play',14)} Nghe thử</button></div>`;
-  return `<h2>Giọng đọc</h2><p class="muted">App tự chọn giọng tiếng Anh Mỹ tự nhiên nhất trên máy, rõ và có nhịp như diễn giả trên sân khấu kiểu TED Talk. Bấm <b>Nghe thử</b> rồi chọn giọng bạn thích.</p>
+  const nv=narrVoice();
+  return `<h2>Giọng đọc</h2><p class="muted">App tự chọn giọng tiếng Anh Mỹ tự nhiên nhất trên máy. Bấm <b>Nghe thử</b> rồi chọn giọng bạn thích.</p>
+  <div class="card flat stack" style="gap:8px"><h3>Phần Nghe: đọc kiểu kể chuyện TED-Ed</h3>
+    <div class="row">${seg('vcNarr', narrOn()?1:0, [[1,'Kể chuyện TED-Ed'],[0,'Đọc thường']])}<button class="btn soft sm" data-act="vcTryN">${icon('play',14)} Nghe thử giọng kể</button></div>
+    <p class="small muted">Giọng ấm, đọc chậm rõ, ngừng một nhịp sau mỗi câu như người kể chuyện TED-Ed. Áp dụng cho chép chính tả, số & đánh vần và đề IELTS.${(!t&&nv)?' Giọng kể đang dùng: <b>'+esc(nv.name.replace(/\s*\(.*?\)\s*/g,' ').trim())+'</b>.':''} Giọng thật của TED-Ed có ở mục <b>Nghe → TED-Ed</b>.</p></div>
   ${t?`<h3>Giọng Claude</h3><div class="list">${CLAUDE_VOICES.map((k,i)=>row(['Buttery','Airy','Glassy','Rounded'][i], ['Ấm, truyền cảm','Nhẹ, sáng','Trong, rõ','Tròn, trầm'][i], S.voicePref.claude===k, 'vcPickC', 'vcTryC', `data-k="${k}"`)).join('')}</div>`:''}
   <h3>${t?'Giọng trên thiết bị (dự phòng)':'Giọng trên thiết bị'}</h3>
   ${r.length?`<div class="list">${row('Tự động', 'Giọng Mỹ tự nhiên nhất'+(r[0]?': '+r[0].name:''), !S.voicePref.name, 'vcPick', 'vcTry', 'data-k=""')}${r.map(v=>row(v.name.replace(/\s*\(.*?\)\s*/g,' ').trim()||v.name, v.lang+(/natural|neural|premium|enhanced|cao cấp|nâng cao/i.test(v.name+' '+(v.voiceURI||''))?' · chất lượng cao':''), S.voicePref.name===v.name, 'vcPick', 'vcTry', `data-k="${esc(v.name)}"`)).join('')}</div>`:'<p class="small muted">Chưa thấy giọng tiếng Anh trên thiết bị này.</p>'}
@@ -1198,7 +1312,8 @@ function vHome(){
 function vListen(){
   const U=S.ui.listen;
   if(U.mode==='tests' && U.testId) return vLTest(U.testId);
-  const head=skillHead('Luyện Nghe','Nghe bao nhiêu lần cũng được. Chép chính tả để luyện tai, đề IELTS để quen format thi thật.', seg('lMode', U.mode, [['dict','Chép chính tả'],['nums','Số & đánh vần'],['tests','Luyện đề IELTS']]));
+  const head=skillHead('Luyện Nghe', narrOn() ? 'Giọng đọc kiểu kể chuyện TED-Ed: chậm rõ, ngừng sau mỗi câu. Muốn nghe giọng TED-Ed thật, chọn mục TED-Ed.' : 'Nghe bao nhiêu lần cũng được. Chép chính tả để luyện tai, đề IELTS để quen format thi thật.', seg('lMode', U.mode, [['dict','Chép chính tả'],['nums','Số & đánh vần'],['tests','Luyện đề IELTS'],['ted','TED-Ed']]));
+  if(U.mode==='ted') return head+vTed();
   if(U.mode==='nums') return head+vNums();
   if(U.mode==='tests') return head+vLTests();
   return head+vDict();
@@ -1215,6 +1330,32 @@ function vDict(){
     <div class="row"><button class="btn line sm" data-act="dPrev">${icon('back',16)} Câu trước</button><button class="btn line sm" data-act="dShow">Xem đáp án</button><span style="flex:1"></span>${r?`<button class="btn" data-act="dNext">Câu tiếp theo ${icon('next',16)}</button>`:`<button class="btn" data-act="dCheck">${icon('check',18)} Kiểm tra</button>`}</div>
     <div class="row">${genBtn('dGen','Thêm 10 câu mức này','dGen')}${S.busy.dGen?thinking('Claude đang soạn câu mới…'):''}</div></div>`;
 }
+/* --- TED-Ed: official animated lessons, embedded from YouTube (real TED-Ed narrators) --- */
+const tedTopic = () => S.ui.listen.tedTopic||'all';
+const tedList = topic => TED_VIDEOS.filter(v=>topic==='all'||v[2]===topic);
+const tedSt = id => ((S.prog.ted||(S.prog.ted={}))[id])||{};
+const tedSrc = (id, cc) => 'https://www.youtube-nocookie.com/embed/'+(id==='all' ? 'videoseries?list='+TED_UPLOADS+'&' : id+'?modestbranding=1&playsinline=1&')+'rel=0&hl=en&cc_lang_pref=en&cc_load_policy='+(cc?1:0);
+const ytURL = id => id==='all' ? 'https://www.youtube.com/@TEDEd/videos' : 'https://www.youtube.com/watch?v='+id;
+function tedPlayerHTML(){
+  const U=S.ui.listen, id=U.ted; if(!id) return '';
+  const v = id==='all' ? ['all','Tất cả video của kênh TED-Ed','all','Danh sách phát toàn kênh: hơn 2.000 video, không bao giờ hết. Bấm biểu tượng danh sách trong khung video để chọn.'] : TED_VIDEOS.find(x=>x[0]===id);
+  if(!v) return ''; const st=tedSt(id), one=id!=='all';
+  return `<div class="card stack" id="tedPlayer"><div class="row"><span class="tag">TED-Ed</span>${one&&st.done?'<span class="tag ok">Đã xem</span>':''}<span style="flex:1"></span>${seg('tedCC', U.tedCC?1:0, [[0,'Không phụ đề'],[1,'Phụ đề EN']])}</div>
+    <h2>${esc(v[1])}</h2><p class="muted">${esc(v[3])}</p>
+    <div class="ytwrap"><iframe src="${tedSrc(id, U.tedCC)}" title="${esc(v[1])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="small muted">Video không hiện? <a href="${ytURL(id)}" target="_blank" rel="noopener">Mở trên YouTube ↗</a></p>
+    ${one?`<details class="fold"><summary>Cách luyện nghe với video này (4 bước)</summary><ol class="small steps"><li>Xem lần 1 <b>không phụ đề</b>, chỉ đoán ý chính.</li><li>Xem lần 2 bật <b>Phụ đề EN</b>, dừng lại ở chỗ chưa nghe ra.</li><li>Chọn 2–3 câu hay, nghe lại và <b>nói đuổi theo</b> (shadowing) đúng nhịp người kể.</li><li>Viết <b>3 câu tóm tắt</b> bằng tiếng Anh vào ô bên dưới.</li></ol></details>
+    <div class="field"><label class="lb" for="tedNote">Ghi chú / tóm tắt của bạn</label><textarea class="ta" id="tedNote" style="min-height:90px" placeholder="In this video, the narrator explains…">${esc(st.note||'')}</textarea></div>`:''}
+    <div class="row">${backBtn('Đóng video','tedBack')}<span style="flex:1"></span>${one&&!st.done?`<button class="btn soft" data-act="tedDone">${icon('check',16)} Đã xem xong</button>`:''}<button class="btn" data-act="tedNext">${one?'Video tiếp theo':'Chọn 1 video'} ${icon('next',16)}</button></div></div>`;
+}
+function tedListHTML(){
+  const U=S.ui.listen, tp=tedTopic(), list=tedList(tp), nDone=TED_VIDEOS.filter(v=>tedSt(v[0]).done).length;
+  return `<div class="card stack"><p class="small muted">Video hoạt hình chính chủ của kênh TED-Ed, giọng kể thật, mỗi video khoảng 4–6 phút. Hợp với mức 6.0 trở lên; mức thấp hơn nên bật phụ đề.</p>
+    <div class="pbar"><button class="btn sm" data-act="tedRand">${icon('dice',16)} Video ngẫu nhiên</button><button class="btn line sm" data-act="tedOpen" data-id="all">${icon('play',16)} Toàn bộ kênh TED-Ed</button><span class="tag ok">Đã xem ${nDone}/${TED_VIDEOS.length}</span></div>
+    <div class="chips">${TED_TOPICS.map(([k,l])=>`<button class="chip ${k===tp?'on':''}" data-act="tedTopic" data-k="${k}">${l}</button>`).join('')}</div></div>
+  <section class="tedgrid">${list.map(v=>{ const d=tedSt(v[0]).done; return `<button class="tedcard ${v[0]===U.ted?'on':''} ${d?'done':''}" data-act="tedOpen" data-id="${v[0]}"><span class="th"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy">${d?`<span class="ck">${icon('check',14)}</span>`:''}</span><b>${esc(v[1])}</b><span class="s">${esc(v[3])}</span></button>`; }).join('')}</section>`;
+}
+function vTed(){ return tedPlayerHTML()+`<div id="tedListWrap" class="stack">${tedListHTML()}</div>`; }
 /* --- numbers & spelling drill (infinite) --- */
 const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
@@ -1709,13 +1850,22 @@ const A = {
   vcTry: el => { const n=el.dataset.k, v=n?rankedVoices().find(x=>x.name===n):rankedVoices()[0]; Voice.say(VOICE_SAMPLE, 1, {device:true, voice:v||null}); },
   vcPickC: el => { S.voicePref.claude=el.dataset.k; saveVoicePref(); $('#modal .box').innerHTML=voiceModalHTML(); SFX.ok(); },
   vcTryC: el => Voice.say(VOICE_SAMPLE, 1, {claude:el.dataset.k}),
+  vcTryN: () => Voice.say(NARR_SAMPLE, 1, {narr:true}),
+  vcNarr: el => { S.voicePref.narr=el.dataset.k==='1'; saveVoicePref(); $('#modal .box').innerHTML=voiceModalHTML(); SFX.ok(); if(S.view==='listen') render(); },
+  tedOpen: el => { const U=S.ui.listen; U.ted=el.dataset.id; Voice.stop(); SFX.ok(); render(); setTimeout(()=>{ const p=$('#tedPlayer'); if(p) p.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}); }, 40); },
+  tedBack: () => { S.ui.listen.ted=null; render(); },
+  tedTopic: el => { S.ui.listen.tedTopic=el.dataset.k; const w=$('#tedListWrap'); if(w && S.ui.listen.ted) w.innerHTML=tedListHTML(); else render(); },
+  tedCC: el => { S.ui.listen.tedCC=el.dataset.k==='1'; render(); },
+  tedRand: () => { const U=S.ui.listen, pool=tedList(tedTopic()), fresh=pool.filter(v=>!tedSt(v[0]).done && v[0]!==U.ted); const v=pick(fresh.length?fresh:pool); if(v) A.tedOpen({dataset:{id:v[0]}}); },
+  tedNext: () => { const U=S.ui.listen, pool=tedList(tedTopic()); if(!pool.length) return; const i=pool.findIndex(v=>v[0]===U.ted); for(let k=1;k<=pool.length;k++){ const v=pool[(i+k+pool.length)%pool.length]; if(!tedSt(v[0]).done && v[0]!==U.ted){ A.tedOpen({dataset:{id:v[0]}}); return; } } A.tedOpen({dataset:{id:pool[(i+1+pool.length)%pool.length][0]}}); },
+  tedDone: el => { const U=S.ui.listen, T=S.prog.ted||(S.prog.ted={}), st=T[U.ted]||(T[U.ted]={}); if(!st.done){ st.done=1; addXP(15); SFX.win(); confetti(40); toast('Thêm 1 video TED-Ed vào sổ thành tích 🌸'); } saveProg(); if(el) el.outerHTML='<span class="tag ok">Đã xem ✓</span>'; const w=$('#tedListWrap'); if(w) w.innerHTML=tedListHTML(); },
   setLevel: el => { S.prog.level=+el.dataset.i; const U=S.ui.listen; U.lvl=null; U.di=0; U.dIn=''; U.dRes=null; U.num=null; S.ui.speak.speedSet=false; saveProg(); closeModal(); SFX.win(); confetti(70); toast(`Mức của bạn: ${lvlText(lvl())}`); render(); },
   opt: el => { const sc=el.dataset.scope, i=el.dataset.i, v=el.dataset.v; if(sc==='rt') S.ui.read.ans[i]=v; $$(`[data-act="opt"][data-scope="${sc}"][data-i="${i}"]`).forEach(b=>b.classList.toggle('on', b.dataset.v===v)); },
 
   /* listening */
   lMode: el => { S.ui.listen.mode=el.dataset.k; Voice.stop(); render(); },
   dLvl: el => { const U=S.ui.listen; U.lvl=+el.dataset.i; U.di=0; U.dIn=''; U.dRes=null; render(); },
-  sayD: el => { const U=S.ui.listen, list=dictList(U.lvl??lvl()); if(list.length) Voice.say(list[U.di%list.length], +el.dataset.rate||1); },
+  sayD: el => { const U=S.ui.listen, list=dictList(U.lvl??lvl()); if(list.length) Voice.say(list[U.di%list.length], +el.dataset.rate||1, narrOpt()); },
   dCheck: () => { const U=S.ui.listen, lv=U.lvl??lvl(), list=dictList(lv), i=U.di%list.length; if(!U.dIn.trim()){ toast('Gõ câu bạn nghe được trước nhé.'); return; }
     U.dRes=diffWords(list[i], U.dIn); markDone(`D:${lv}:${i}`, Math.round(U.dRes.acc*100));
     if(U.dRes.acc>=.99){ SFX.win(); confetti(70); addXP(10); } else if(U.dRes.acc>=.7){ SFX.ok(); addXP(5); } else { SFX.no(); shake($('#dictIn')); } render(); },
@@ -1723,9 +1873,9 @@ const A = {
   dNext: () => { const U=S.ui.listen; U.di++; U.dIn=''; U.dRes=null; render(); },
   dPrev: () => { const U=S.ui.listen, n=dictList(U.lvl??lvl()).length||1; U.di=(U.di-1+n)%n; U.dIn=''; U.dRes=null; render(); },
   dGen: () => runAI('dGen', async()=>{ const lv=S.ui.listen.lvl??lvl(); const r=await askJSON(dictPrompt(lv), 'quick'); const s=arr(r.sentences).map(String).filter(x=>wordCount(x)>=4).slice(0,12); if(s.length<3) throw {code:'bad'}; await saveGen('dict',{lv, sentences:s}); toast(`Đã thêm ${s.length} câu mới vào cuối danh sách!`); SFX.ok(); }),
-  numPlay: el => { const U=S.ui.listen; if(!U.num) U.num=makeNum(U.lvl??lvl()); Voice.say(U.num.say, (+el.dataset.rate||1)*(0.95+lvl()*0.03)); },
+  numPlay: el => { const U=S.ui.listen; if(!U.num) U.num=makeNum(U.lvl??lvl()); Voice.say(U.num.say, (+el.dataset.rate||1)*(0.95+lvl()*0.03), narrOpt()); },
   numCheck: () => { const U=S.ui.listen; if(!String(U.numIn).trim()){ toast('Nhập đáp án trước nhé.'); return; } const ok=checkNum(U.num, U.numIn); U.numRes={ok}; U.numN++; if(ok){ U.numOK++; SFX.ok(); addXP(2); } else { SFX.no(); } render(); },
-  numNext: () => { const U=S.ui.listen; U.num=makeNum(U.lvl??lvl()); U.numIn=''; U.numRes=null; render(); Voice.say(U.num.say, .95+lvl()*.03); },
+  numNext: () => { const U=S.ui.listen; U.num=makeNum(U.lvl??lvl()); U.numIn=''; U.numRes=null; render(); Voice.say(U.num.say, .95+lvl()*.03, narrOpt()); },
   lPart: el => { S.ui.listen.part=+el.dataset.k; render(); },
   lFilter: el => { S.ui.listen.filter=el.dataset.k; render(); },
   lOpenTest: el => openLTest(el.dataset.id),
@@ -1733,7 +1883,7 @@ const A = {
   lRandom: () => { const list=listenList(S.ui.listen.part), todo=list.filter(t=>!isDone('L:'+t.id)); const t=pick(todo.length?todo:list); if(t) openLTest(t.id); },
   lNext: () => { const U=S.ui.listen, t=nextOf(listenList(U.part), U.testId, 'L:'); if(t) openLTest(t.id); else if(S.caps.sample){ toast('Bạn đã làm hết đề Part này! Claude đang soạn đề mới…'); U.testId=null; A.lGen(); } else toast('Bạn đã làm hết đề Part này. Bấm "Ngẫu nhiên" để làm lại nhé.'); },
   lGen: () => runAI('lGen', async()=>{ const part=S.ui.listen.part; const t=validListen(await askJSON(genListenPrompt(part)), part); if(!t) throw {code:'bad'}; await saveGen('listen', t); SFX.win(); confetti(60); toast('Đã thêm đề mới!'); openLTest(t.id); }),
-  lPlay: () => { const t=listenAll().find(x=>x.id===S.ui.listen.testId); if(t) Voice.say(lineVoices(t), +(S.ui.listen.rate||1)); },
+  lPlay: () => { const t=listenAll().find(x=>x.id===S.ui.listen.testId); if(t) Voice.say(lineVoices(t), +(S.ui.listen.rate||1), narrOpt()); },
   lRate: el => { S.ui.listen.rate=+el.dataset.k; $$('[data-act="lRate"]').forEach(b=>b.classList.toggle('on', b.dataset.k===el.dataset.k)); },
   lOpt: el => { const U=S.ui.listen, k=el.dataset.k, v=el.dataset.v; U.ans[k]=v; $$(`[data-act="lOpt"][data-k="${k}"]`).forEach(b=>b.classList.toggle('on', b.dataset.v===v)); },
   lCheck: () => { const U=S.ui.listen, t=listenAll().find(x=>x.id===U.testId); if(!t) return; Voice.stop(); U.checked=true; const tot=t.groups.reduce((s,g)=>s+g.items.length,0), s=scoreL(t);
@@ -1871,6 +2021,7 @@ document.addEventListener('input', e=>{
   if(d.draft){ S.drafts[d.draft]=t.value; saveDraftsSoon(); const wc=t.id&&document.querySelector(`[data-wc="${CSS.escape(t.id)}"]`); if(wc) wc.innerHTML=wcInner(wordCount(t.value), +d.min||250); }
   switch(t.id){
     case 'dictIn': S.ui.listen.dIn=t.value; break;
+    case 'tedNote': { const id=S.ui.listen.ted; if(id && id!=='all'){ const T=S.prog.ted||(S.prog.ted={}); (T[id]||(T[id]={})).note=t.value; saveProg(); } break; }
     case 'numIn': S.ui.listen.numIn=t.value; break;
     case 'tIn': S.ui.write.tIn=t.value; break;
     case 'vSent': S.ui.vocab.sent=t.value; break;
@@ -1887,6 +2038,8 @@ document.addEventListener('input', e=>{
   if(d.mf) S.mf[d.mf]=t.value;
 });
 document.addEventListener('change', e=>{ const t=e.target, d=t.dataset||{}; if(d.mf) S.mf[d.mf]=t.value; });
+document.addEventListener('error', e=>{ const t=e.target; if(t && t.tagName==='IMG' && t.closest && t.closest('.tedcard')) t.remove(); }, true);
+const narrOpt = () => narrOn() ? {narr:true} : undefined;
 if('speechSynthesis' in window){ try{ loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){} }
 
 /* ================= BOOT ================= */
