@@ -949,10 +949,11 @@ function sentences(t){
 const CLAUDE_VOICES=['buttery','airy','glassy','rounded'];
 function setSpeaking(on){ Voice.active=on; const b=document.getElementById('voiceStop'); if(b) b.hidden=!on; $$('[data-act="tpListen"]').forEach(x=>x.innerHTML=on?`${icon('stop',16)} Dừng nghe`:`${icon('sound',16)} Nghe mẫu`); }
 /* --- pre-recorded neural voice (audio/<key>.mp3 + audio/index.json); live TTS is only the fallback --- */
-const AUD={ base:'audio/', f:{}, kv:{}, ok:false };
+const AUD_LOCAL=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const AUD={ base:(AUD_LOCAL?'':'https://hungho2507.github.io/sakura-ielts/')+'audio/', f:{}, kv:{}, ok:false, err:false };
 function akey(v,t){ const b=new TextEncoder().encode(v+'|'+String(t).replace(/\s+/g,' ').trim()); let h1=0x811c9dc5, h2=0x050c5d1f; for(let i=0;i<b.length;i++){ const x=b[i]; h1=Math.imul(h1^x,16777619)>>>0; h2=Math.imul(h2^x,16777619)>>>0; } return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0'); }
 AUD.file=function(role,text){ if(!this.ok) return null; const v=this.kv[role]||this.kv.buttery; if(!v) return null; const k=akey(v,text), d=this.f[k]; return d ? {url:this.base+k+'.mp3', dur:d, words:String(text).split(/\s+/).filter(Boolean).length} : null; };
-async function loadAudioIndex(){ try{ const r=await fetch(AUD.base+'index.json', {cache:'no-cache'}); if(!r.ok) return; const d=await r.json(); AUD.f=d.f||{}; AUD.kv=d.kv||{}; AUD.ok=Object.keys(AUD.f).length>0; }catch(e){} }
+async function loadAudioIndex(){ try{ const r=await fetch('audio/index.json', {cache:'no-cache'}); if(!r.ok) return; const d=await r.json(); AUD.f=d.f||{}; AUD.kv=d.kv||{}; AUD.ok=Object.keys(AUD.f).length>0; }catch(e){} }
 const recOn = () => S.voicePref.rec!==false;
 const Voice = {
   active:false, seq:0,
@@ -1009,7 +1010,7 @@ const Voice = {
         const f=fs[i++];
         let pr=base; if(force && force.wpm && f.dur>0){ pr=Math.max(.5, Math.min(2, force.wpm/(f.words/(f.dur/60)))); }
         au.onended=()=>{ if(my!==this.seq) return fin(false); setTimeout(next, i<fs.length?420:0); };
-        au.onerror=()=>{ if(my===this.seq) fin(i===1?'err':false); };
+        au.onerror=()=>{ if(i===1 && !AUD_LOCAL){ AUD.err=true; AUD.ok=false; } if(my===this.seq) fin(i===1?'err':false); };
         au.src=f.url; au.defaultPlaybackRate=pr; au.playbackRate=pr;
         try{ au.preservesPitch=true; au.webkitPreservesPitch=true; au.mozPreservesPitch=true; }catch(e){}
         const p=au.play(); if(p && p.catch) p.catch(err=>{ if(my!==this.seq || over) return; if(err && err.name==='AbortError') return; if(err && err.name==='NotAllowedError'){ toast('Bấm nút nghe lần nữa nhé.'); fin(false); } else fin(i===1?'err':false); });
@@ -1057,7 +1058,7 @@ function voiceModalHTML(){
   return `<h2>Giọng đọc</h2>
   <div class="card flat stack" style="gap:8px"><h3>Giọng thu sẵn chất lượng cao</h3>
     <div class="row">${seg('vcRec', recOn()?1:0, [[1,'Bật (khuyên dùng)'],[0,'Tắt']])}${AUD.ok?`<button class="btn soft sm" data-act="vcTryR">${icon('play',14)} Nghe thử</button>`:''}</div>
-    <p class="small muted">${AUD.ok?`Giọng nữ Mỹ ấm áp, rõ ràng, đã thu sẵn ${nRec.toLocaleString('vi-VN')} đoạn: bài nghe, câu hỏi Speaking, bài đọc, đoạn văn mẫu, từ vựng và câu ví dụ. Hội thoại có thêm giọng nữ Anh và nam Mỹ. Máy nào nghe cũng giống nhau.`:'Chưa tải được giọng thu sẵn (cần mạng). App đang dùng giọng của máy.'}</p></div>
+    <p class="small muted">${AUD.ok?`Giọng nữ Mỹ ấm áp, rõ ràng, đã thu sẵn ${nRec.toLocaleString('vi-VN')} đoạn: bài nghe, câu hỏi Speaking, bài đọc, đoạn văn mẫu, từ vựng và câu ví dụ. Hội thoại có thêm giọng nữ Anh và nam Mỹ. Máy nào nghe cũng giống nhau.`:(AUD.err?'Nơi bạn mở app chặn tải bản thu, nên app đang dùng giọng dự phòng. Mở bản website để nghe giọng thu sẵn.':'Chưa tải được giọng thu sẵn (cần mạng). App đang dùng giọng của máy.')}</p></div>
   <p class="muted small">Chữ bạn tự dán vào hoặc bài Claude vừa tạo thì chưa có bản thu sẵn, nên app đọc bằng giọng dưới đây.</p>
   <div class="card flat stack" style="gap:8px"><h3>Giọng dự phòng: kể chuyện kiểu TED-Ed</h3>
     <div class="row">${seg('vcNarr', narrOn()?1:0, [[1,'Kể chuyện TED-Ed'],[0,'Đọc thường']])}<button class="btn soft sm" data-act="vcTryN">${icon('play',14)} Nghe thử giọng kể</button></div>
