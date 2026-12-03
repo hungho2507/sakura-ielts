@@ -1,6 +1,6 @@
 # Sakura IELTS
 
-App tự học IELTS 4 kỹ năng, tông hồng, chạy ngay trên trình duyệt, không cần đăng nhập.
+App tự học IELTS 4 kỹ năng, giao diện Giáng sinh, chạy ngay trên trình duyệt, không cần đăng nhập.
 
 **Mở app:** https://hungho2507.github.io/sakura-ielts/
 
