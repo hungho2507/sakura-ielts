@@ -27,4 +27,11 @@ Tiến độ được lưu trên trình duyệt của mỗi người.
 
 Giọng đọc được tạo bằng mô hình Kokoro-82M (giấy phép Apache 2.0).
 
+## Bài mới mỗi ngày
+
+- Mỗi bài mới là một bản tin trong `feed.json` (bài mới nhất đứng đầu) và có thể ghi giọng đọc riêng bằng trường `"voice"`: tên vai trong `audio/index.json` (`buttery`, `airy`…) hoặc mã giọng Kokoro, ví dụ `bm_george` (nam Anh), `bf_emma` (nữ Anh), `am_michael` (nam Mỹ), `af_heart` (nữ Mỹ). Chữ đầu `a` là giọng Mỹ, `b` là giọng Anh; chữ thứ hai `f` là nữ, `m` là nam. Kokoro chưa có giọng Úc.
+- Bài có giọng riêng hiện nhãn "Giọng Anh, nam"…; từ vựng trong bài cũng đọc bằng giọng đó. Máy không có bản thu thì đọc bằng giọng của trình duyệt cùng vùng (Anh hoặc Mỹ), trừ khi người học đã tự chọn giọng.
+- Từ vựng của bài được thêm vào chủ đề phù hợp trong `vocab.json`.
+- `tools/add_lesson.py` nhận một file bài trong `tools/lessons/` rồi tự thêm bài, thêm từ và thu giọng (Kokoro bản ONNX).
+
 Bài đọc, đề và bản tin đều là nội dung tự soạn. App chỉ lưu tiêu đề và link của Breaking News English, không chép bài gốc.
