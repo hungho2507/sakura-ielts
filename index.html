@@ -980,7 +980,18 @@ function floatBtn(){ const b=document.getElementById('voiceStop'); if(!b) return
 const AUD_LOCAL=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const AUD={ base:(AUD_LOCAL?'':'https://hungho2507.github.io/sakura-ielts/')+'audio/', f:{}, kv:{}, ok:false, err:false };
 function akey(v,t){ const b=new TextEncoder().encode(v+'|'+String(t).replace(/\s+/g,' ').trim()); let h1=0x811c9dc5, h2=0x050c5d1f; for(let i=0;i<b.length;i++){ const x=b[i]; h1=Math.imul(h1^x,16777619)>>>0; h2=Math.imul(h2^x,16777619)>>>0; } return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0'); }
-AUD.file=function(role,text){ if(!this.ok) return null; const v=this.kv[role]||this.kv.buttery; if(!v) return null; const k=akey(v,text), d=this.f[k]; return d ? {key:k, url:this.base+k+'.mp3', dur:d, words:String(text).split(/\s+/).filter(Boolean).length} : null; };
+AUD.file=function(role,text){ if(!this.ok) return null; const v=this.kv[role]||(KOKORO_RX.test(role||'')?role:null)||this.kv.buttery; if(!v) return null; const k=akey(v,text), d=this.f[k]; return d ? {key:k, url:this.base+k+'.mp3', dur:d, words:String(text).split(/\s+/).filter(Boolean).length} : null; };
+/* a lesson can name its voice: a role from audio/index.json "kv" (buttery, airy…) or a Kokoro id such as "bm_george".
+   Kokoro ids start with a = American, b = British, then f = female, m = male. */
+const KOKORO_RX=/^[ab][fm]_[a-z]+$/;
+function voiceInfo(role){ const k=(role && AUD.kv && AUD.kv[role]) || (KOKORO_RX.test(role||'')?role:'') || (role==='airy'?'bf_emma':role==='rounded'?'am_michael':'af_heart');
+  const uk=k[0]==='b', male=k[1]==='m'; return {lang:uk?'en-GB':'en-US', vi:(uk?'Anh':'Mỹ')+(male?', nam':', nữ')}; }
+/* device-voice fallback: keep the lesson's accent (British lesson → en-GB voice) unless the user picked a voice by hand */
+function accentVoice(role, def, force){
+  if(!role || (force && force.voice) || S.voicePref.name) return def;
+  const lg=voiceInfo(role).lang.toLowerCase(), ok=v=>v && String(v.lang||'').replace('_','-').toLowerCase().startsWith(lg);
+  if(ok(def)) return def; return rankedVoices().find(ok) || def;
+}
 async function loadAudioIndex(){ try{ const r=await fetch('audio/index.json', {cache:'no-cache'}); if(!r.ok) return; const d=await r.json(); AUD.f=d.f||{}; AUD.kv=d.kv||{}; AUD.tm=d.tm||{}; AUD.ok=Object.keys(AUD.f).length>0; }catch(e){} }
 const recOn = () => S.voicePref.rec!==false;
 const Voice = {
@@ -1013,8 +1024,8 @@ const Voice = {
         const ss=window.speechSynthesis; ss.cancel();
         ls.forEach((l,i)=>{
           const u=new SpeechSynthesisUtterance(l.text), k=keys.indexOf(l.voice||'_');
-          const v = (!multi || k<=0) ? main : (others[k-1]||main);
-          if(v){ u.voice=v; u.lang=v.lang; } else u.lang='en-US';
+          const v0 = (!multi || k<=0) ? main : (others[k-1]||main), v=accentVoice(l.voice, v0, force);
+          if(v){ u.voice=v; u.lang=v.lang; } else u.lang=l.voice?voiceInfo(l.voice).lang:'en-US';
           u.rate=R; u.pitch = (multi && k>0 && v===main) ? (k%2?.86:1.14) : 1;
           if(i===ls.length-1){ u.onend=()=>res(true); u.onerror=()=>res(false); }
           ss.speak(u);
@@ -1051,7 +1062,7 @@ const Voice = {
   _narrate(ls, keys, multi, main, others, R, my){
     const chunks=[];
     ls.forEach((l,li)=>{
-      const k=keys.indexOf(l.voice||'_'), v=(!multi || k<=0) ? main : (others[k-1]||main);
+      const k=keys.indexOf(l.voice||'_'), v0=(!multi || k<=0) ? main : (others[k-1]||main), v=accentVoice(l.voice, v0, null);
       const pitch=(multi && k>0 && v===main) ? (k%2?.88:1.12) : 1, ss=sentences(l.text);
       ss.forEach((s,si)=>chunks.push({text:s, v, pitch, pause: si<ss.length-1 ? NARR.gap : (li<ls.length-1 ? NARR.turn : 0)}));
     });
@@ -1636,7 +1647,7 @@ const WPM=[70,85,100,115,130,145,160,175,190,210];
 const spdLabel = s => s<=3?'chậm, để làm quen' : s<=5?'hơi chậm' : s<=7?'tốc độ nói chuyện bình thường' : s===8?'hơi nhanh' : 'nhanh như phát thanh viên';
 function normArt(a, kind){
   const gl=arr(a.gl||a.glossary).map(g=>Array.isArray(g)?g:[g.w,g.vi]), qs=arr(a.qs).map(q=>Array.isArray(q)?q:[q.q,q.a]);
-  return {id:(kind==='news'?'n_':'')+(a.id||hsh(a.title)), title:String(a.title||''), text:String(a.text||''), lv:a.lv??a.level, kind:kind||a.kind||'article', date:a.date||'', gl, qs, src:a.src||a.source||null};
+  return {id:(kind==='news'?'n_':'')+(a.id||hsh(a.title)), title:String(a.title||''), text:String(a.text||''), lv:a.lv??a.level, kind:kind||a.kind||'article', date:a.date||'', gl, qs, src:a.src||a.source||null, voice:(typeof a.voice==='string'?a.voice:'')};
 }
 function allArticles(){
   const news=S.feed.news.map(a=>normArt(a,'news'));
@@ -1646,6 +1657,8 @@ function allArticles(){
   return {news, built, gen, mine, all:news.concat(built, gen, mine)};
 }
 const findArt = id => allArticles().all.find(a=>a.id===id);
+const artLines = a => [a.voice ? {text:a.text, voice:a.voice} : {text:a.text}];
+const voiceTag = a => a.voice ? `<span class="tag plain">${icon('play',13)} Giọng ${voiceInfo(a.voice).vi}</span>` : '';
 const kindVi = k => ({news:'Bản tin', story:'Truyện ngắn', article:'Bài báo', paste:'Bài của tôi'})[k]||'Bài đọc';
 function vSpeak(){
   const U=S.ui.speak;
@@ -1672,11 +1685,11 @@ function vAloudPick(){
 function vTP(a){
   const U=S.ui.speak, sp=U.speed; let k=0;
   const paras=a.text.split(/\n+/).filter(p=>p.trim()).map(p=>'<p>'+p.trim().split(/\s+/).map(w=>`<span class="w" data-act="tpJump" data-i="${k++}">${esc(w)}</span>`).join(' ')+'</p>').join('');
-  return `<div class="card stack">${backBtn('Chọn bài khác','tpBack')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}<span class="tag plain">${wordCount(a.text)} từ</span>${isDone('RA:'+a.id)?'<span class="tag ok">Đã đọc</span>':''}</div><h1>${esc(a.title)}</h1>
+  return `<div class="card stack">${backBtn('Chọn bài khác','tpBack')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}<span class="tag plain">${wordCount(a.text)} từ</span>${voiceTag(a)}${isDone('RA:'+a.id)?'<span class="tag ok">Đã đọc</span>':''}</div><h1>${esc(a.title)}</h1>
     <div class="speed"><div class="lbl"><span>Tốc độ chữ chạy: <b id="spdV">${sp}</b>/10</span><span id="spdW">≈${WPM[sp-1]} từ/phút · ${spdLabel(sp)}</span></div><input type="range" id="spd" min="1" max="10" step="1" value="${sp}" aria-label="Tốc độ chữ chạy"></div>
     <div class="row"><button class="btn" id="tpPlay" data-act="tpPlay">${icon('play',18)} Bắt đầu</button><button class="btn line" data-act="tpReset">${icon('refresh',16)} Từ đầu</button>${S.caps.dict?`<button class="btn soft mic" data-act="tpMic">${icon('mic',16)} Đọc & chấm</button>`:''}</div>
     <p class="small muted">Đọc to theo chữ được tô màu. Chạm vào một từ để nhảy tới đó.${S.caps.dict?' Bấm "Đọc & chấm" để Claude nghe và đếm số từ bạn đọc đúng.':''}</p>
-    ${(Player.prep('tp:'+a.id, [{text:a.text}], {wpm:WPM[sp-1]}), playerHTML('tp:'+a.id, 'Nghe mẫu: chữ chạy theo giọng đọc', 'Bấm ⏸ để dừng lại đọc theo, bấm ▶ để nghe tiếp từ chỗ đó. Chạm vào một từ để nghe từ chỗ ấy. Giọng đọc đi theo tốc độ bạn chọn ở trên.'))}</div>
+    ${(Player.prep('tp:'+a.id, artLines(a), {wpm:WPM[sp-1]}), playerHTML('tp:'+a.id, 'Nghe mẫu: chữ chạy theo giọng đọc', 'Bấm ⏸ để dừng lại đọc theo, bấm ▶ để nghe tiếp từ chỗ đó. Chạm vào một từ để nghe từ chỗ ấy. Giọng đọc đi theo tốc độ bạn chọn ở trên.'))}</div>
   <div class="tp" id="tp" data-art="${esc(a.id)}">${paras}</div><div id="tpRes"></div>`;
 }
 const TP={ timer:null, i:0, cur:-1, words:[], running:false, artId:null, heard:'',
@@ -1765,12 +1778,12 @@ function vRead(){
 }
 function vArticle(a){
   const U=S.ui.read;
-  return `<div class="card stack">${backBtn('Danh sách bài','rBackArt')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}${a.date?`<span class="tag plain">${esc(a.date)}</span>`:''}<span class="tag plain">${wordCount(a.text)} từ</span></div><h1>${esc(a.title)}</h1>
+  return `<div class="card stack">${backBtn('Danh sách bài','rBackArt')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}${a.date?`<span class="tag plain">${esc(a.date)}</span>`:''}<span class="tag plain">${wordCount(a.text)} từ</span>${voiceTag(a)}</div><h1>${esc(a.title)}</h1>
     ${a.kind==='news'?`<p class="src-note">Bản tin do Claude viết lại bằng tiếng Anh dễ đọc, dựa trên tin thật.${a.src&&a.src.url?` Nguồn: <a class="ext" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.title||a.src.url)}</a>`:''}</p>`:''}
-    ${(Player.prep('art:'+a.id, [{text:a.text}], {rate:1}), playerHTML('art:'+a.id, 'Nghe cả bài'))}
+    ${(Player.prep('art:'+a.id, artLines(a), {rate:1}), playerHTML('art:'+a.id, 'Nghe cả bài'))}
     <div class="row"><button class="btn" data-act="rReadAloud" data-id="${esc(a.id)}">${icon('mic',16)} Luyện đọc to bài này</button></div></div>
   <div class="card"><div class="passage">${a.text.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
-  ${a.gl.length?`<div class="card stack"><h3>Từ vựng trong bài</h3><div class="chips">${a.gl.map(g=>`<button class="chip" data-act="say" data-text="${esc(g[0])}">${esc(g[0])} · <span class="muted">${esc(g[1])}</span></button>`).join('')}</div></div>`:''}
+  ${a.gl.length?`<div class="card stack"><h3>Từ vựng trong bài</h3><div class="chips">${a.gl.map(g=>`<button class="chip" data-act="say" data-text="${esc(g[0])}"${a.voice?` data-voice="${esc(a.voice)}"`:''}>${esc(g[0])} · <span class="muted">${esc(g[1])}</span></button>`).join('')}</div></div>`:''}
   ${a.qs.length?`<div class="card stack"><h3>Câu hỏi đọc hiểu</h3>${a.qs.map((q,i)=>`<div class="q"><span class="qn">${i+1}. ${esc(q[0])}</span>${U.showAns[a.id+i]?`<p class="why">${esc(q[1])}</p>`:`<div><button class="btn line sm" data-act="rShowAns" data-k="${esc(a.id+i)}">Xem đáp án</button></div>`}</div>`).join('')}</div>`:''}`;
 }
 function vRTest(t){
@@ -2023,7 +2036,7 @@ const A = {
   goMode: el => { const v=el.dataset.view; if(S.ui[v]) S.ui[v].mode=el.dataset.mode; go(v); },
   toggleSound: () => { S.sound=!S.sound; saveLS('sk_sound', S.sound); updateTop(); if(S.sound) SFX.ok(); },
   mochi: () => { S.tip=(S.tip+1)%MOCHI_TIPS.length; const b=$('#bubble'); if(b){ b.textContent=MOCHI_TIPS[S.tip]; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } mochiJoy(); },
-  say: el => Voice.say(el.dataset.text, +el.dataset.rate||1),
+  say: el => Voice.say(el.dataset.voice ? [{text:el.dataset.text, voice:el.dataset.voice}] : el.dataset.text, +el.dataset.rate||1),
   stopVoice: () => { const b=$('#voiceStop'), m=b&&b.dataset.mode; if(m==='pause') Player.pause(); else if(m==='resume') Player.play(); else Voice.stop(); floatBtn(); },
   mic: el => { const d=S.caps.dict; if(!d) return; if(S.dictState==='listening'){ d.stop().catch(()=>{}); return; } dictSink=null; dictTarget=el.dataset.target;
     d.start().catch(e=>{ if(e&&e.code==='not_granted'){ S.caps.dict=null; toast('Micro đã bị tắt. Bạn gõ phím nhé.'); render(); } }); },
@@ -2087,7 +2100,7 @@ const A = {
   tpBack: () => { TP.stop(); if(S.caps.dict && S.dictState==='listening') S.caps.dict.stop().catch(()=>{}); S.ui.speak.artId=null; render(true); },
   tpPlay: () => { if(TP.running) TP.pause(); else { if(Player.playing) Player.pause(); TP.play(); } },
   tpReset: () => { TP.stop(); TP.i=0; TP.cur=-1; TP.repaint(); TP.btn(); const b=$('#tp'); if(b) b.scrollTop=0; },
-  tpListen: () => { if(Voice.active){ Voice.stop(); return; } const a=findArt(TP.artId); if(a) Voice.say(a.text, Math.max(.7, Math.min(1.5, WPM[S.ui.speak.speed-1]/150)), {wpm:WPM[S.ui.speak.speed-1]}); },
+  tpListen: () => { if(Voice.active){ Voice.stop(); return; } const a=findArt(TP.artId); if(a) Voice.say(a.voice ? artLines(a) : a.text, Math.max(.7, Math.min(1.5, WPM[S.ui.speak.speed-1]/150)), {wpm:WPM[S.ui.speak.speed-1]}); },
   tpMic: () => { const d=S.caps.dict; if(!d) return; if(S.dictState==='listening'){ d.stop().catch(()=>{}); return; } TP.heard=''; dictSink=txt=>{ TP.heard+=' '+txt; };
     d.start().catch(e=>{ dictSink=null; if(e&&e.code==='not_granted'){ S.caps.dict=null; toast('Micro đã bị tắt.'); render(); } }); if(!TP.running) TP.play(); },
   tpJump: el => { const i=+el.dataset.i; if(Player.owner==='tp:'+TP.artId && (Player.playing || Player.t>0.05)){ Player.seek(Player.timeOfWord(i)); TP.follow(i); } else { TP.jump(i); if(Player.owner==='tp:'+TP.artId) Player.t=Player.timeOfWord(i); } },

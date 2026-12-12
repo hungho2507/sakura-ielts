@@ -1,0 +1,122 @@
+{
+  "article": {
+    "id": "20261211-oxford-word-of-the-year-slopaganda",
+    "date": "2026-12-11",
+    "lv": 2,
+    "title": "Oxford Chooses 'Slopaganda' as Its Word of the Year",
+    "voice": "bm_george",
+    "bne": "https://breakingnewsenglish.com/2612/261203-slopaganda.html",
+    "src": {
+      "title": "NationalWorld",
+      "url": "https://www.nationalworld.com/news/slopaganda-meaning-oxford-word-of-the-year-2026-ai-9384856"
+    },
+    "text": "Oxford University Press, the publisher of the Oxford English Dictionary, has chosen \"slopaganda\" as its Word of the Year for 2026. The new word blends two others. \"Slop\" is a popular name for low-quality content made by artificial intelligence, and \"propaganda\" is information that is used to push people towards a particular opinion.\n\nSo what exactly is slopaganda? It describes content that is made with generative AI and shared widely online, especially on social media, in order to influence what people think. Not every piece of AI content counts. A badly made video is just slop. It only becomes slopaganda when it is trying to change people's opinions, often by playing on their emotions.\n\nAccording to Oxford, use of the word rose by 1,300 per cent over the past twelve months. Its language experts made the choice after studying language data, holding a public vote and looking at what people were saying online. The other words on the shortlist were \"doomerism\", \"microdrama\" and \"post-literate\". A microdrama is a series with very short episodes, usually filmed for mobile phones.\n\nCasper Grathwohl, the president of Oxford Languages, said that we are \"drowning in a sea of online content\" that wants our attention. He explained that much of this content is created by AI to manipulate people's feelings and shape their opinions. The choice follows \"rage bait\" in 2025 and \"brain rot\" in 2024, which shows how strongly online life is changing the English language. Meanwhile, the Cambridge Dictionary chose a very different word for 2026: \"human\".",
+    "gl": [
+      [
+        "blend",
+        "pha trộn, ghép lại"
+      ],
+      [
+        "low-quality",
+        "kém chất lượng"
+      ],
+      [
+        "propaganda",
+        "sự tuyên truyền"
+      ],
+      [
+        "generative AI",
+        "AI tạo sinh"
+      ],
+      [
+        "influence",
+        "gây ảnh hưởng, tác động"
+      ],
+      [
+        "play on someone's emotions",
+        "đánh vào cảm xúc của ai đó"
+      ],
+      [
+        "shortlist",
+        "danh sách rút gọn, vòng chung kết"
+      ],
+      [
+        "manipulate",
+        "thao túng"
+      ]
+    ],
+    "qs": [
+      [
+        "Which two words does \"slopaganda\" combine?",
+        "\"Slop\" and \"propaganda\"."
+      ],
+      [
+        "When does AI content become slopaganda, and not just slop?",
+        "When it is trying to change people's opinions, often by playing on their emotions."
+      ],
+      [
+        "How did Oxford choose the word?",
+        "Its experts studied language data, held a public vote and looked at what people were saying online."
+      ]
+    ]
+  },
+  "vocab_topic": "Media & News",
+  "vocab": [
+    [
+      "blend",
+      "v",
+      "pha trộn, ghép lại",
+      "The new word blends two older words into one.",
+      2
+    ],
+    [
+      "low-quality",
+      "adj",
+      "kém chất lượng",
+      "The internet is full of low-quality content made in seconds.",
+      1
+    ],
+    [
+      "propaganda",
+      "n",
+      "sự tuyên truyền",
+      "During the war, both sides used propaganda to win public support.",
+      2
+    ],
+    [
+      "generative AI",
+      "n",
+      "AI tạo sinh",
+      "Generative AI can write essays and create images in a few seconds.",
+      2
+    ],
+    [
+      "influence",
+      "v",
+      "gây ảnh hưởng, tác động",
+      "Advertising can strongly influence what children want to buy.",
+      1
+    ],
+    [
+      "play on someone's emotions",
+      "phr v",
+      "đánh vào cảm xúc của ai đó",
+      "Fake news often plays on people's emotions, such as fear and anger.",
+      3
+    ],
+    [
+      "shortlist",
+      "n",
+      "danh sách rút gọn, vòng chung kết",
+      "Three candidates are on the shortlist for the job.",
+      2
+    ],
+    [
+      "public vote",
+      "n",
+      "cuộc bình chọn công khai",
+      "The winner of the competition was chosen by a public vote.",
+      2
+    ]
+  ]
+}
