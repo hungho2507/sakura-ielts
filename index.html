@@ -395,6 +395,8 @@ ol.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 .pat-ex .icon-btn{flex:none;width:36px;height:36px}
 .pat-en{font-size:1.02rem;line-height:1.5}
 mark.hw{background:transparent;color:var(--pink-ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+/* room under the page so the floating Dừng / Nghe tiếp button never covers the last buttons */
+body.float-on #main::after{content:"";display:block;height:88px}
 </style>
 </head>
 <body>
@@ -983,7 +985,7 @@ function setSpeaking(on){ Voice.active=on; floatBtn(); }
 function floatBtn(){ const b=document.getElementById('voiceStop'); if(!b) return;
   const P=(typeof Player!=='undefined')?Player:null, here=P && P.owner && document.querySelector('.aplayer[data-owner="'+CSS.escape(P.owner)+'"]');
   const mode = (P && P.playing && P.my===Voice.seq) ? 'pause' : (here && !Voice.active && P.t>0.05 && P.t<P.total-0.15) ? 'resume' : Voice.active ? 'stop' : '';
-  b.hidden=!mode; if(!mode) return; if(b.dataset.mode===mode) return; b.dataset.mode=mode;
+  b.hidden=!mode; document.body.classList.toggle('float-on', !!mode); if(!mode) return; if(b.dataset.mode===mode) return; b.dataset.mode=mode;
   b.innerHTML = mode==='pause' ? `${icon('pause',18)} Tạm dừng` : mode==='resume' ? `${icon('play',18)} Nghe tiếp` : `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg> Dừng đọc`; }
 /* --- pre-recorded neural voice (audio/<key>.mp3 + audio/index.json); live TTS is only the fallback --- */
 const AUD_LOCAL=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
