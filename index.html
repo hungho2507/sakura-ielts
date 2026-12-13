@@ -386,6 +386,15 @@ ol.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,var(--pink) 0 18px,var(--surface) 18px 26px,var(--ok) 26px 44px,var(--surface) 44px 52px);opacity:.85}
 .hero{position:relative;overflow:hidden}
 .lklbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-ink)}
+.pat{display:grid;gap:6px;padding:12px 14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
+.pat-h{display:flex;align-items:flex-start;gap:10px}
+.pat-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font-weight:800;font-size:.85rem}
+.pat-f{font-size:1.02rem;line-height:1.4;color:var(--pink-ink)}
+.pat-vi{margin-left:36px}
+.pat-ex{display:flex;align-items:flex-start;gap:8px;margin-left:28px;padding:8px 10px;border-radius:14px;background:var(--bg2)}
+.pat-ex .icon-btn{flex:none;width:36px;height:36px}
+.pat-en{font-size:1.02rem;line-height:1.5}
+mark.hw{background:transparent;color:var(--pink-ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -793,7 +802,7 @@ const S = {
     speak:{mode:'aloud', src:'news', artId:null, speed:6, paste:'', pasting:false, part:1, qi:{1:0,2:0,3:0}, filter:'all'},
     read:{mode:'news', testId:null, ans:{}, checked:false, artId:null, showAns:{}, filter:'all'},
     write:{mode:'trans', topic:null, ti:0, tIn:'', tRes:null, pIdx:null, pAns:['','','','',''], pRes:null, pModel:null, task:'t2', promptId:null},
-    vocab:{topic:null, vi:0, flipped:false, mode:'card', quiz:null, sent:'', sRes:null},
+    vocab:{topic:null, vi:0, flipped:false, mode:'card', quiz:null, sent:'', sRes:null, pat:0},
     formulas:{tab:'t1', chip:'all', q:''}
   }
 };
@@ -1257,7 +1266,7 @@ const wcBar = (txt, min, id) => `<div class="wcbar" data-wc="${id}">${wcInner(wo
 /* ================= DATA LOADING ================= */
 const C = {vocab:[], trans:[], speak:{p1:[],p2:[]}, listen:{dict:[],tests:[]}, read:{tests:[],articles:[]}, write:{t2:[],para:[]}};
 async function loadContent(){
-  const files=[['nums','nums.json'],['vocab','vocab.json'],['trans','translate.json'],['speak','speaking.json'],['listen','listening.json'],['read','reading.json'],['write','writing.json']];
+  const files=[['nums','nums.json'],['usage','usage.json'],['vocab','vocab.json'],['trans','translate.json'],['speak','speaking.json'],['listen','listening.json'],['read','reading.json'],['write','writing.json']];
   const res=await Promise.all(files.map(([k,f])=>fetch(f).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>[k,d]).catch(()=>[k,null])));
   let bad=0; res.forEach(([k,d])=>{ if(d) C[k]=d; else bad++; });
   S.contentReady=true; S.contentErr=bad===files.length; render();
@@ -1466,7 +1475,7 @@ const SKILLS=[
   ['speak','mic','Nói','Speaking','Đọc to với chữ chạy, đề Part 1–3, Claude nhận xét.','#1E6B45'],
   ['read','read','Đọc','Reading','Bản tin mới mỗi ngày, truyện ngắn, đề IELTS Reading.','#D4A017'],
   ['write','pen','Viết','Writing','Dịch Việt → Anh, viết đoạn 5 câu, đề Task 1 & 2.','#3B7DC4'],
-  ['vocab','cards','Từ vựng','Vocabulary','54 chủ đề, đặt câu và được sửa lỗi ngay.','#2E8B57'],
+  ['vocab','cards','Từ vựng','Vocabulary','54 chủ đề, mẫu câu thông dụng cho từng từ, tự đặt câu.','#2E8B57'],
   ['formulas','sigma','Công thức','Formulas','Khung câu Writing Task 1 & Task 2.','#8E1420']
 ];
 const tiles = () => `<div class="grid3">${SKILLS.map(([k,ic,vi,en,d,col])=>`<a class="tile" href="#${k}" data-act="nav" data-view="${k}"><span class="blob" style="background:${col}">${icon(ic,24)}</span><span class="en">${en}</span><h3>${vi}</h3><p class="small muted">${d}</p></a>`).join('')}</div>`;
@@ -1945,20 +1954,25 @@ const tierFocus = () => lvl()<=1?1:lvl()<=3?2:3;
 function vocabList(ti){ const T=C.vocab[ti]; if(!T) return []; const f=tierFocus(); const all=arr(T.w).concat(genOf('vocab').filter(g=>g.data.topic===T.t).flatMap(g=>arr(g.data.words))); return all.map((w,i)=>({w,i})).sort((a,b)=>Math.abs((a.w[4]||2)-f)-Math.abs((b.w[4]||2)-f)||a.i-b.i).map(x=>x.w); }
 function vVocab(){
   const U=S.ui.vocab;
-  if(U.topic==null) return skillHead('Từ vựng',`${C.vocab.length} chủ đề hay gặp trong IELTS. Mỗi từ có câu ví dụ thực tế, và bạn tự đặt câu để ${S.web?'kiểm tra':'Claude sửa lỗi'}.`)+notebookHTML()+
+  if(U.topic==null) return skillHead('Từ vựng',`${C.vocab.length} chủ đề hay gặp trong IELTS. Mỗi từ có 2 mẫu câu thông dụng kèm câu ví dụ đời thường, rồi bạn tự đặt câu theo mẫu để ${S.web?'kiểm tra':'Claude sửa lỗi'}.`)+notebookHTML()+
     `<div class="topics">${C.vocab.map((T,i)=>{ const l=vocabList(i), k=l.filter(w=>S.prog.known[w[0]]).length; return `<button class="topic" data-act="vTopic" data-i="${i}"><b>${esc(T.t)}</b><span class="small muted">${k}/${l.length} từ đã nhớ</span><div class="bar ok"><i style="width:${l.length?k/l.length*100:0}%"></i></div></button>`; }).join('')}</div>`;
   const T=C.vocab[U.topic], list=vocabList(U.topic), known=list.filter(w=>S.prog.known[w[0]]).length;
   let body;
   if(U.mode==='card'){
-    const w=list[U.vi%list.length], r=U.sRes;
+    const w=list[U.vi%list.length], r=U.sRes, pats=usageOf(w), pi=(U.pat||0)%Math.max(1,pats.length);
     body=`<div class="card stack"><div class="row"><span class="tag">Thẻ ${U.vi%list.length+1}/${list.length}</span><span class="tag plain">${TIER[(w[4]||2)-1]}</span>${S.prog.known[w[0]]?'<span class="tag ok">Đã nhớ</span>':''}<span style="flex:1"></span><button class="btn soft sm" data-act="say" data-text="${esc(w[0])}">${icon('sound',16)} Nghe từ</button></div>
       <div class="flash ${U.flipped?'flip':''}" data-act="flip" role="button" tabindex="0" aria-label="Lật thẻ"><div class="inner"><div class="face front"><div><div class="word">${esc(w[0])}</div><div class="muted">(${esc(w[1])})</div><p class="small muted" style="margin-top:14px">Chạm để lật thẻ</p></div></div><div class="face back"><div class="stack" style="gap:10px"><div class="word">${esc(w[2])}</div><p style="font-style:italic">${esc(w[3])}</p></div></div></div></div>
       <div class="fix"><span class="small muted">Câu ví dụ thực tế</span><span>${esc(w[3])}</span><div><button class="btn soft sm" data-act="say" data-text="${esc(w[3])}">${icon('sound',15)} Nghe câu</button></div></div>
       <div class="row" style="justify-content:center"><button class="btn line" data-act="vNo">Chưa nhớ</button><button class="btn ok" data-act="vYes">${icon('check',18)} Đã nhớ</button></div></div>
-    <div class="card stack"><h3>Đặt một câu với "${esc(w[0])}"</h3><p class="small muted">Viết câu của riêng bạn. Claude sẽ kiểm tra ngữ pháp, chính tả và cách dùng từ.</p>
-      <textarea class="ta" id="vSent" style="min-height:80px" aria-label="Câu của bạn" placeholder="Viết câu có dùng từ ${esc(w[0])}…" spellcheck="false">${esc(U.sent)}</textarea>
+    ${pats.length?`<div class="card stack"><h3>Cách đặt câu với "${esc(w[0])}"</h3><p class="small muted">${pats.length} mẫu câu người bản xứ hay dùng nhất. Bấm ${icon('sound',14)} để nghe, đọc to theo, rồi tự đặt câu theo mẫu ở ô bên dưới.</p>
+      ${pats.map((p,i)=>`<div class="pat"><div class="pat-h"><span class="pat-n">${i+1}</span><b class="pat-f">${esc(p[0])}</b></div>${p[1]?`<p class="small muted pat-vi">${esc(p[1])}</p>`:''}
+        <div class="pat-ex"><button class="icon-btn" data-act="say" data-text="${esc(p[2])}" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">${icon('sound',18)}</button><div><div class="pat-en">${hlWord(p[2], w[0])}</div>${p[3]?`<div class="small muted">${esc(p[3])}</div>`:''}</div></div></div>`).join('')}</div>`:''}
+    <div class="card stack"><h3>Đến lượt bạn: đặt câu với "${esc(w[0])}"</h3>
+      ${pats.length?`<div class="row" style="gap:6px"><span class="small muted">Theo mẫu:</span>${pats.map((p,i)=>`<button class="chip ${i===pi?'on':''}" data-act="vPat" data-k="${i}">${i+1}. ${esc(p[0])}</button>`).join('')}</div>`:''}
+      <p class="small muted">Viết một câu về cuộc sống của chính bạn. ${S.caps.sample?'Claude sẽ kiểm tra ngữ pháp, chính tả và xem bạn dùng đúng mẫu chưa.':'App sẽ kiểm tra cách viết và xem bạn dùng đúng mẫu chưa.'}</p>
+      <textarea class="ta" id="vSent" style="min-height:80px" aria-label="Câu của bạn" placeholder="${pats.length?esc('Mẫu: '+pats[pi][0]+' …'):'Viết câu có dùng từ '+esc(w[0])+'…'}" spellcheck="false">${esc(U.sent)}</textarea>
       <div class="row" style="justify-content:flex-end"><button class="btn" data-act="vCheck" ${S.busy.vCheck?'disabled':''}>${icon('check',18)} Kiểm tra câu</button></div>
-      ${S.busy.vCheck?thinking('Claude đang kiểm tra…'):''}${r?(r.local?`<div class="fb"><ul class="clean">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:checkHTML(r)):''}</div>`;
+      ${S.busy.vCheck?thinking('Claude đang kiểm tra…'):''}${r?(r.local?`<div class="fb"><ul class="clean">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${r.model?`<p class="small" style="margin-top:8px"><b>So sánh với câu mẫu:</b> ${hlWord(r.model, w[0])}</p>`:''}</div>`:checkHTML(r)):''}</div>`;
   } else {
     if(!U.quiz || U.quiz.topic!==U.topic) U.quiz=makeQuiz(U.topic); const Q=U.quiz, q=Q.qs[Q.i];
     body = Q.i>=Q.qs.length ? `<div class="card stack" style="text-align:center"><h2>Xong rồi! ${Q.score}/${Q.qs.length} câu đúng</h2><p class="muted">${Q.score===Q.qs.length?'Tuyệt đối luôn!':'Ôn lại thẻ chưa nhớ rồi làm lại nhé.'}</p><div><button class="btn" data-act="vRestart">${icon('refresh',18)} Làm lại</button></div></div>`
@@ -1970,14 +1984,29 @@ function vVocab(){
     <div class="row">${seg('vMode', U.mode, [['card','Thẻ lật & đặt câu'],['quiz','Trắc nghiệm']])}<span style="flex:1"></span>${genBtn('vGen','Thêm 8 từ mới','vGen')}</div>${S.busy.vGen?thinking('Claude đang chọn từ mới…'):''}</div>${body}`;
 }
 function makeQuiz(ti){ const list=vocabList(ti); const all=C.vocab.flatMap(t=>t.w.map(w=>w[2])); return {topic:ti, i:0, score:0, picked:null, qs:shuffle(list).slice(0,10).map(w=>{ const wrong=shuffle(all.filter(x=>x!==w[2])).slice(0,3); const opts=shuffle([w[2],...wrong]); return {w:w[0], ex:w[3], opts, a:opts.indexOf(w[2])}; })}; }
-function localSentCheck(word, s){
+/* two common sentence patterns per word: usage.json (built-in words) or the 6th field of words Claude adds */
+function usageOf(w){ const u=(C.usage||{})[String(w[0]).toLowerCase()] || (Array.isArray(w[5])?w[5]:[]); return arr(u).filter(p=>Array.isArray(p) && p.length>=3); }
+const STOPW=new Set(['a','an','the','to','of','in','on','at','for','and','or','be','is','are','your','my','his','her','their','our','someone','someone\'s','something','with','from','by','as','it','this','that']);
+function hlWord(sent, word){
+  const toks=String(word).toLowerCase().replace(/[^a-z' -]/g,' ').split(/[\s-]+/).filter(x=>x.length>=3 && !STOPW.has(x));
+  const stems=toks.map(x=>x.slice(0, Math.max(3, x.length-(x.length>5?2:1))));
+  return esc(sent).replace(/[A-Za-z][A-Za-z'’-]*/g, m=>{ const l=m.toLowerCase(); return stems.some(st=>l.startsWith(st)) ? `<mark class="hw">${m}</mark>` : m; });
+}
+function patternHint(pat, s){
+  if(!pat) return null;
+  const toks=[...new Set(String(pat[0]).toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-z']+/).filter(x=>x.length>=3 && !STOPW.has(x) && !['clause','place','country','amount','number','price','time','person','v-ing'].includes(x)))];
+  if(!toks.length) return null; const t=norm(s), hit=toks.filter(x=>t.includes(x.slice(0, Math.max(3, x.length-2))));
+  return hit.length*2>=toks.length ? null : `Câu chưa theo mẫu "${pat[0]}". Thử dùng: ${toks.slice(0,4).join(', ')}.`;
+}
+function localSentCheck(word, s, pat){
   const notes=[]; const t=s.trim(); const stem=norm(word).split(' ')[0].slice(0,Math.max(4,norm(word).split(' ')[0].length-2));
   if(!norm(t).includes(stem)) notes.push(`Câu chưa có từ "${word}".`);
   if(wordCount(t)<5) notes.push('Câu hơi ngắn, thử viết dài hơn (ít nhất 6–8 từ).');
   if(t && t[0]!==t[0].toUpperCase()) notes.push('Viết hoa chữ cái đầu câu.');
   if(t && !/[.!?]$/.test(t)) notes.push('Kết thúc câu bằng dấu chấm.');
-  if(!notes.length) notes.push('Câu đúng hình thức (viết hoa, dấu chấm, có dùng từ).'+viaClaude(' Mở app trong Claude để được kiểm tra ngữ pháp chi tiết.'));
-  return {local:true, notes};
+  const ph=patternHint(pat, t); if(ph) notes.push(ph);
+  if(!notes.length) notes.push('Câu đúng hình thức (viết hoa, dấu chấm, có dùng từ'+(pat?', theo mẫu':'')+').'+viaClaude(' Mở app trong Claude để được kiểm tra ngữ pháp chi tiết.'));
+  return {local:true, notes, model:pat?pat[2]:''};
 }
 
 /* ================= FORMULAS ================= */
@@ -2013,12 +2042,13 @@ Chấm câu dịch: đúng nghĩa, ngữ pháp, chính tả, tự nhiên. Câu k
 Trả về DUY NHẤT JSON hợp lệ (không markdown): {"score":8,"ok":true,"corrected":"câu của học viên đã sửa lỗi, giữ ý của học viên","notes":["tối đa 3 góp ý, mỗi góp ý 1 câu ngắn, dễ hiểu, tiếng Việt"],"alt":"một cách dịch tự nhiên khác"}`;
 const transGenPrompt = T => `Soạn 5 câu tiếng Việt thông dụng MỚI cho chủ đề "${T.t}" (đời sống hoặc dùng được trong IELTS), kèm bản dịch tiếng Anh tự nhiên và độ khó 1–3. ${lvlCtx()} Không trùng: ${arr(T.s).map(x=>x[0]).join(' | ')}.
 Trả về DUY NHẤT JSON hợp lệ: {"items":[["câu tiếng Việt","English sentence",2]]}`;
-const sentPrompt = (word, mean, s) => `Bạn là giáo viên tiếng Anh thân thiện. ${lvlCtx()} Học viên đặt câu với từ "${word}" (nghĩa: ${mean}):
+const sentPrompt = (word, mean, s, pat) => `Bạn là giáo viên tiếng Anh thân thiện. ${lvlCtx()} Học viên đặt câu với từ "${word}" (nghĩa: ${mean})${pat?` theo mẫu câu "${pat[0]}" (${pat[1]})`:''}:
 "${s}"
-Kiểm tra ngữ pháp, chính tả, và việc dùng từ "${word}" đúng nghĩa, tự nhiên.
+Kiểm tra ngữ pháp, chính tả, việc dùng từ "${word}" đúng nghĩa, tự nhiên${pat?', và câu có theo đúng mẫu không (nếu chưa, chỉ ra cách sửa cho đúng mẫu)':''}.
 Trả về DUY NHẤT JSON hợp lệ (không markdown): {"ok":true,"usesWord":true,"corrected":"câu đã sửa (giữ nguyên nếu đã đúng)","notes":["tối đa 3 góp ý, mỗi góp ý 1 câu ngắn, dễ hiểu, tiếng Việt"],"better":"một câu tự nhiên hơn ở mức ${L().to} (bỏ trống nếu không cần)"}`;
 const vocabGenPrompt = (topic, have) => `Chọn 8 từ hoặc cụm từ tiếng Anh MỚI, hữu ích cho IELTS, chủ đề "${topic}", phù hợp mức ${L().cefr}. Không trùng: ${have.join(', ')}.
-Trả về DUY NHẤT JSON hợp lệ: {"words":[["word","n/v/adj/adv/phr v/idiom","nghĩa tiếng Việt ngắn","một câu ví dụ thực tế, tự nhiên",2]]} (số cuối: 1 = B1, 2 = B2, 3 = C1).`;
+Mỗi từ kèm 2 mẫu câu thông dụng nhất (cụm từ hay đi kèm hoặc cấu trúc câu người bản xứ hay dùng), mỗi mẫu có câu ví dụ đời thường ngắn (8–14 từ).
+Trả về DUY NHẤT JSON hợp lệ: {"words":[["word","n/v/adj/adv/phr v/idiom","nghĩa tiếng Việt ngắn","một câu ví dụ thực tế, tự nhiên",2,[["mẫu câu, ví dụ: reduce + N / be + adj + to + V","giải thích ngắn tiếng Việt","câu ví dụ tiếng Anh theo mẫu","nghĩa tiếng Việt của câu"],["mẫu 2","…","…","…"]]]]} (số thứ 5: 1 = B1, 2 = B2, 3 = C1).`;
 const paraModelPrompt = q => `Viết đoạn văn mẫu 5 câu ở band ${L().to} trả lời câu hỏi: "${q}". Cấu trúc: 1) câu mở đầu paraphrase câu hỏi + nêu quan điểm, 2) giải thích 1, 3) giải thích 2 hoặc hệ quả, 4) ví dụ cụ thể, 5) câu kết. Trả về DUY NHẤT JSON hợp lệ: {"model":["câu 1","câu 2","câu 3","câu 4","câu 5"]}`;
 
 /* ================= OPENERS ================= */
@@ -2178,12 +2208,14 @@ const A = {
   vTopic: el => { const U=S.ui.vocab; U.topic=+el.dataset.i; U.vi=0; U.flipped=false; U.quiz=null; U.sent=''; U.sRes=null; U.mode='card'; if(S.view!=='vocab') go('vocab'); else render(true); },
   vBack: () => { S.ui.vocab.topic=null; render(true); },
   vMode: el => { const U=S.ui.vocab; U.mode=el.dataset.k; U.quiz=null; render(); },
+  vPat: el => { const U=S.ui.vocab; U.pat=+el.dataset.k; U.sRes=null; render(); const t=$('#vSent'); if(t) t.focus(); },
   flip: el => { const U=S.ui.vocab; U.flipped=!U.flipped; el.classList.toggle('flip', U.flipped); },
-  vYes: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length]; if(!S.prog.known[w[0]]){ S.prog.known[w[0]]=1; addXP(2); } else SFX.ok(); U.vi++; U.flipped=false; U.sent=''; U.sRes=null; render(); },
-  vNo: () => { const U=S.ui.vocab; U.vi++; U.flipped=false; U.sent=''; U.sRes=null; render(); },
+  vYes: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length]; if(!S.prog.known[w[0]]){ S.prog.known[w[0]]=1; addXP(2); } else SFX.ok(); U.vi++; U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
+  vNo: () => { const U=S.ui.vocab; U.vi++; U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
   vCheck: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length], s=U.sent.trim(); if(!s){ toast('Viết một câu trước nhé.'); return; }
-    if(!S.caps.sample){ U.sRes=localSentCheck(w[0], s); render(); return; }
-    runAI('vCheck', async()=>{ const r=await askJSON(sentPrompt(w[0], w[2], s), 'quick'); U.sRes=r; if(r.ok && r.usesWord!==false){ addXP(5); SFX.ok(); } else SFX.no(); }); },
+    if(!S.caps.sample){ const ps=usageOf(w); U.sRes=localSentCheck(w[0], s, ps[(U.pat||0)%Math.max(1,ps.length)]); render(); return; }
+    const pats=usageOf(w), pat=pats[(U.pat||0)%Math.max(1,pats.length)];
+    runAI('vCheck', async()=>{ const r=await askJSON(sentPrompt(w[0], w[2], s, pat), 'quick'); U.sRes=r; if(r.ok && r.usesWord!==false){ addXP(5); SFX.ok(); } else SFX.no(); }); },
   vGen: () => runAI('vGen', async()=>{ const ti=S.ui.vocab.topic, T=C.vocab[ti], have=vocabList(ti).map(w=>w[0]); const r=await askJSON(vocabGenPrompt(T.t, have), 'quick');
     const words=arr(r.words).filter(x=>Array.isArray(x)&&x.length>=4&&!have.includes(String(x[0]))).map(x=>[String(x[0]),String(x[1]),String(x[2]),String(x[3]),Math.max(1,Math.min(3,+x[4]||2))]); if(words.length<3) throw {code:'bad'};
     await saveGen('vocab',{topic:T.t, words}); toast(`Đã thêm ${words.length} từ mới!`); SFX.ok(); }),

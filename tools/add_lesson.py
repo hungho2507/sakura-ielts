@@ -4,6 +4,7 @@ Cách chạy:  python -I tools/add_lesson.py . tools/lessons/YYYY-MM-DD.json TH�
 Cần: pip install kokoro-onnx soundfile, ffmpeg, và hai file kokoro-v1.0.onnx + voices-v1.0.bin
 (bản phát hành "model-files-v1.0" của kokoro-onnx).
 Chạy lại nhiều lần vẫn an toàn: đoạn đã thu, bài đã có, từ đã có đều được bỏ qua.
+Mỗi từ mới cần 2 mẫu câu thông dụng trong trường "use" của file bài (xem usage.json).
 """
 import sys, os, re, json, subprocess, tempfile
 def akey(v, t):
@@ -80,6 +81,20 @@ def clip(text, role, timings=False):
 clip(A['text'], A['voice'], timings=True)
 for g in A['gl']: clip(g[0], A['voice'])
 for w in L['vocab']: clip(w[0], 'buttery'); clip(w[3], 'buttery')
+
+# usage.json: 2 common sentence patterns for every new word, lesson field "use":
+#   {"word": [["pattern", "giải thích tiếng Việt", "example sentence", "nghĩa câu ví dụ"], [...]]}
+up = os.path.join(REPO, 'usage.json')
+U = json.load(open(up, encoding='utf-8')) if os.path.exists(up) else {}
+missing = [w[0] for w in L['vocab'] if w[0].lower() not in U and w[0].lower() not in {k.lower() for k in (L.get('use') or {})}]
+if missing: print('THIẾU mẫu câu cho:', ', '.join(missing))
+for w, pats in (L.get('use') or {}).items():
+    if w.lower() not in U and pats: U[w.lower()] = [list(p)[:4] for p in pats]
+for w in L['vocab']:
+    for p in U.get(w[0].lower(), []): clip(p[2], 'buttery')
+items = sorted(U.items())
+utxt = '{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in items) + '\n}'
+json.loads(utxt); open(up, 'w', encoding='utf-8').write(utxt)
 json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # feed.json: newest article first, same one-field-per-line layout as the file

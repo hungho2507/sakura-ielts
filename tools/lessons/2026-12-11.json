@@ -118,5 +118,119 @@
    "The winner of the competition was chosen by a public vote.",
    2
   ]
- ]
+ ],
+ "use": {
+  "blend": [
+   [
+    "blend + A + with + B",
+    "trộn / pha A với B",
+    "Blend the bananas with milk to make a smoothie.",
+    "Xay chuối với sữa để làm sinh tố."
+   ],
+   [
+    "blend + N + into one",
+    "ghép … thành một",
+    "The new word blends two older words into one.",
+    "Từ mới ghép hai từ cũ thành một."
+   ]
+  ],
+  "low-quality": [
+   [
+    "low-quality + products / content",
+    "sản phẩm / nội dung kém chất lượng",
+    "Cheap shops often sell low-quality products.",
+    "Các cửa hàng giá rẻ thường bán sản phẩm kém chất lượng."
+   ],
+   [
+    "be full of low-quality + N",
+    "đầy những … kém chất lượng",
+    "The internet is full of low-quality videos.",
+    "Mạng internet đầy những video kém chất lượng."
+   ]
+  ],
+  "propaganda": [
+   [
+    "use propaganda to + V",
+    "dùng tuyên truyền để…",
+    "Both sides used propaganda to win public support.",
+    "Cả hai bên đều dùng tuyên truyền để giành ủng hộ."
+   ],
+   [
+    "a piece of propaganda",
+    "một mẩu tuyên truyền",
+    "The film was just a piece of propaganda.",
+    "Bộ phim chỉ là một sản phẩm tuyên truyền."
+   ]
+  ],
+  "generative AI": [
+   [
+    "use generative AI to + V",
+    "dùng AI tạo sinh để…",
+    "Many students use generative AI to check their writing.",
+    "Nhiều học sinh dùng AI tạo sinh để kiểm tra bài viết."
+   ],
+   [
+    "generative AI + can + V",
+    "AI tạo sinh có thể…",
+    "Generative AI can create pictures in a few seconds.",
+    "AI tạo sinh có thể tạo ảnh trong vài giây."
+   ]
+  ],
+  "influence": [
+   [
+    "influence + someone's decision / opinion",
+    "ảnh hưởng đến quyết định / ý kiến của ai",
+    "Advertising can influence people's decisions.",
+    "Quảng cáo có thể ảnh hưởng đến quyết định của mọi người."
+   ],
+   [
+    "be influenced by + N",
+    "bị ảnh hưởng bởi…",
+    "Teenagers are easily influenced by their friends.",
+    "Thanh thiếu niên dễ bị bạn bè ảnh hưởng."
+   ]
+  ],
+  "play on someone's emotions": [
+   [
+    "play on people's fears / emotions",
+    "đánh vào nỗi sợ / cảm xúc của người ta",
+    "Some adverts play on people's fears to sell products.",
+    "Một số quảng cáo đánh vào nỗi sợ để bán hàng."
+   ],
+   [
+    "try to play on + someone's emotions",
+    "cố đánh vào cảm xúc của ai",
+    "The speaker tried to play on the audience's emotions.",
+    "Diễn giả cố đánh vào cảm xúc của khán giả."
+   ]
+  ],
+  "shortlist": [
+   [
+    "be on the shortlist for + N",
+    "lọt vào danh sách rút gọn cho…",
+    "Three candidates are on the shortlist for the job.",
+    "Ba ứng viên lọt vào vòng cuối cho vị trí này."
+   ],
+   [
+    "make the shortlist",
+    "lọt vào danh sách chung kết",
+    "Her novel made the shortlist for a major prize.",
+    "Tiểu thuyết của cô ấy lọt vào danh sách chung kết một giải lớn."
+   ]
+  ],
+  "public vote": [
+   [
+    "be chosen by (a) public vote",
+    "được chọn qua bình chọn công khai",
+    "The winner was chosen by public vote.",
+    "Người thắng được chọn qua bình chọn của công chúng."
+   ],
+   [
+    "hold a public vote",
+    "tổ chức bình chọn công khai",
+    "The city held a public vote on the new park design.",
+    "Thành phố tổ chức bình chọn công khai cho thiết kế công viên mới."
+   ]
+  ]
+ }
 }

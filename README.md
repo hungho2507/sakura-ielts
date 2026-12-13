@@ -23,15 +23,20 @@ Tiến độ được lưu trên trình duyệt của mỗi người.
 - `vocab.json`, `translate.json`, `speaking.json`, `listening.json`, `reading.json`, `writing.json`: ngân hàng bài học.
 - `feed.json`: bản tin và danh sách Breaking News English.
 - `nums.json`: 144 câu luyện nghe số và đánh vần.
+- `usage.json`: 2 mẫu câu thông dụng cho mỗi từ vựng.
 - `audio/`: bản thu MP3 và `audio/index.json` (mục lục). Tên file là mã băm của giọng + câu chữ, nên đổi chữ trong bài thì cần thu lại câu đó.
 
 Giọng đọc được tạo bằng mô hình Kokoro-82M (giấy phép Apache 2.0).
 
 ## Bài mới mỗi ngày
 
-- Mỗi bài mới là một bản tin trong `feed.json` (bài mới nhất đứng đầu) và có thể ghi giọng đọc riêng bằng trường `"voice"`: tên vai trong `audio/index.json` (`buttery`, `airy`…) hoặc mã giọng Kokoro, ví dụ `bm_george` (nam Anh), `bf_emma` (nữ Anh), `am_michael` (nam Mỹ), `af_heart` (nữ Mỹ). Chữ đầu `a` là giọng Mỹ, `b` là giọng Anh; chữ thứ hai `f` là nữ, `m` là nam. Kokoro chưa có giọng Úc.
-- Bài có giọng riêng hiện nhãn "Giọng Anh, nam"…; từ vựng trong bài cũng đọc bằng giọng đó. Máy không có bản thu thì đọc bằng giọng của trình duyệt cùng vùng (Anh hoặc Mỹ), trừ khi người học đã tự chọn giọng.
-- Từ vựng của bài được thêm vào chủ đề phù hợp trong `vocab.json`.
-- `tools/add_lesson.py` nhận một file bài trong `tools/lessons/` rồi tự thêm bài, thêm từ và thu giọng (Kokoro bản ONNX).
+- Mỗi bài mới là một bản tin trong `feed.json` (bài mới nhất đứng đầu). Bài luôn đọc bằng **giọng số 1** (`"voice": "buttery"`, nữ Mỹ af_heart), giống hệt các bài cũ. Xem `CLAUDE.md`.
+- Từ vựng của bài được thêm vào chủ đề phù hợp trong `vocab.json`. Mỗi từ có 2 mẫu câu thông dụng trong `usage.json`.
+- `tools/add_lesson.py` nhận một file bài trong `tools/lessons/`, rồi tự thêm bài, thêm từ, thêm mẫu câu và thu giọng (Kokoro bản ONNX).
+
+## Từ vựng: cách đặt câu
+
+- `usage.json`: mỗi từ có 2 mẫu câu người bản xứ hay dùng nhất. Mỗi mẫu gồm: công thức, giải thích tiếng Việt, câu ví dụ đời thường (có bản thu giọng số 1) và nghĩa tiếng Việt.
+- Thẻ từ vựng hiện 2 mẫu này, rồi cho người học tự đặt câu theo mẫu. App kiểm tra câu đó (trong Claude thì Claude chấm).
 
 Bài đọc, đề và bản tin đều là nội dung tự soạn. App chỉ lưu tiêu đề và link của Breaking News English, không chép bài gốc.
