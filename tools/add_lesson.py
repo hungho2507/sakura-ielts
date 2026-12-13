@@ -1,4 +1,4 @@
-"""Thêm một bài học mới cho Sakura IELTS: bài vào feed.json, từ mới vào vocab.json, giọng đọc Kokoro (MP3) + audio/index.json.
+"""Thêm một bài học mới cho Sakura IELTS (luôn đọc bằng giọng số 1 = vai "buttery", nữ Mỹ af_heart, giống các bài cũ): bài vào feed.json, từ mới vào vocab.json, giọng đọc Kokoro (MP3) + audio/index.json.
 
 Cách chạy:  python -I tools/add_lesson.py . tools/lessons/YYYY-MM-DD.json THƯ_MỤC_MÔ_HÌNH
 Cần: pip install kokoro-onnx soundfile, ffmpeg, và hai file kokoro-v1.0.onnx + voices-v1.0.bin
@@ -20,6 +20,7 @@ from kokoro_onnx import Kokoro
 REPO, LESSON, MODELS = sys.argv[1:4]
 L = json.load(open(LESSON, encoding='utf-8'))
 A = L['article']
+A['voice'] = 'buttery'   # người dùng muốn mọi bài mới dùng đúng giọng của các bài cũ (giọng số 1, nữ Mỹ af_heart)
 kok = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))
 idx_path = os.path.join(REPO, 'audio', 'index.json')
 idx = json.load(open(idx_path, encoding='utf-8'))
@@ -38,8 +39,13 @@ def sentences(t):  # same split as sentences() in index.html
     return res
 
 def role_voice(role): return idx['kv'].get(role, role)
-def synth(text, voice):
-    s, sr = kok.create(text, voice=voice, speed=1.0, lang='en-gb' if voice[0] == 'b' else 'en-us')
+LET = {'A':'ay','B':'bee','C':'see','D':'dee','E':'ee','F':'eff','G':'jee','H':'aitch','I':'eye','J':'jay','K':'kay','L':'el','M':'em','N':'en','O':'oh','P':'pee','Q':'cue','R':'are','S':'ess','T':'tee','U':'you','V':'vee','W':'double you','X':'ex','Y':'why','Z':'zed'}
+def speakable(t):  # same clean-up as the original recordings
+    t = re.sub(r'\b[A-Z](?:(?:, |-| )[A-Z])+\b', lambda m: re.sub(r'\b([A-Z])\b', lambda x: LET[x.group(1)], m.group(0)), t)
+    return t.replace('£', '').replace('&', ' and ')
+def synth(text, voice, word=False):
+    # same pace as the old lessons: 0.92 for sentences, 0.9 for single words
+    s, sr = kok.create(speakable(text), voice=voice, speed=0.9 if word else 0.92, lang='en-gb' if voice[0] == 'b' else 'en-us')
     return np.asarray(s, dtype=np.float32), sr
 
 def write_mp3(samples, sr, key):
@@ -55,15 +61,18 @@ def clip(text, role, timings=False):
     v = role_voice(role); key = akey(v, text)
     if key in idx['f'] and os.path.exists(os.path.join(REPO, 'audio', key + '.mp3')): return key
     if timings:
-        parts, rows, t = [], [], 0.0; gap = 0.34
-        for j, s in enumerate(sentences(text)):
-            a, sr = synth(s, v); d = len(a) / sr
-            rows.append([round(t, 3), len(s.split(' ')), round(d, 3)]); parts.append(a); t += d
-            if j < len(sentences(text)) - 1:
+        parts, rows, t = [], [], 0.0
+        pars = [p for p in re.split(r'\n+', text) if p.strip()]
+        for pi, par in enumerate(pars):
+            ss = sentences(par)
+            for j, x in enumerate(ss):
+                a, sr = synth(x, v); d = len(a) / sr
+                rows.append([round(t, 3), len(x.split(' ')), round(d, 3)]); parts.append(a); t += d
+                gap = 0.32 if j < len(ss) - 1 else (0.6 if pi < len(pars) - 1 else 0.12)
                 parts.append(np.zeros(int(sr * gap), dtype=np.float32)); t += gap
-        samples = np.concatenate(parts); idx['tm'][key] = rows
+        samples = np.concatenate(parts); idx.setdefault('tm', {})[key] = rows
     else:
-        samples, sr = synth(text, v)
+        samples, sr = synth(text, v, word=len(text.split()) <= 3)
     idx['f'][key] = write_mp3(samples, sr, key); made.append((key, role, text[:50]))
     return key
 
