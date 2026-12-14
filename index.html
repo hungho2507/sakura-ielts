@@ -397,6 +397,65 @@ ol.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 mark.hw{background:transparent;color:var(--pink-ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 /* room under the page so the floating Dừng / Nghe tiếp button never covers the last buttons */
 body.float-on #main::after{content:"";display:block;height:88px}
+/* ---------- layout fixes: grids never grow wider than the screen ---------- */
+.stack>*, main>*, .read-ws>*{min-width:0}
+.read-ws{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:900px){.read-ws{grid-template-columns:minmax(0,1fr)}}
+h1,h2,h3,.tp,.passage,p{overflow-wrap:break-word}
+/* teleprompter: text first, controls below; full-screen parts hidden until needed */
+.tpwrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.tpfbar,.tpfctl{display:none}
+.aloud-end{display:none;margin-top:14px}
+/* ---------- phones: less chrome, more content ---------- */
+@media (max-width:760px){
+  .aloud-top{display:none} .aloud-end{display:flex} .arthead .src-note{font-size:.78rem;line-height:1.4;margin:0}
+  .arthead .pc-hide, .arthead .aplayer .pllbl{display:none} .arthead{gap:10px}
+  .topbar{position:relative;padding:6px 10px;gap:6px}
+  .brand{font-size:1.02rem;gap:6px} .brand svg{width:24px;height:24px}
+  .top-right{flex-wrap:nowrap;gap:5px}
+  .icon-btn{width:34px;height:34px;border-radius:10px}
+  .role-chip{padding:4px 9px;font-size:.74rem}
+  .pill{padding:3px 8px;font-size:.76rem} .pill.xp{display:none}
+  .tabs{padding:3px 2px calc(3px + env(safe-area-inset-bottom))}
+  .tab{padding:4px 1px;font-size:.66rem;line-height:1.15;white-space:nowrap;gap:1px}
+  .tab svg{width:20px;height:20px}
+  main{padding:6px 10px 74px!important}
+  main.stack, main{gap:10px}
+  .card{padding:14px;border-radius:18px}
+  h1{font-size:1.32rem} h2{font-size:1.12rem}
+  .skillhead{gap:8px;padding:12px 14px}
+  .skillhead>p.muted{display:none}
+  .skillhead .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .skillhead .seg::-webkit-scrollbar{display:none}
+  .skillhead .seg button{white-space:nowrap;padding:7px 11px}
+  body.inner .skillhead{display:none}
+  .aplayer{padding:8px 10px;gap:4px 8px}
+  .aplayer .pllbl{font-size:.8rem}
+  .aplayer .plhint{display:none}
+  .aplayer .plbtn{width:46px;height:46px}
+  .aplayer .plskip{width:38px;height:38px}
+  .aplayer .plmid{flex:1 1 120px}
+  .tphead{gap:6px}
+  .tp{height:min(58svh,520px);padding:14px 16px 40svh;font-size:1.22rem;line-height:1.85;border-radius:18px}
+  .voice-stop{bottom:70px}
+  .toast{bottom:74px}
+}
+/* ---------- full-screen reading (teleprompter) ---------- */
+body.tpfocus{overflow:hidden}
+body.tpfocus .topbar, body.tpfocus .tabs, body.tpfocus .tphead, body.tpfocus .tpctl, body.tpfocus #tpRes, body.tpfocus .voice-stop, body.tpfocus #ambient{display:none!important}
+body.tpfocus .tpwrap{position:fixed;inset:0;z-index:96;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}
+body.tpfocus .tpfbar{display:flex;align-items:center;gap:8px;min-height:40px}
+.tpft{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 1rem var(--display)}
+.tpspd{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem}
+.tpspd .icon-btn{font-size:1.2rem;font-weight:800}
+body.tpfocus .tp{flex:1;height:auto;min-height:0;font-size:clamp(1.35rem,5.4vw,2rem);line-height:1.9;padding:10px 16px 45vh;border-radius:18px}
+body.tpfocus .aplayer{flex:none}
+body.tpfocus .aplayer .pllbl, body.tpfocus .aplayer .plhint{display:none}
+body.tpfocus .tpfctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (min-width:761px){ body.tpfocus .tpwrap{padding-left:max(10px,calc(50vw - 460px));padding-right:max(10px,calc(50vw - 460px))} }
+.chip{max-width:100%;white-space:normal;text-align:left;height:auto;overflow-wrap:anywhere}
+.chip .muted{white-space:normal}
+@media (max-width:359px){ .brand span{display:none} .top-right{gap:4px} .icon-btn{width:32px;height:32px} }
 </style>
 </head>
 <body>
@@ -738,6 +797,8 @@ const ICON = {
   cards:'<rect x="3" y="6" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   pause:'<rect x="7" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   rew10:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.8v4.6h4.6"/><text x="12.4" y="15.2" font-size="6.6" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none">10</text>',
   fwd10:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.8v4.6h-4.6"/><text x="11.6" y="15.2" font-size="6.6" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none">10</text>',
   flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.4-5.2 3.6-8.4.4 1.9 1.4 3 2.6 3.6-.2-3.1 1-5.8 3.3-7.1-.3 3.3 1.9 5.2 3 7.2.8 1.4 1 2.6 1 4.4C19 18.4 16 21 12 21z"/>',
@@ -984,7 +1045,8 @@ function setSpeaking(on){ Voice.active=on; floatBtn(); }
 /* floating button: "Dừng đọc" for short clips; for the seekable player it toggles Tạm dừng / Nghe tiếp so you never have to scroll back up */
 function floatBtn(){ const b=document.getElementById('voiceStop'); if(!b) return;
   const P=(typeof Player!=='undefined')?Player:null, here=P && P.owner && document.querySelector('.aplayer[data-owner="'+CSS.escape(P.owner)+'"]');
-  const mode = (P && P.playing && P.my===Voice.seq) ? 'pause' : (here && !Voice.active && P.t>0.05 && P.t<P.total-0.15) ? 'resume' : Voice.active ? 'stop' : '';
+  const focus=document.body.classList.contains('tpfocus');
+  const mode = focus ? '' : (P && P.playing && P.my===Voice.seq) ? 'pause' : (here && !Voice.active && P.t>0.05 && P.t<P.total-0.15) ? 'resume' : Voice.active ? 'stop' : '';
   b.hidden=!mode; document.body.classList.toggle('float-on', !!mode); if(!mode) return; if(b.dataset.mode===mode) return; b.dataset.mode=mode;
   b.innerHTML = mode==='pause' ? `${icon('pause',18)} Tạm dừng` : mode==='resume' ? `${icon('play',18)} Nghe tiếp` : `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg> Dừng đọc`; }
 /* --- pre-recorded neural voice (audio/<key>.mp3 + audio/index.json); live TTS is only the fallback --- */
@@ -1443,6 +1505,22 @@ function playerHTML(owner, label, hint){
   </div>`;
 }
 
+/* ---- full-screen reading for the teleprompter (phones): text fills the screen, controls at the bottom ---- */
+const isPhone = () => matchMedia('(max-width:760px)').matches;
+function tpFocus(on){
+  const was=document.body.classList.contains('tpfocus'); on = on==null ? !was : !!on; if(on===was) return;
+  document.body.classList.toggle('tpfocus', on);
+  try{ if(on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+       if(!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  if(TP.words.length && TP.cur>=0) setTimeout(()=>TP.scroll(TP.words[TP.cur], true), 60);
+  floatBtn();
+}
+function setTpSpeed(v){
+  v=Math.max(1, Math.min(10, v|0)); S.ui.speak.speed=v; S.ui.speak.speedSet=true;
+  if(Player.owner==='tp:'+TP.artId){ Player.opts.wpm=WPM[v-1]; Player.applyRate(); }
+  $$('.spdV').forEach(x=>x.textContent=v); const w=$('#spdW'); if(w) w.textContent=`≈${WPM[v-1]} từ/phút · ${spdLabel(v)}`; const r=$('#spd'); if(r && +r.value!==v) r.value=v;
+}
+
 /* ================= ROUTER ================= */
 const VIEWS=['home','listen','speak','read','write','vocab','formulas'];
 const readHash = () => { const h=(location.hash||'').slice(1); return VIEWS.includes(h)?h:'home'; };
@@ -1468,7 +1546,7 @@ function render(top){
   $('#main').innerHTML=`<div class="view">${h}</div>`; afterRender();
   if(top) window.scrollTo({top:0, behavior:RM?'auto':'smooth'});
 }
-function afterRender(){ if(Timer.id) Timer.tick(); if($('#tp')) TP.mount(); if(Player.owner && $('.aplayer') && (Player.playing || Player.t>0.05) && /^tp:/.test(Player.owner)) TP.follow(Player.wordAt(Player.t)); floatBtn(); }
+function afterRender(){ document.body.classList.toggle('inner', !!document.querySelector('main .back')); if(!$('#tpwrap') && document.body.classList.contains('tpfocus')) tpFocus(false); if(Timer.id) Timer.tick(); if($('#tp')) TP.mount(); if(Player.owner && $('.aplayer') && (Player.playing || Player.t>0.05) && /^tp:/.test(Player.owner)) TP.follow(Player.wordAt(Player.t)); floatBtn(); }
 const hsh = s => { let h=5381; for(const c of String(s)) h=((h<<5)+h+c.charCodeAt(0))|0; return (h>>>0).toString(36); };
 
 /* ================= SHARED BLOCKS ================= */
@@ -1484,7 +1562,7 @@ const tiles = () => `<div class="grid3">${SKILLS.map(([k,ic,vi,en,d,col])=>`<a c
 const mochiBlock = () => `<div class="mochi-wrap" data-act="mochi" role="button" tabindex="0" aria-label="Mochi, bấm để nghe mẹo">${mochiSVG()}<div class="bubble" id="bubble">${esc(MOCHI_TIPS[S.tip%MOCHI_TIPS.length])}</div></div>`;
 const lvPicker = () => `<div class="lvgrid">${LEVELS.map((l,i)=>`<button class="lvbtn ${S.prog.level===i?'on':''}" data-act="setLevel" data-i="${i}"><b>${l.from} → ${l.to}</b><span>${l.cefr} · ${l.name}</span></button>`).join('')}</div>`;
 const genBtn = (act, label, busyKey, extra='') => S.caps.sample ? `<button class="btn soft" data-act="${act}" ${extra} ${S.busy[busyKey]?'disabled':''}>${icon('sparkle',18)} ${label}</button>` : '';
-const skillHead = (title, desc, segHTML) => `<div class="card stack"><h1>${title}</h1><p class="muted">${desc}</p>${segHTML||''}</div>`;
+const skillHead = (title, desc, segHTML) => `<div class="card stack skillhead"><h1>${title}</h1><p class="muted">${desc}</p>${segHTML||''}</div>`;
 const titem = (num, title, sub, tags, act, attrs, done) => `<button class="titem ${done?'done':''}" data-act="${act}" ${attrs}><span class="num">${done?icon('check',18):num}</span><span class="grow"><b>${esc(title)}</b><span class="s">${sub}</span></span><span class="row" style="gap:6px">${tags||''}</span></button>`;
 function doneTag(v){ if(!v) return ''; if(typeof v==='object' && v.t) return `<span class="tag ${v.s/v.t>=.8?'ok':v.s/v.t>=.5?'warn':'bad'}">${v.s}/${v.t}</span>`; return '<span class="tag ok">Đã làm</span>'; }
 function filterSeg(act, cur, n){ return seg(act, cur, [['all','Tất cả'],['todo','Chưa làm'],['done',`Đã làm (${n})`]]); }
@@ -1696,16 +1774,22 @@ function vAloudPick(){
 function vTP(a){
   const U=S.ui.speak, sp=U.speed; let k=0;
   const paras=a.text.split(/\n+/).filter(p=>p.trim()).map(p=>'<p>'+p.trim().split(/\s+/).map(w=>`<span class="w" data-act="tpJump" data-i="${k++}">${esc(w)}</span>`).join(' ')+'</p>').join('');
-  return `<div class="card stack">${backBtn('Chọn bài khác','tpBack')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}<span class="tag plain">${wordCount(a.text)} từ</span>${voiceTag(a)}${isDone('RA:'+a.id)?'<span class="tag ok">Đã đọc</span>':''}</div><h1>${esc(a.title)}</h1>
-    <div class="speed"><div class="lbl"><span>Tốc độ chữ chạy: <b id="spdV">${sp}</b>/10</span><span id="spdW">≈${WPM[sp-1]} từ/phút · ${spdLabel(sp)}</span></div><input type="range" id="spd" min="1" max="10" step="1" value="${sp}" aria-label="Tốc độ chữ chạy"></div>
-    <div class="row"><button class="btn" id="tpPlay" data-act="tpPlay">${icon('play',18)} Bắt đầu</button><button class="btn line" data-act="tpReset">${icon('refresh',16)} Từ đầu</button>${S.caps.dict?`<button class="btn soft mic" data-act="tpMic">${icon('mic',16)} Đọc & chấm</button>`:''}</div>
-    <p class="small muted">Đọc to theo chữ được tô màu. Chạm vào một từ để nhảy tới đó.${S.caps.dict?' Bấm "Đọc & chấm" để Claude nghe và đếm số từ bạn đọc đúng.':''}</p>
-    ${(Player.prep('tp:'+a.id, artLines(a), {wpm:WPM[sp-1]}), playerHTML('tp:'+a.id, 'Nghe mẫu: chữ chạy theo giọng đọc', 'Bấm ⏸ để dừng lại đọc theo, bấm ▶ để nghe tiếp từ chỗ đó. Chạm vào một từ để nghe từ chỗ ấy. Giọng đọc đi theo tốc độ bạn chọn ở trên.'))}</div>
-  <div class="tp" id="tp" data-art="${esc(a.id)}">${paras}</div><div id="tpRes"></div>`;
+  const playBtn=(cls='')=>`<button class="btn ${cls}" data-act="tpPlay">${icon('play',18)} Bắt đầu</button>`;
+  return `<div class="tpwrap" id="tpwrap">
+  <div class="card stack tphead">${backBtn('Chọn bài khác','tpBack')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}<span class="tag plain">${wordCount(a.text)} từ</span>${voiceTag(a)}${isDone('RA:'+a.id)?'<span class="tag ok">Đã đọc</span>':''}</div><h1>${esc(a.title)}</h1></div>
+  <div class="tpfbar"><b class="tpft">${esc(a.title)}</b><div class="tpspd" role="group" aria-label="Tốc độ"><button class="icon-btn" data-act="tpSpd" data-d="-1" aria-label="Chậm hơn">−</button><span class="tpspdv"><b class="spdV">${sp}</b>/10</span><button class="icon-btn" data-act="tpSpd" data-d="1" aria-label="Nhanh hơn">+</button></div><button class="icon-btn" data-act="tpFocus" aria-label="Thoát toàn màn hình" title="Thoát toàn màn hình">${icon('x',20)}</button></div>
+  <div class="tp" id="tp" data-art="${esc(a.id)}">${paras}</div>
+  ${(Player.prep('tp:'+a.id, artLines(a), {wpm:WPM[sp-1]}), playerHTML('tp:'+a.id, 'Nghe mẫu: chữ chạy theo giọng đọc', 'Bấm ⏸ để dừng lại đọc theo, bấm ▶ để nghe tiếp từ chỗ đó. Chạm vào một từ để nghe từ chỗ ấy.'))}
+  <div class="tpfctl">${playBtn('soft sm')}<button class="btn line sm" data-act="tpReset">${icon('refresh',16)} Từ đầu</button>${S.caps.dict?`<button class="btn soft sm mic" data-act="tpMic">${icon('mic',16)} Đọc & chấm</button>`:''}</div>
+  <div class="card stack tpctl">
+    <div class="speed"><div class="lbl"><span>Tốc độ chữ chạy: <b id="spdV" class="spdV">${sp}</b>/10</span><span id="spdW">≈${WPM[sp-1]} từ/phút · ${spdLabel(sp)}</span></div><input type="range" id="spd" min="1" max="10" step="1" value="${sp}" aria-label="Tốc độ chữ chạy"></div>
+    <div class="row"><button class="btn" id="tpPlay" data-act="tpPlay">${icon('play',18)} Bắt đầu</button><button class="btn line" data-act="tpReset">${icon('refresh',16)} Từ đầu</button>${S.caps.dict?`<button class="btn soft mic" data-act="tpMic">${icon('mic',16)} Đọc & chấm</button>`:''}<button class="btn line" data-act="tpFocus">${icon('expand',16)} Toàn màn hình</button></div>
+    <p class="small muted">"Bắt đầu" cho chữ tự chạy để bạn đọc to theo; thanh phát ở trên là giọng đọc mẫu. Chạm vào một từ để nhảy tới đó.${S.caps.dict?' Bấm "Đọc & chấm" để Claude nghe và đếm số từ bạn đọc đúng.':''} Trên điện thoại, bấm phát là chữ tự mở toàn màn hình.</p></div>
+  </div><div id="tpRes"></div>`;
 }
 const TP={ timer:null, i:0, cur:-1, words:[], running:false, artId:null, heard:'',
   mount(){ const box=$('#tp'); const id=box.dataset.art; if(id!==this.artId){ this.stop(); this.i=0; this.cur=-1; this.artId=id; } this.words=$$('#tp .w'); this.repaint(); this.btn(); },
-  btn(){ const b=$('#tpPlay'); if(b) b.innerHTML=this.running?`${icon('pause',18)} Tạm dừng`:`${icon('play',18)} ${this.i>0&&this.i<this.words.length?'Tiếp tục':'Bắt đầu'}`; },
+  btn(){ const h=this.running?`${icon('pause',18)} Tạm dừng`:`${icon('play',18)} ${this.i>0&&this.i<this.words.length?'Tiếp tục':'Bắt đầu'}`; $$('[data-act="tpPlay"]').forEach(b=>b.innerHTML=h); },
   delay(w){ const base=60000/WPM[S.ui.speak.speed-1], t=w.textContent; let f=1; if(t.length>8) f+=.25; if(/[,;:]["”’']?$/.test(t)) f+=.6; if(/[.!?]["”’']?$/.test(t)) f+=1.1; return base*f; },
   play(){ if(this.i>=this.words.length) { this.i=0; this.repaint(); } this.running=true; this.btn(); this.step(); },
   pause(){ this.running=false; clearTimeout(this.timer); this.btn(); },
@@ -1789,11 +1873,12 @@ function vRead(){
 }
 function vArticle(a){
   const U=S.ui.read;
-  return `<div class="card stack">${backBtn('Danh sách bài','rBackArt')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}${a.date?`<span class="tag plain">${esc(a.date)}</span>`:''}<span class="tag plain">${wordCount(a.text)} từ</span>${voiceTag(a)}</div><h1>${esc(a.title)}</h1>
+  const aloud=`<button class="btn" data-act="rReadAloud" data-id="${esc(a.id)}">${icon('mic',16)} Luyện đọc to bài này</button>`;
+  return `<div class="card stack arthead">${backBtn('Danh sách bài','rBackArt')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}${a.date?`<span class="tag plain">${esc(a.date)}</span>`:''}<span class="tag plain">${wordCount(a.text)} từ</span><span class="pc-hide">${voiceTag(a)}</span></div><h1>${esc(a.title)}</h1>
     ${a.kind==='news'?`<p class="src-note">Bản tin do Claude viết lại bằng tiếng Anh dễ đọc, dựa trên tin thật.${a.src&&a.src.url?` Nguồn: <a class="ext" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.title||a.src.url)}</a>`:''}</p>`:''}
     ${(Player.prep('art:'+a.id, artLines(a), {rate:1}), playerHTML('art:'+a.id, 'Nghe cả bài'))}
-    <div class="row"><button class="btn" data-act="rReadAloud" data-id="${esc(a.id)}">${icon('mic',16)} Luyện đọc to bài này</button></div></div>
-  <div class="card"><div class="passage">${a.text.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
+    <div class="row aloud-top">${aloud}</div></div>
+  <div class="card"><div class="passage">${a.text.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row aloud-end">${aloud}</div></div>
   ${a.gl.length?`<div class="card stack"><h3>Từ vựng trong bài</h3><div class="chips">${a.gl.map(g=>`<button class="chip" data-act="say" data-text="${esc(g[0])}"${a.voice?` data-voice="${esc(a.voice)}"`:''}>${esc(g[0])} · <span class="muted">${esc(g[1])}</span></button>`).join('')}</div></div>`:''}
   ${a.qs.length?`<div class="card stack"><h3>Câu hỏi đọc hiểu</h3>${a.qs.map((q,i)=>`<div class="q"><span class="qn">${i+1}. ${esc(q[0])}</span>${U.showAns[a.id+i]?`<p class="why">${esc(q[1])}</p>`:`<div><button class="btn line sm" data-act="rShowAns" data-k="${esc(a.id+i)}">Xem đáp án</button></div>`}</div>`).join('')}</div>`:''}`;
 }
@@ -2116,7 +2201,9 @@ const A = {
   lNext: () => { const U=S.ui.listen, t=nextOf(listenList(U.part), U.testId, 'L:'); if(t) openLTest(t.id); else if(S.caps.sample){ toast('Bạn đã làm hết đề Part này! Claude đang soạn đề mới…'); U.testId=null; A.lGen(); } else toast('Bạn đã làm hết đề Part này. Bấm "Ngẫu nhiên" để làm lại nhé.'); },
   lGen: () => runAI('lGen', async()=>{ const part=S.ui.listen.part; const t=validListen(await askJSON(genListenPrompt(part)), part); if(!t) throw {code:'bad'}; await saveGen('listen', t); SFX.win(); confetti(60); toast('Đã thêm đề mới!'); openLTest(t.id); }),
   lPlay: () => { const t=listenAll().find(x=>x.id===S.ui.listen.testId); if(t) Voice.say(lineVoices(t), +(S.ui.listen.rate||1), narrOpt()); },
-  plToggle: () => Player.toggle(),
+  plToggle: () => { const starting=!Player.playing; Player.toggle(); if(starting && /^tp:/.test(Player.owner||'') && isPhone()) tpFocus(true); },
+  tpFocus: () => tpFocus(),
+  tpSpd: el => setTpSpeed(S.ui.speak.speed + (+el.dataset.d)),
   plSkip: el => Player.skip(+el.dataset.d),
   lRate: el => { S.ui.listen.rate=+el.dataset.k; $$('[data-act="lRate"]').forEach(b=>b.classList.toggle('on', b.dataset.k===el.dataset.k)); },
   lOpt: el => { const U=S.ui.listen, k=el.dataset.k, v=el.dataset.v; U.ans[k]=v; $$(`[data-act="lOpt"][data-k="${k}"]`).forEach(b=>b.classList.toggle('on', b.dataset.v===v)); },
@@ -2129,8 +2216,8 @@ const A = {
   sMode: el => { S.ui.speak.mode=el.dataset.k; TP.stop(); Timer.stop(); render(); },
   sSrc: el => { S.ui.speak.src=el.dataset.k; render(); },
   tpOpen: el => openTP(el.dataset.id),
-  tpBack: () => { TP.stop(); if(S.caps.dict && S.dictState==='listening') S.caps.dict.stop().catch(()=>{}); S.ui.speak.artId=null; render(true); },
-  tpPlay: () => { if(TP.running) TP.pause(); else { if(Player.playing) Player.pause(); TP.play(); } },
+  tpBack: () => { tpFocus(false); TP.stop(); if(S.caps.dict && S.dictState==='listening') S.caps.dict.stop().catch(()=>{}); S.ui.speak.artId=null; render(true); },
+  tpPlay: () => { if(TP.running) TP.pause(); else { if(Player.playing) Player.pause(); TP.play(); if(isPhone()) tpFocus(true); } },
   tpReset: () => { TP.stop(); TP.i=0; TP.cur=-1; TP.repaint(); TP.btn(); const b=$('#tp'); if(b) b.scrollTop=0; },
   tpListen: () => { if(Voice.active){ Voice.stop(); return; } const a=findArt(TP.artId); if(a) Voice.say(a.voice ? artLines(a) : a.text, Math.max(.7, Math.min(1.5, WPM[S.ui.speak.speed-1]/150)), {wpm:WPM[S.ui.speak.speed-1]}); },
   tpMic: () => { const d=S.caps.dict; if(!d) return; if(S.dictState==='listening'){ d.stop().catch(()=>{}); return; } TP.heard=''; dictSink=txt=>{ TP.heard+=' '+txt; };
@@ -2267,7 +2354,7 @@ document.addEventListener('input', e=>{
     case 'myPrompt': S.ui.write.myPrompt=t.value; break;
     case 'fSearch': { S.ui.formulas.q=t.value; const l=$('#fList'); if(l) l.innerHTML=formulaListHTML(); break; }
     case 'vcRate': { S.voicePref.rate=+t.value; saveVoicePref(); const a=$('#vcRateV'); if(a) a.textContent=(+t.value).toFixed(2)+'×'; break; }
-    case 'spd': { const v=+t.value; S.ui.speak.speed=v; S.ui.speak.speedSet=true; if(Player.owner==='tp:'+TP.artId){ Player.opts.wpm=WPM[v-1]; Player.applyRate(); } const a=$('#spdV'), b=$('#spdW'); if(a) a.textContent=v; if(b) b.textContent=`≈${WPM[v-1]} từ/phút · ${spdLabel(v)}`; break; }
+    case 'spd': setTpSpeed(+t.value); break;
   }
   if(d.la!=null) S.ui.listen.ans[d.la]=t.value;
   if(d.qin!=null && d.scope==='rt') S.ui.read.ans[d.i]=t.value;
@@ -2285,6 +2372,9 @@ render();
 ambient();
 loadContent(); loadAudioIndex();
 initCaps();
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.classList.contains('tpfocus')) tpFocus(false); });
+document.addEventListener('fullscreenchange', ()=>{ if(!document.fullscreenElement && document.body.classList.contains('tpfocus') && !isPhone()) tpFocus(false); });
 
 /* ================= DICTIONARY LOOKUP ================= */
 S.lookupMode=false; S.lk=null; S.lkCache=loadLS('sk_lk', {});
