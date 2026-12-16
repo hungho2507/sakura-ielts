@@ -24,6 +24,7 @@ Tiến độ được lưu trên trình duyệt của mỗi người.
 - `feed.json`: bản tin và danh sách Breaking News English.
 - `nums.json`: 144 câu luyện nghe số và đánh vần.
 - `usage.json`: 2 mẫu câu thông dụng cho mỗi từ vựng.
+- `dictation.json`: câu thêm cho phần Chép chính tả, khoảng 400 câu mỗi mức (ngoài 12 câu trong `listening.json`), tất cả đã thu bằng giọng số 1. Chỉ thêm câu mới vào cuối danh sách của mỗi mức, không xóa hay đổi thứ tự câu cũ.
 - `audio/`: bản thu MP3 và `audio/index.json` (mục lục). Tên file là mã băm của giọng + câu chữ, nên đổi chữ trong bài thì cần thu lại câu đó.
 
 Giọng đọc được tạo bằng mô hình Kokoro-82M (giấy phép Apache 2.0).

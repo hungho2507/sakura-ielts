@@ -405,6 +405,7 @@ h1,h2,h3,.tp,.passage,p{overflow-wrap:break-word}
 /* teleprompter: text first, controls below; full-screen parts hidden until needed */
 .tpwrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .tpfbar,.tpfctl{display:none}
+.dnav{gap:8px} .dgo{display:inline-flex;align-items:center;gap:6px;margin-left:auto} .dgo .in{width:80px;padding:6px 10px;min-height:36px}
 .aloud-end{display:none;margin-top:14px}
 /* ---------- phones: less chrome, more content ---------- */
 @media (max-width:760px){
@@ -849,7 +850,7 @@ const LEVELS = [
   {from:'7.5', to:'8.0', cefr:'C1+', name:'Về đích'}
 ];
 const DAILY_GOAL = 60;
-function defaultProg(){ return {xp:0, streak:0, lastDay:'', day:'', dayXP:0, level:null, myFormulas:[], known:{}, done:{}, cur:{}, notebook:[], ted:{}}; }
+function defaultProg(){ return {xp:0, streak:0, lastDay:'', day:'', dayXP:0, level:null, myFormulas:[], known:{}, done:{}, cur:{}, notebook:[], ted:{}, pos:{}}; }
 const S = {
   caps:{db:null,user:null,sample:null,tts:null,dict:null},
   ready:false, online:false, contentReady:false, contentErr:false,
@@ -877,6 +878,9 @@ const streakNow = () => { const p=S.prog; return (p.lastDay===todayStr()||p.last
 const dayXP = () => S.prog.day===todayStr() ? S.prog.dayXP : 0;
 const isDone = k => !!S.prog.done[k];
 function markDone(k, v=1){ S.prog.done[k]=v; saveProg(); }
+/* where the learner stopped (dictation band, vocab topic…), so tomorrow they continue from there */
+const getPos = k => { const v=(S.prog.pos||{})[k]; return typeof v==='number' && v>=0 ? v : null; };
+function savePos(k, i){ if(!S.prog.pos) S.prog.pos={}; if(S.prog.pos[k]===i) return; S.prog.pos[k]=i; saveProg(); }
 
 let progT=null, progWriting=false, progDirty=false;
 function saveProg(){ saveLS('sk_prog', S.prog); clearTimeout(progT); progT=setTimeout(flushProg, 1500); }
@@ -1298,8 +1302,13 @@ function renderQs(qs, ans, o){
     return `<div class="q"><span class="qn">${i+1}. ${esc(q.q)}</span>${body}${o.checked&&q.why?`<p class="why">${esc(q.why)}</p>`:''}</div>`; }).join('');
 }
 function glossify(t){ return esc(t).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,mean)=>`<button class="gloss" data-act="gloss" data-m="${mean}">${w}</button>`); }
+/* British and American spellings count as the same word */
+/* "twelve" and "12" also count as the same word */
+const NUMW={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',thirty:'30',forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90'};
+const UKUS={colour:'color',colours:'colors',centre:'center',centres:'centers',theatre:'theater',theatres:'theaters',neighbour:'neighbor',neighbours:'neighbors',neighbourhood:'neighborhood',neighbourhoods:'neighborhoods',organise:'organize',organised:'organized',organising:'organizing',organisation:'organization',organisations:'organizations',programme:'program',programmes:'programs',travelled:'traveled',travelling:'traveling',traveller:'traveler',travellers:'travelers',analyse:'analyze',analysed:'analyzed',behaviour:'behavior',behaviours:'behaviors',favourite:'favorite',favourites:'favorites',harbour:'harbor',labour:'labor',metre:'meter',metres:'meters',litre:'liter',litres:'liters',realise:'realize',realised:'realized',recognise:'recognize',recognised:'recognized',defence:'defense',licence:'license',catalogue:'catalog',apologise:'apologize',minimise:'minimize',maximise:'maximize',prioritise:'prioritize',emphasise:'emphasize',summarise:'summarize',criticise:'criticize',specialise:'specialize',specialised:'specialized',honour:'honor',humour:'humor',flavour:'flavor',flavours:'flavors',rumour:'rumor',grey:'gray',tyre:'tire',tyres:'tires',jewellery:'jewelry',enrol:'enroll',fulfil:'fulfill',skilful:'skillful',cancelled:'canceled',modelling:'modeling',labelled:'labeled',fibre:'fiber',fibres:'fibers',aluminium:'aluminum',ageing:'aging',mould:'mold',plough:'plow',cosy:'cozy',sceptical:'skeptical',encyclopaedia:'encyclopedia',paediatric:'pediatric',manoeuvre:'maneuver',storey:'story',storeys:'stories'};
 function diffWords(ref, hyp){
-  const tok=s=>String(s||'').split(/\s+/).filter(Boolean).map(w=>({o:w,n:norm(w)})).filter(x=>x.n);
+  const tok=s=>String(s||'').split(/\s+/).filter(Boolean).flatMap(w=>{ const n=norm(w); if(!n) return []; const ps=n.split(' '), raw=w.split('-');
+    return ps.map((p,k)=>({o: ps.length===1 ? w : ps.length===raw.length ? raw[k]+(k<raw.length-1?'-':'') : p, n:UKUS[p]||NUMW[p]||p})); });
   const A=tok(ref), B=tok(hyp), n=A.length, m=B.length;
   const Lm=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) Lm[i][j]= A[i].n===B[j].n ? Lm[i+1][j+1]+1 : Math.max(Lm[i+1][j], Lm[i][j+1]);
@@ -1328,9 +1337,9 @@ const wcInner = (n, min) => `<span>${n} / ${min} từ</span><div class="bar ${n>
 const wcBar = (txt, min, id) => `<div class="wcbar" data-wc="${id}">${wcInner(wordCount(txt), min)}</div>`;
 
 /* ================= DATA LOADING ================= */
-const C = {vocab:[], trans:[], speak:{p1:[],p2:[]}, listen:{dict:[],tests:[]}, read:{tests:[],articles:[]}, write:{t2:[],para:[]}};
+const C = {vocab:[], trans:[], speak:{p1:[],p2:[]}, listen:{dict:[],tests:[]}, dictx:{lv:[]}, read:{tests:[],articles:[]}, write:{t2:[],para:[]}};
 async function loadContent(){
-  const files=[['nums','nums.json'],['usage','usage.json'],['vocab','vocab.json'],['trans','translate.json'],['speak','speaking.json'],['listen','listening.json'],['read','reading.json'],['write','writing.json']];
+  const files=[['nums','nums.json'],['usage','usage.json'],['vocab','vocab.json'],['trans','translate.json'],['speak','speaking.json'],['listen','listening.json'],['dictx','dictation.json'],['read','reading.json'],['write','writing.json']];
   const res=await Promise.all(files.map(([k,f])=>fetch(f).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>[k,d]).catch(()=>[k,null])));
   let bad=0; res.forEach(([k,d])=>{ if(d) C[k]=d; else bad++; });
   S.contentReady=true; S.contentErr=bad===files.length; render();
@@ -1574,7 +1583,7 @@ function vHome(){
   const art=(S.feed.news[0] && normArt(S.feed.news[0],'news')) || C.read.articles.find(a=>!isDone('A:'+a.id)) || C.read.articles[0];
   const topicI=C.vocab.length ? (new Date().getDate()*7)%C.vocab.length : 0;
   const sug=[];
-  sug.push(['listen','headphones','Chép chính tả',`12 câu mức ${L().to}`,'goMode','data-view="listen" data-mode="dict"']);
+  sug.push(['listen','headphones','Chép chính tả',`${dictList(lvl()).length} câu mức ${L().to} · đang ở câu ${dPos(lvl())+1}`,'goMode','data-view="listen" data-mode="dict"']);
   if(nextT) sug.push(['listen','headphones','Đề nghe tiếp theo',nextT.title,'lOpenTest',`data-id="${nextT.id}"`]);
   if(art) sug.push(['read','news',art.kind==='news'?'Bản tin mới nhất':'Bài đọc hôm nay',art.title,'rOpenArt',`data-id="${esc(art.id)}"`]);
   if(C.vocab[topicI]) sug.push(['vocab','cards','Chủ đề từ vựng hôm nay',C.vocab[topicI].t,'vTopic',`data-i="${topicI}"`]);
@@ -1597,16 +1606,24 @@ function vListen(){
   if(U.mode==='tests') return head+vLTests();
   return head+vDict();
 }
-function dictList(lv){ return arr(C.listen.dict[lv]).concat(genOf('dict').filter(g=>g.data.lv===lv).flatMap(g=>arr(g.data.sentences))); }
+function dictList(lv){ return arr(C.listen.dict[lv]).concat(arr(C.dictx&&C.dictx.lv&&C.dictx.lv[lv]), genOf('dict').filter(g=>g.data.lv===lv).flatMap(g=>arr(g.data.sentences))); }
+/* the first 12 of each band keep their old progress keys; every other sentence is keyed by its text */
+const dKey = (lv, i, s) => i < arr(C.listen.dict[lv]).length ? `D:${lv}:${i}` : `D:${lv}:#${hsh(s)}`;
+const dLv = () => S.ui.listen.lvl ?? lvl();
+function dGoTo(i){ const U=S.ui.listen, lv=dLv(), n=dictList(lv).length||1; savePos('D:'+lv, ((i%n)+n)%n); U.dIn=''; U.dRes=null; render(); }
+function dPos(lv=dLv()){ const n=dictList(lv).length||1, v=getPos('D:'+lv); return v==null ? 0 : Math.min(v, n-1); }
 function vDict(){
-  const U=S.ui.listen, lv=U.lvl??lvl(), list=dictList(lv), n=list.length||1, i=U.di%n, s=list[i]||'', r=U.dRes;
-  const doneN=list.filter((x,k)=>isDone(`D:${lv}:${k}`)).length;
+  const U=S.ui.listen, lv=dLv(), list=dictList(lv), n=list.length||1, i=dPos(lv), r=U.dRes;
+  const doneN=list.filter((x,k)=>isDone(dKey(lv,k,x))).length, thisDone=isDone(dKey(lv,i,list[i]||''));
   return `<div class="card stack"><div class="chips">${LEVELS.map((l,k)=>`<button class="chip ${k===lv?'on':''}" data-act="dLvl" data-i="${k}">${l.from}→${l.to}</button>`).join('')}</div>
-    <div class="row"><span class="tag">Câu ${i+1}/${list.length}</span><span class="tag ok">Đã làm ${doneN}</span><div class="bar" style="flex:1;min-width:120px"><i style="width:${doneN/n*100}%"></i></div></div>
+    <div class="row"><span class="tag">Câu ${i+1}/${list.length}</span><span class="tag ok">Đã làm ${doneN}</span>${thisDone&&!r?'<span class="tag plain">câu này đã làm</span>':''}<div class="bar" style="flex:1;min-width:120px"><i style="width:${doneN/n*100}%"></i></div></div>
     <div class="player"><button class="btn bigplay" data-act="sayD" data-rate="1" aria-label="Nghe câu">${icon('play',28)}</button><button class="btn soft" data-act="sayD" data-rate="0.75">Nghe chậm 0.75×</button></div>
     <textarea class="ta" id="dictIn" style="min-height:90px" aria-label="Câu bạn nghe được" placeholder="Gõ câu bạn nghe được…" spellcheck="false">${esc(U.dIn)}</textarea>
     ${r?`<div class="fb"><div class="row"><h3 style="margin-right:auto">${Math.round(r.acc*100)}% chính xác</h3>${r.acc>=.99?'<span class="tag ok">Hoàn hảo!</span>':''}</div>${diffInline(r)}<p class="small muted">Xanh: đúng · Đỏ: thiếu hoặc sai · Gạch ngang: từ thừa</p><p class="small"><b>Đáp án:</b> ${esc(r.ref)}</p></div>`:''}
-    <div class="row"><button class="btn line sm" data-act="dPrev">${icon('back',16)} Câu trước</button><button class="btn line sm" data-act="dShow">Xem đáp án</button><span style="flex:1"></span>${r?`<button class="btn" data-act="dNext">Câu tiếp theo ${icon('next',16)}</button>`:`<button class="btn" data-act="dCheck">${icon('check',18)} Kiểm tra</button>`}</div>
+    <div class="row"><button class="btn line sm" data-act="dShow">Xem đáp án</button><span style="flex:1"></span>${r?`<button class="btn" data-act="dNext">Câu tiếp theo ${icon('next',16)}</button>`:`<button class="btn" data-act="dCheck">${icon('check',18)} Kiểm tra</button>`}</div>
+    <div class="row dnav"><button class="btn line sm" data-act="dPrev" aria-label="Câu trước">${icon('back',16)} Câu trước</button>${r?'':`<button class="btn line sm" data-act="dNext" aria-label="Câu sau">Câu sau ${icon('next',16)}</button>`}<button class="btn line sm" data-act="dUndone">Câu chưa làm</button>
+      <span class="dgo"><label class="small muted" for="dGo">Đến câu</label><input class="in" id="dGo" type="number" inputmode="numeric" min="1" max="${list.length}" placeholder="${i+1}" aria-label="Số câu muốn đến"><button class="btn line sm" data-act="dGo">Đi</button></span></div>
+    <p class="small muted" style="margin:0">App tự nhớ câu bạn đang làm ở mỗi mức. Lần sau mở lại sẽ làm tiếp từ câu này.</p>
     <div class="row">${genBtn('dGen','Thêm 10 câu mức này','dGen')}${S.busy.dGen?thinking('Claude đang soạn câu mới…'):''}</div></div>`;
 }
 /* --- TED-Ed: official animated lessons, embedded from YouTube (real TED-Ed narrators) --- */
@@ -1942,7 +1959,7 @@ function vTrans(){
     <div class="stack" style="gap:6px"><span class="small muted">Dịch sang tiếng Anh · độ khó <span class="dots3">${[1,2,3].map(k=>`<i class="${k<=s[2]?'on':''}"></i>`).join('')}</span></span><div class="vi-sent">${esc(s[0])}</div></div>
     <textarea class="ta" id="tIn" style="min-height:90px" aria-label="Câu dịch của bạn" placeholder="Viết câu tiếng Anh của bạn…">${esc(U.tIn)}</textarea>
     ${S.busy.tCheck?thinking('Claude đang kiểm tra…'):''}${U.tRes?(U.tRes.local?`<div class="fb"><h3>${Math.round(U.tRes.acc*100)}% giống đáp án gợi ý</h3><div class="fix"><span class="small muted">Đáp án gợi ý</span><span>${esc(s[1])}</span></div><p class="small muted">Câu dịch có thể khác mà vẫn đúng.${viaClaude(' Mở app trong Claude để được sửa ngữ pháp chi tiết.')}</p></div>`:checkHTML(U.tRes, s[1])):''}
-    <div class="row"><button class="btn line sm" data-act="tShow">Xem đáp án</button><span style="flex:1"></span>${U.tRes?`<button class="btn" data-act="tNext">Câu tiếp theo ${icon('next',16)}</button>`:`<button class="btn" data-act="tCheck">${icon('check',18)} Kiểm tra</button>`}</div>
+    <div class="row"><button class="btn line sm" data-act="tShow">Xem đáp án</button><span style="flex:1"></span>${U.tRes?'':`<button class="btn line sm" data-act="tNext">Bỏ qua ${icon('next',16)}</button>`}${U.tRes?`<button class="btn" data-act="tNext">Câu tiếp theo ${icon('next',16)}</button>`:`<button class="btn" data-act="tCheck">${icon('check',18)} Kiểm tra</button>`}</div>
     <div class="row">${genBtn('tGen','Thêm 5 câu cho chủ đề này','tGen')}${S.busy.tGen?thinking('Claude đang soạn câu mới…'):''}</div></div>`;
 }
 function vPara(){
@@ -2181,14 +2198,16 @@ const A = {
 
   /* listening */
   lMode: el => { S.ui.listen.mode=el.dataset.k; Voice.stop(); render(); },
-  dLvl: el => { const U=S.ui.listen; U.lvl=+el.dataset.i; U.di=0; U.dIn=''; U.dRes=null; render(); },
-  sayD: el => { const U=S.ui.listen, list=dictList(U.lvl??lvl()); if(list.length) Voice.say(list[U.di%list.length], +el.dataset.rate||1, narrOpt()); },
-  dCheck: () => { const U=S.ui.listen, lv=U.lvl??lvl(), list=dictList(lv), i=U.di%list.length; if(!U.dIn.trim()){ toast('Gõ câu bạn nghe được trước nhé.'); return; }
-    U.dRes=diffWords(list[i], U.dIn); markDone(`D:${lv}:${i}`, Math.round(U.dRes.acc*100));
+  dLvl: el => { const U=S.ui.listen; U.lvl=+el.dataset.i; U.dIn=''; U.dRes=null; render(); },
+  sayD: el => { const list=dictList(dLv()); if(list.length) Voice.say(list[dPos()], +el.dataset.rate||1, narrOpt()); },
+  dCheck: () => { const U=S.ui.listen, lv=dLv(), list=dictList(lv), i=dPos(lv); if(!U.dIn.trim()){ toast('Gõ câu bạn nghe được trước nhé.'); return; }
+    U.dRes=diffWords(list[i], U.dIn); markDone(dKey(lv,i,list[i]), Math.round(U.dRes.acc*100));
     if(U.dRes.acc>=.99){ SFX.win(); confetti(70); addXP(10); } else if(U.dRes.acc>=.7){ SFX.ok(); addXP(5); } else { SFX.no(); shake($('#dictIn')); } render(); },
-  dShow: () => { const U=S.ui.listen, list=dictList(U.lvl??lvl()); U.dRes=diffWords(list[U.di%list.length], U.dIn); render(); },
-  dNext: () => { const U=S.ui.listen; U.di++; U.dIn=''; U.dRes=null; render(); },
-  dPrev: () => { const U=S.ui.listen, n=dictList(U.lvl??lvl()).length||1; U.di=(U.di-1+n)%n; U.dIn=''; U.dRes=null; render(); },
+  dShow: () => { const U=S.ui.listen, list=dictList(dLv()); U.dRes=diffWords(list[dPos()], U.dIn); render(); },
+  dNext: () => dGoTo(dPos()+1),
+  dPrev: () => dGoTo(dPos()-1),
+  dGo: () => { const el=$('#dGo'), n=dictList(dLv()).length, v=parseInt(el&&el.value,10); if(!v || v<1 || v>n){ toast(`Nhập số câu từ 1 đến ${n}.`); if(el) el.focus(); return; } dGoTo(v-1); },
+  dUndone: () => { const lv=dLv(), list=dictList(lv), n=list.length, i=dPos(lv); for(let k=1;k<=n;k++){ const j=(i+k)%n; if(!isDone(dKey(lv,j,list[j]))){ dGoTo(j); return; } } toast('Bạn đã làm hết các câu ở mức này!'); },
   dGen: () => runAI('dGen', async()=>{ const lv=S.ui.listen.lvl??lvl(); const r=await askJSON(dictPrompt(lv), 'quick'); const s=arr(r.sentences).map(String).filter(x=>wordCount(x)>=4).slice(0,12); if(s.length<3) throw {code:'bad'}; await saveGen('dict',{lv, sentences:s}); toast(`Đã thêm ${s.length} câu mới vào cuối danh sách!`); SFX.ok(); }),
   numPlay: el => { const U=S.ui.listen; if(!U.num) U.num=makeNum(U.lvl??lvl()); Voice.say(U.num.say, (+el.dataset.rate||1)*(0.95+lvl()*0.03), narrOpt()); },
   numCheck: () => { const U=S.ui.listen; if(!String(U.numIn).trim()){ toast('Nhập đáp án trước nhé.'); return; } const ok=checkNum(U.num, U.numIn); U.numRes={ok}; U.numN++; if(ok){ U.numOK++; SFX.ok(); addXP(2); } else { SFX.no(); } render(); },
@@ -2294,13 +2313,13 @@ const A = {
   copyF: el => { const f=findF(el.dataset.id); if(f) copyText(f.pattern+(f.ex?'\nVD: '+f.ex:'')); },
 
   /* vocab */
-  vTopic: el => { const U=S.ui.vocab; U.topic=+el.dataset.i; U.vi=0; U.flipped=false; U.quiz=null; U.sent=''; U.sRes=null; U.mode='card'; if(S.view!=='vocab') go('vocab'); else render(true); },
+  vTopic: el => { const U=S.ui.vocab; U.topic=+el.dataset.i; U.vi=getPos('V:'+U.topic)||0; U.flipped=false; U.quiz=null; U.sent=''; U.sRes=null; U.mode='card'; if(S.view!=='vocab') go('vocab'); else render(true); },
   vBack: () => { S.ui.vocab.topic=null; render(true); },
   vMode: el => { const U=S.ui.vocab; U.mode=el.dataset.k; U.quiz=null; render(); },
   vPat: el => { const U=S.ui.vocab; U.pat=+el.dataset.k; U.sRes=null; render(); const t=$('#vSent'); if(t) t.focus(); },
   flip: el => { const U=S.ui.vocab; U.flipped=!U.flipped; el.classList.toggle('flip', U.flipped); },
-  vYes: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length]; if(!S.prog.known[w[0]]){ S.prog.known[w[0]]=1; addXP(2); } else SFX.ok(); U.vi++; U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
-  vNo: () => { const U=S.ui.vocab; U.vi++; U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
+  vYes: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length]; if(!S.prog.known[w[0]]){ S.prog.known[w[0]]=1; addXP(2); } else SFX.ok(); U.vi++; savePos('V:'+U.topic, U.vi%list.length); U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
+  vNo: () => { const U=S.ui.vocab; U.vi++; savePos('V:'+U.topic, U.vi%Math.max(1,vocabList(U.topic).length)); U.flipped=false; U.sent=''; U.sRes=null; U.pat=0; render(); },
   vCheck: () => { const U=S.ui.vocab, list=vocabList(U.topic), w=list[U.vi%list.length], s=U.sent.trim(); if(!s){ toast('Viết một câu trước nhé.'); return; }
     if(!S.caps.sample){ const ps=usageOf(w); U.sRes=localSentCheck(w[0], s, ps[(U.pat||0)%Math.max(1,ps.length)]); render(); return; }
     const pats=usageOf(w), pat=pats[(U.pat||0)%Math.max(1,pats.length)];
@@ -2336,6 +2355,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{
   const el=e.target;
   if((e.key==='Enter'||e.key===' ') && el.getAttribute && el.getAttribute('role')==='button'){ e.preventDefault(); el.click(); }
+  if(e.key==='Enter' && el.id==='dGo'){ e.preventDefault(); A.dGo(); }
   if(e.key==='Enter' && el.id==='numIn'){ e.preventDefault(); (S.ui.listen.numRes?A.numNext:A.numCheck)(); }
 });
 document.addEventListener('focusin', e=>{ if(e.target.tagName==='TEXTAREA') S.lastTA=e.target.id; });
