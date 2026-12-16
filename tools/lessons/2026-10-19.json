@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261019-billion-meals-wasted-daily",
+  "date": "2026-10-19",
+  "lv": 2,
+  "title": "A Billion Meals in the Bin Every Day",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261019-food-waste.html",
+  "src": {"title": "UN News", "url": "https://news.un.org/en/story/2026/09/1168485"},
+  "text": "Every day, people around the world throw away enough food to make more than a billion meals. This shocking figure comes from the United Nations Environment Programme, and it received fresh attention around World Food Day on October 16th, a yearly event that focuses on hunger and how the world feeds itself.\n\nThe numbers are hard to imagine. In 2022, more than one billion tonnes of food was wasted by homes, restaurants and shops. That is roughly one fifth of all the food available to people. To put it another way, for every five plates of food served around the world, about one ends up in the rubbish bin. Most of this waste happens at home. On average, each person throws away about 79 kilograms of food every year, and the UN says the real amount could be even higher.\n\nAt the same time, hundreds of millions of people do not have enough to eat. This is why the UN calls food waste a global tragedy. Wasted food also harms the planet. Growing, transporting and storing food uses land, water and energy, and when food rots in landfill, it releases gases that heat the planet.\n\nIt is not only a problem for rich countries. The amount wasted per person in middle-income countries is very similar to that in high-income ones. In poorer places, however, much of the food is lost before it reaches people, because there are not enough fridges or good storage. There are simple steps that everyone can take, such as planning meals, checking what is in the fridge before shopping, storing food correctly and using leftovers in new dishes.",
+  "gl": [["throw away", "vứt bỏ"], ["figure", "con số"], ["roughly", "khoảng chừng"], ["end up", "rốt cuộc ở đâu / thành ra"], ["tragedy", "thảm kịch"], ["rot", "thối rữa"], ["landfill", "bãi chôn lấp rác"], ["leftovers", "đồ ăn thừa"]],
+  "qs": [["How much food is wasted around the world?", "Roughly one fifth of all the food available to people, more than one billion tonnes in 2022."], ["Where does most food waste happen?", "At home."], ["How does food waste harm the planet?", "Producing food uses land, water and energy, and rotting food in landfill releases gases that heat the planet."], ["Why is much food lost in poorer countries?", "Because there are not enough fridges or good storage."]]
+ },
+ "vocab_topic": "Food & Cooking",
+ "vocab": [
+  ["throw away", "phr v", "vứt bỏ", "Don't throw away the bread; we can make toast with it.", 1],
+  ["hunger", "n", "nạn đói, cơn đói", "Millions of children around the world suffer from hunger.", 1],
+  ["tragedy", "n", "thảm kịch, bi kịch", "The fire was a terrible tragedy for the whole village.", 2],
+  ["landfill", "n", "bãi chôn lấp rác", "Most plastic bags end up in landfill or in the ocean.", 2],
+  ["leftovers", "n", "đồ ăn thừa", "I often take last night's leftovers to work for lunch.", 1]
+ ],
+ "use": {
+  "throw away": [["throw + N + away / throw away + N", "vứt cái gì đi", "I threw away all my old notebooks when I moved house.", "Tôi vứt hết vở cũ khi chuyển nhà."], ["throw away + a chance / an opportunity", "bỏ lỡ, phí hoài cơ hội", "Don't throw away this chance to study abroad.", "Đừng bỏ lỡ cơ hội du học này."]],
+  "hunger": [["suffer from + hunger", "chịu cảnh đói", "Too many families still suffer from hunger in the countryside.", "Vẫn còn quá nhiều gia đình chịu cảnh đói ở nông thôn."], ["fight / end + hunger", "chống / chấm dứt nạn đói", "The charity works to end hunger in poor communities.", "Tổ chức từ thiện hoạt động để chấm dứt nạn đói ở các cộng đồng nghèo."]],
+  "tragedy": [["It is a tragedy + that + mệnh đề", "thật là bi kịch khi …", "It is a tragedy that so much good food is wasted.", "Thật là bi kịch khi quá nhiều thức ăn ngon bị lãng phí."], ["end in + tragedy", "kết thúc bằng bi kịch", "Their holiday ended in tragedy when the boat sank.", "Kỳ nghỉ của họ kết thúc bằng bi kịch khi chiếc thuyền bị chìm."]],
+  "landfill": [["end up in / go to + landfill", "cuối cùng bị đưa ra bãi rác", "Most old clothes end up in landfill after just a few years.", "Phần lớn quần áo cũ bị đưa ra bãi rác chỉ sau vài năm."], ["a landfill site", "bãi chôn lấp rác", "The city plans to close its biggest landfill site.", "Thành phố dự định đóng cửa bãi chôn lấp rác lớn nhất."]],
+  "leftovers": [["eat / use (up) + the leftovers", "ăn / dùng hết đồ thừa", "We used up the leftovers to make fried rice.", "Chúng tôi dùng hết đồ ăn thừa để làm cơm chiên."], ["leftovers + from + N (dinner / the party)", "đồ thừa từ bữa / bữa tiệc", "There were lots of leftovers from the birthday party.", "Còn rất nhiều đồ ăn thừa từ bữa tiệc sinh nhật."]]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261005-france-school-protests",
+  "date": "2026-10-05",
+  "lv": 3,
+  "title": "Hundreds of French Schools Close as Student Protests Grow",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261005-school-closures-student-protests.html",
+  "src": {"title": "Al Jazeera", "url": "https://aljazeera.com/news/2026/10/2/protests-shutter-hundreds-of-french-schools-as-violence-flares"},
+  "text": "Hundreds of high schools across France were forced to close in early October as a protest movement led by teenage students spread around the country. On Friday, October 2nd, around 400 of France's roughly 3,700 high schools were shut, and hundreds more reported protests or disruption.\n\nThe students say they are angry about the state of their education. Their complaints include overcrowded classrooms, a shortage of teachers and old school buildings that are in poor condition. They blame years of budget cuts. The movement began in the Paris region in September and quickly reached other cities, including Lyon, Marseille, Strasbourg and Lille. Many students blocked the entrances to their schools, and some carried signs asking the government to stop cutting money from education.\n\nIn several places, the protests turned violent. Rubbish bins were set on fire, and some students threw fireworks and other objects at police officers, who responded with tear gas. Some schools were damaged, and dozens of school staff were injured. Thousands of people have been arrested since the movement began. At the same time, human rights groups criticized the police after videos appeared online showing officers using force against teenagers.\n\nThe education minister, Édouard Geffray, urged parents to keep their children away from the demonstrations for their own safety. Teachers' unions, however, called a strike for Tuesday, October 6th, and other groups joined the marches. On that day, students' unions said that nearly 2,000 high schools were blockaded or closed. The protests have become a serious challenge for President Emmanuel Macron's government, only months before a presidential election.",
+  "gl": [["protest movement", "phong trào biểu tình"], ["disruption", "sự gián đoạn"], ["overcrowded", "quá đông"], ["shortage", "sự thiếu hụt"], ["budget cut", "cắt giảm ngân sách"], ["tear gas", "hơi cay"], ["urge", "kêu gọi, thúc giục"], ["strike", "cuộc đình công"]],
+  "qs": [["How many high schools were closed on October 2nd?", "Around 400 of France's roughly 3,700 high schools."], ["What are the students complaining about?", "Overcrowded classrooms, a shortage of teachers and old buildings in poor condition, caused by budget cuts."], ["Why were human rights groups critical of the police?", "Because videos appeared online showing officers using force against teenagers."], ["What did the education minister ask parents to do?", "Keep their children away from the demonstrations for their own safety."]]
+ },
+ "vocab_topic": "Education",
+ "vocab": [
+  ["protest", "n", "cuộc biểu tình, sự phản đối", "Thousands of people joined the protest against the new tax.", 1],
+  ["shortage", "n", "sự thiếu hụt", "There is a shortage of nurses in many hospitals.", 2],
+  ["blockade", "v", "phong tỏa, chặn lối", "Farmers blockaded the main road with their tractors.", 3],
+  ["urge", "v", "kêu gọi, thúc giục", "Doctors urge people to drink more water in hot weather.", 2],
+  ["strike", "n", "cuộc đình công", "Train drivers are planning a strike next week.", 2]
+ ],
+ "use": {
+  "protest": [["a protest + against / over + N", "cuộc biểu tình phản đối …", "Students held a protest against the rise in tuition fees.", "Sinh viên tổ chức biểu tình phản đối việc tăng học phí."], ["in protest + at / against + N", "để phản đối …", "Several workers left the meeting in protest at the decision.", "Vài công nhân rời cuộc họp để phản đối quyết định."]],
+  "shortage": [["a shortage of + N", "sự thiếu hụt …", "The city is facing a shortage of affordable housing.", "Thành phố đang thiếu nhà ở giá phải chăng."], ["a serious / severe + shortage", "sự thiếu hụt nghiêm trọng", "The drought caused a severe shortage of clean water.", "Hạn hán gây ra tình trạng thiếu nước sạch nghiêm trọng."]],
+  "blockade": [["blockade + a road / port / building", "chặn đường / cảng / tòa nhà", "Protesters blockaded the port for three days.", "Người biểu tình phong tỏa cảng trong ba ngày."], ["be blockaded + by + N", "bị … phong tỏa", "The factory gates were blockaded by angry workers.", "Cổng nhà máy bị công nhân giận dữ chặn lại."]],
+  "urge": [["urge + sb + to V", "kêu gọi ai làm gì", "The police urged drivers to stay off the roads during the storm.", "Cảnh sát kêu gọi tài xế không ra đường trong lúc bão."], ["have / feel + an urge + to V", "có thôi thúc muốn làm gì", "I suddenly had an urge to eat something sweet.", "Tôi bỗng thèm ăn gì đó ngọt."]],
+  "strike": [["go on strike / be on strike", "đình công / đang đình công", "The bus drivers went on strike for higher pay.", "Tài xế xe buýt đình công đòi tăng lương."], ["call + a strike", "kêu gọi đình công", "The union called a strike after the talks failed.", "Công đoàn kêu gọi đình công sau khi đàm phán thất bại."]]
+ }
+}

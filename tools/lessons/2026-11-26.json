@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261127-be-ready-three-days",
+  "date": "2026-11-26",
+  "lv": 1,
+  "title": "Be Ready: Why Governments Want You to Keep Three Days of Supplies",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2611/261126-prepping.html",
+  "src": {
+   "title": "Al Jazeera",
+   "url": "https://www.aljazeera.com/features/2026/11/14/paranoid-or-practical-britains-be-ready-citizen"
+  },
+  "text": "Governments in several countries are asking ordinary people to prepare for emergencies at home. On 22 October, the UK government started a campaign called \"Be Ready\". It asks households to be able to look after themselves for three days if power, water, phone or internet services stop working. The campaign is planned to run for three years.\n\nThe advice is simple. People should keep bottled water and food that lasts a long time and does not need a fridge, such as tinned food, nuts and dried fruit. Other useful items include a torch, spare batteries, a charged power bank, a radio that runs on batteries or a wind-up handle, some cash, a first aid kit and warm blankets. The government says that if more families can cope alone for a short time, emergency services can focus on the people who need help most.\n\nOfficials point to recent storms, floods and wildfires, as well as the risk of cyberattacks on important services. The UK is not alone. France, Ireland and the Netherlands give similar three-day advice, and Canada tells people to keep supplies for at least 72 hours. Sweden and Norway suggest about a week, while Germany suggests up to ten days.\n\nMany people in Britain reacted quickly. In the ten days after the launch, sales of bottled water rose by 67 percent and sales of tinned food by 37 percent. Some critics said the campaign could frighten people, and a group of experts warned that nearly three in ten Britons cannot afford to store extra food. Emergency planning experts say the message is not a reason to panic, but a sensible way to plan ahead.",
+  "gl": [
+   [
+    "households",
+    "hộ gia đình"
+   ],
+   [
+    "supplies",
+    "đồ dự trữ, nhu yếu phẩm"
+   ],
+   [
+    "tinned food",
+    "đồ hộp"
+   ],
+   [
+    "torch",
+    "đèn pin"
+   ],
+   [
+    "wind-up handle",
+    "tay quay (lên dây cót)"
+   ],
+   [
+    "cope alone",
+    "tự xoay xở một mình"
+   ],
+   [
+    "plan ahead",
+    "lên kế hoạch trước"
+   ]
+  ],
+  "qs": [
+   [
+    "When did the UK start the \"Be Ready\" campaign?",
+    "On 22 October."
+   ],
+   [
+    "How long should households be able to look after themselves?",
+    "Three days (72 hours)."
+   ],
+   [
+    "Which country suggests keeping supplies for up to ten days?",
+    "Germany."
+   ]
+  ]
+ },
+ "vocab_topic": "Weather & Climate",
+ "vocab": [
+  [
+   "household",
+   "n",
+   "hộ gia đình",
+   "Almost every household in the village has a motorbike.",
+   2
+  ],
+  [
+   "supplies",
+   "n",
+   "đồ dự trữ, nhu yếu phẩm",
+   "We bought enough supplies for a week of camping.",
+   2
+  ],
+  [
+   "emergency",
+   "n",
+   "tình huống khẩn cấp",
+   "In an emergency, call this number immediately.",
+   1
+  ],
+  [
+   "panic",
+   "v",
+   "hoảng loạn",
+   "Don't panic if the lights go out; use your phone torch.",
+   1
+  ],
+  [
+   "plan ahead",
+   "phr v",
+   "lên kế hoạch trước",
+   "If you plan ahead, you can find cheaper flights.",
+   1
+  ]
+ ],
+ "use": {
+  "household": [
+   [
+    "household + items / chores / waste",
+    "đồ dùng / việc nhà / rác thải sinh hoạt",
+    "My brother and I share the household chores at weekends.",
+    "Tôi và anh trai chia nhau việc nhà vào cuối tuần."
+   ],
+   [
+    "every / the average + household",
+    "mỗi hộ / hộ gia đình trung bình",
+    "The average household uses more electricity in summer.",
+    "Hộ gia đình trung bình dùng nhiều điện hơn vào mùa hè."
+   ]
+  ],
+  "supplies": [
+   [
+    "stock up on + supplies",
+    "tích trữ đồ dùng",
+    "People stocked up on supplies before the storm arrived.",
+    "Mọi người tích trữ đồ dùng trước khi bão đến."
+   ],
+   [
+    "food / medical / school + supplies",
+    "lương thực / vật tư y tế / đồ dùng học tập",
+    "The charity sent medical supplies to the flooded area.",
+    "Tổ chức từ thiện gửi vật tư y tế đến vùng ngập lụt."
+   ]
+  ],
+  "emergency": [
+   [
+    "in an emergency / in case of emergency",
+    "trong trường hợp khẩn cấp",
+    "Keep a torch in the kitchen in case of emergency.",
+    "Để một chiếc đèn pin trong bếp phòng trường hợp khẩn cấp."
+   ],
+   [
+    "an emergency + exit / number / kit",
+    "lối thoát / số điện thoại / bộ đồ khẩn cấp",
+    "Every car should carry a small emergency kit.",
+    "Ô tô nào cũng nên mang theo một bộ đồ khẩn cấp nhỏ."
+   ]
+  ],
+  "panic": [
+   [
+    "panic + about / over + N",
+    "hoảng loạn vì …",
+    "There's no need to panic about the test; you're well prepared.",
+    "Không cần hoảng về bài kiểm tra; bạn đã chuẩn bị kỹ rồi."
+   ],
+   [
+    "panic buying",
+    "mua tích trữ vì hoảng loạn",
+    "News of the storm led to panic buying in supermarkets.",
+    "Tin bão khiến người dân đổ xô mua tích trữ ở siêu thị."
+   ]
+  ],
+  "plan ahead": [
+   [
+    "plan ahead + for + N",
+    "lên kế hoạch trước cho …",
+    "It's smart to plan ahead for your retirement.",
+    "Lên kế hoạch trước cho việc nghỉ hưu là khôn ngoan."
+   ],
+   [
+    "It pays to + plan ahead",
+    "lên kế hoạch trước thì có lợi",
+    "It pays to plan ahead when you travel during the holidays.",
+    "Đi du lịch dịp lễ thì lên kế hoạch trước rất có lợi."
+   ]
+  ]
+ }
+}

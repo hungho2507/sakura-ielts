@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261203-singapore-bus-fines",
+  "date": "2026-09-28",
+  "lv": 1,
+  "title": "Singapore Bus Riders Can Now Be Fined for Loud Music",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2609/260928-loud-music-public-transport.html",
+  "src": {
+   "title": "The Star (The Straits Times/ANN)",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/21/singapore-bus-commuters-playing-music-loudly-putting-feet-on-seats-face-fines-of-up-to-s500-from-sept-23"
+  },
+  "text": "Passengers on public buses in Singapore now need to think more carefully about how they behave. Since 23 September, people who play music or other audio loudly, put their feet on the seats, drop litter, or eat or drink on a bus can be fined up to 500 Singapore dollars, which is about 390 US dollars. The Land Transport Authority (LTA), which manages the country's transport system, announced the new rules just two days before they started.\n\nMore serious behaviour costs much more. Anyone who blocks the way or puts other people in danger at a bus interchange or terminal, or who makes part of a bus or station dirty, can face a fine of up to 5,000 Singapore dollars. Similar penalties already exist on Singapore's trains, so buses and trains now follow the same standards.\n\nBus drivers will not hand out fines, because the LTA wants them to concentrate on driving safely. Instead, ticket inspectors and staff at bus interchanges can report passengers, and the LTA will then investigate each case. Drivers can still ask a rude passenger to stop or to get off the bus, and they can call a control centre or, in serious cases, the police for help.\n\nThe LTA says public transport is a shared space and that everyone should help to make journeys safe and pleasant. It also promised to use discretion, especially with passengers who have physical or mental health conditions.",
+  "gl": [
+   [
+    "be fined",
+    "bị phạt tiền"
+   ],
+   [
+    "drop litter",
+    "xả rác"
+   ],
+   [
+    "penalties",
+    "các hình phạt, mức phạt"
+   ],
+   [
+    "concentrate on",
+    "tập trung vào"
+   ],
+   [
+    "investigate",
+    "điều tra"
+   ],
+   [
+    "shared space",
+    "không gian chung"
+   ],
+   [
+    "discretion",
+    "sự linh động, cân nhắc theo từng trường hợp"
+   ]
+  ],
+  "qs": [
+   [
+    "When did the new bus rules start?",
+    "On 23 September 2026."
+   ],
+   [
+    "Why are bus drivers not allowed to give fines?",
+    "The LTA wants them to concentrate on driving safely."
+   ],
+   [
+    "What is the highest fine for making part of a bus dirty?",
+    "Up to 5,000 Singapore dollars."
+   ]
+  ]
+ },
+ "vocab_topic": "Transport",
+ "vocab": [
+  [
+   "fine",
+   "v",
+   "phạt tiền",
+   "The driver was fined for parking on the pavement.",
+   1
+  ],
+  [
+   "litter",
+   "n",
+   "rác (vứt bừa)",
+   "Please don't leave litter on the beach.",
+   1
+  ],
+  [
+   "penalty",
+   "n",
+   "hình phạt, mức phạt",
+   "The penalty for speeding is quite high here.",
+   2
+  ],
+  [
+   "investigate",
+   "v",
+   "điều tra",
+   "The police are investigating the cause of the fire.",
+   2
+  ],
+  [
+   "concentrate on",
+   "phr v",
+   "tập trung vào",
+   "Turn off your phone and concentrate on your homework.",
+   1
+  ]
+ ],
+ "use": {
+  "fine": [
+   [
+    "fine + sb + (an amount) + for + V-ing",
+    "phạt ai bao nhiêu vì …",
+    "They fined him fifty dollars for smoking on the train.",
+    "Họ phạt anh ta năm mươi đô vì hút thuốc trên tàu."
+   ],
+   [
+    "get / be fined + for + N / V-ing",
+    "bị phạt vì …",
+    "I got fined for returning my library books late.",
+    "Tôi bị phạt vì trả sách thư viện muộn."
+   ]
+  ],
+  "litter": [
+   [
+    "drop + litter",
+    "xả rác",
+    "Anyone caught dropping litter in the park will be fined.",
+    "Ai bị bắt gặp xả rác trong công viên sẽ bị phạt."
+   ],
+   [
+    "pick up + litter",
+    "nhặt rác",
+    "Every Sunday we pick up litter along the river.",
+    "Mỗi Chủ nhật chúng tôi nhặt rác dọc bờ sông."
+   ]
+  ],
+  "penalty": [
+   [
+    "the penalty + for + N / V-ing",
+    "hình phạt cho việc …",
+    "The penalty for cheating is failing the whole course.",
+    "Hình phạt cho gian lận là trượt cả môn học."
+   ],
+   [
+    "face / pay + a penalty",
+    "chịu / nộp phạt",
+    "Late payers will have to pay a small penalty.",
+    "Người trả muộn sẽ phải nộp một khoản phạt nhỏ."
+   ]
+  ],
+  "investigate": [
+   [
+    "investigate + N (a case / complaint / crime)",
+    "điều tra vụ việc / khiếu nại / tội phạm",
+    "The manager promised to investigate my complaint.",
+    "Quản lý hứa sẽ điều tra khiếu nại của tôi."
+   ],
+   [
+    "investigate + how / why / whether + mệnh đề",
+    "điều tra xem … như thế nào / tại sao",
+    "Scientists are investigating why the fish are dying.",
+    "Các nhà khoa học đang điều tra vì sao cá chết."
+   ]
+  ],
+  "concentrate on": [
+   [
+    "concentrate on + N / V-ing",
+    "tập trung vào việc gì",
+    "I can't concentrate on reading when the TV is on.",
+    "Tôi không thể tập trung đọc khi TV đang bật."
+   ],
+   [
+    "find it hard to + concentrate",
+    "thấy khó tập trung",
+    "I find it hard to concentrate after lunch.",
+    "Tôi thấy khó tập trung sau bữa trưa."
+   ]
+  ]
+ }
+}

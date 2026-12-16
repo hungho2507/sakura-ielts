@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261026-museum-removes-mummies-consent",
+  "date": "2026-10-26",
+  "lv": 3,
+  "title": "Glasgow Museum Takes Its Mummies Off Display",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261026-mummies-wokeness-consent.html",
+  "src": {"title": "Newsweek", "url": "https://www.newsweek.com/egyptian-mummies-removed-from-museum-over-lack-of-deads-consent-12606631"},
+  "text": "Visitors to one of Scotland's best-loved museums have noticed that something is missing. The Kelvingrove Art Gallery and Museum in Glasgow has removed ancient Egyptian human remains from its galleries. In their place is a short sign explaining that the remains were taken away as a mark of respect.\n\nAmong the items removed are the mummified body of an Egyptian priest called Nekht and his painted coffin, as well as a mummified head, hand and foot that belonged to an unknown man. Glasgow Life, the organization that runs the city's museums, said that the people whose bodies were on show never agreed to be displayed, and neither did their descendants. Without that consent, it believes that taking the remains off display is the more respectful choice. The remains will be kept in storage, where researchers can still study them.\n\nThe decision follows a draft policy on how human remains should be treated with dignity. It also reflects a wider change in the museum world. Earlier this year, the International Council of Museums updated its code of ethics, and other British museums have made similar moves. In September, Manchester Museum removed the mummy of a woman named Asru, more than two hundred years after it was first unwrapped in the city.\n\nNot everyone agrees with the change. Some visitors and commentators called the decision ridiculous, arguing that mummies help people, especially children, become interested in history and in ancient cultures. They also point out that the idea of consent did not exist in the same way thousands of years ago. Supporters reply that museums can still tell the stories of these people through their coffins, objects and images, without turning the dead into a spectacle.",
+  "gl": [["remains", "hài cốt, di hài"], ["a mark of respect", "một cử chỉ tôn trọng"], ["descendant", "con cháu, hậu duệ"], ["consent", "sự đồng ý, ưng thuận"], ["dignity", "phẩm giá"], ["code of ethics", "bộ quy tắc đạo đức"], ["commentator", "nhà bình luận"], ["spectacle", "cảnh tượng để người ta xem"]],
+  "qs": [["What did the Kelvingrove museum remove?", "Ancient Egyptian human remains, including the mummy of a priest called Nekht and his coffin."], ["Why does Glasgow Life think the removal is more respectful?", "Because the people never agreed to be displayed, and neither did their descendants."], ["Which other museum did something similar in September?", "Manchester Museum, which removed the mummy of a woman named Asru."], ["What do critics of the decision argue?", "That mummies help people become interested in history, and that consent did not exist in the same way long ago."]]
+ },
+ "vocab_topic": "History & Heritage",
+ "vocab": [
+  ["remains", "n", "hài cốt; phần còn sót lại", "Archaeologists found the remains of an ancient village under the field.", 3],
+  ["consent", "n", "sự đồng ý, ưng thuận", "You cannot share someone's photo online without their consent.", 2],
+  ["descendant", "n", "con cháu, hậu duệ", "She is a descendant of a famous Vietnamese poet.", 3],
+  ["dignity", "n", "phẩm giá, sự tôn nghiêm", "Every patient should be treated with dignity and kindness.", 3],
+  ["display", "n", "sự trưng bày", "The museum has a display of old coins from many countries.", 1]
+ ],
+ "use": {
+  "remains": [["human / ancient + remains", "hài cốt người / cổ", "Human remains found at the site are over two thousand years old.", "Hài cốt người tìm thấy ở khu vực này đã hơn hai nghìn năm tuổi."], ["the remains of + N", "phần còn lại của …", "We ate the remains of last night's dinner for lunch.", "Chúng tôi ăn phần còn lại của bữa tối qua cho bữa trưa."]],
+  "consent": [["without + sb's + consent", "khi chưa có sự đồng ý của ai", "The company used my email address without my consent.", "Công ty dùng địa chỉ email của tôi mà không có sự đồng ý của tôi."], ["give + (your) consent + to / for + N", "đồng ý cho việc gì", "Parents must give their consent for the school trip.", "Phụ huynh phải đồng ý thì con mới được đi dã ngoại cùng trường."]],
+  "descendant": [["a descendant of + sb", "hậu duệ của ai", "Many people in this village are descendants of fishermen.", "Nhiều người ở làng này là con cháu của ngư dân."], ["direct / distant + descendant", "hậu duệ trực hệ / xa", "He claims to be a direct descendant of the king.", "Ông ấy tự nhận là hậu duệ trực hệ của nhà vua."]],
+  "dignity": [["treat + sb + with dignity", "đối xử với ai một cách tôn trọng", "Elderly people in care homes deserve to be treated with dignity.", "Người già trong viện dưỡng lão xứng đáng được đối xử tôn trọng."], ["lose / keep + your dignity", "mất / giữ phẩm giá", "Even after losing the match, she kept her dignity and smiled.", "Dù thua trận, cô ấy vẫn giữ phong thái và mỉm cười."]],
+  "display": [["on display", "đang được trưng bày", "Her drawings are on display in the school library this month.", "Tranh vẽ của cô ấy được trưng bày ở thư viện trường tháng này."], ["take + N + off display", "gỡ cái gì khỏi khu trưng bày", "The old painting was taken off display for cleaning.", "Bức tranh cũ được gỡ khỏi khu trưng bày để làm sạch."]]
+ }
+}

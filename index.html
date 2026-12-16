@@ -405,7 +405,7 @@ h1,h2,h3,.tp,.passage,p{overflow-wrap:break-word}
 /* teleprompter: text first, controls below; full-screen parts hidden until needed */
 .tpwrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .tpfbar,.tpfctl{display:none}
-.dnav{gap:8px} .dgo{display:inline-flex;align-items:center;gap:6px;margin-left:auto} .dgo .in{width:80px;padding:6px 10px;min-height:36px}
+.titem.pending{opacity:.6;cursor:default} .dnav{gap:8px} .dgo{display:inline-flex;align-items:center;gap:6px;margin-left:auto} .dgo .in{width:80px;padding:6px 10px;min-height:36px}
 .aloud-end{display:none;margin-top:14px}
 /* ---------- phones: less chrome, more content ---------- */
 @media (max-width:760px){
@@ -1069,6 +1069,8 @@ function accentVoice(role, def, force){
   const lg=voiceInfo(role).lang.toLowerCase(), ok=v=>v && String(v.lang||'').replace('_','-').toLowerCase().startsWith(lg);
   if(ok(def)) return def; return rankedVoices().find(ok) || def;
 }
+/* newest news first, whatever order the feed file has */
+const byNewest = (a,b) => String(b&&b.date||'').localeCompare(String(a&&a.date||''));
 async function loadAudioIndex(){ try{ const r=await fetch('audio/index.json', {cache:'no-cache'}); if(!r.ok) return; const d=await r.json(); AUD.f=d.f||{}; AUD.kv=d.kv||{}; AUD.tm=d.tm||{}; AUD.ok=Object.keys(AUD.f).length>0; }catch(e){} }
 const recOn = () => S.voicePref.rec!==false;
 const Voice = {
@@ -1360,9 +1362,13 @@ function makeWebDictation(){
     stop(){ want=false; return new Promise(res=>{ try{ rec&&rec.stop(); }catch(e){} setTimeout(res,300); }); }
   };
 }
-async function loadFeedStatic(){
+async function fetchStaticFeed(){
   try{ const d=await fetch('feed.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
-    S.feed.news=arr(d.news&&d.news.articles); S.feed.bne=arr(d.bne&&d.bne.items); }catch(e){}
+    return {news:arr(d.news&&d.news.articles), bne:arr(d.bne&&d.bne.items)}; }catch(e){ return {news:[], bne:[]}; }
+}
+const bneTime = b => { const t=Date.parse(b&&b.date||''); return isNaN(t)?0:t; };
+async function loadFeedStatic(){
+  const f=await fetchStaticFeed(); S.feed.news=f.news.slice().sort(byNewest); S.feed.bne=f.bne.slice().sort((a,b)=>bneTime(b)-bneTime(a));
   S.feed.loaded=true;
 }
 async function getClaude(){ if(!IN_FRAME && !window.claude) return null; for(let i=0;i<24;i++){ if(window.claude && typeof window.claude.use==='function') return window.claude; await new Promise(r=>setTimeout(r,150)); } return null; }
@@ -1395,11 +1401,18 @@ async function initCaps(){
 }
 async function loadFeed(){
   const db=S.caps.db; if(!db) return;
+  let dn=[], dbn=[];
   try{
     const [n,b]=await Promise.all([db.doc('feed/news').get(), db.doc('feed/bne').get()]);
-    S.feed.news = n.exists ? arr((n.data()||{}).articles) : [];
-    S.feed.bne = b.exists ? arr((b.data()||{}).items) : [];
+    dn = n.exists ? arr((n.data()||{}).articles) : [];
+    dbn = b.exists ? arr((b.data()||{}).items) : [];
   }catch(e){}
+  /* lessons from feed.json are recorded with voice #1, so they come first; this version's own articles fill any gaps */
+  const f=await fetchStaticFeed(), seen=new Set();
+  f.news.forEach(a=>{ if(a.bne) seen.add(a.bne); if(a.id) seen.add(a.id); });
+  S.feed.news = f.news.concat(dn.filter(a=>!(a.bne && seen.has(a.bne)) && !seen.has(a.id))).sort(byNewest);
+  const urls=new Set();
+  S.feed.bne = dbn.concat(f.bne).filter(b=>b && b.url && !urls.has(b.url) && urls.add(b.url)).sort((a,b)=>bneTime(b)-bneTime(a));
   S.feed.loaded=true; if(['home','read','speak'].includes(S.view)) render();
 }
 
@@ -1753,7 +1766,7 @@ const WPM=[70,85,100,115,130,145,160,175,190,210];
 const spdLabel = s => s<=3?'chậm, để làm quen' : s<=5?'hơi chậm' : s<=7?'tốc độ nói chuyện bình thường' : s===8?'hơi nhanh' : 'nhanh như phát thanh viên';
 function normArt(a, kind){
   const gl=arr(a.gl||a.glossary).map(g=>Array.isArray(g)?g:[g.w,g.vi]), qs=arr(a.qs).map(q=>Array.isArray(q)?q:[q.q,q.a]);
-  return {id:(kind==='news'?'n_':'')+(a.id||hsh(a.title)), title:String(a.title||''), text:String(a.text||''), lv:a.lv??a.level, kind:kind||a.kind||'article', date:a.date||'', gl, qs, src:a.src||a.source||null, voice:(typeof a.voice==='string'?a.voice:'')};
+  return {id:(kind==='news'?'n_':'')+(a.id||hsh(a.title)), title:String(a.title||''), text:String(a.text||''), lv:a.lv??a.level, kind:kind||a.kind||'article', date:a.date||'', gl, qs, src:a.src||a.source||null, bne:typeof a.bne==='string'?a.bne:'', voice:(typeof a.voice==='string'?a.voice:'')};
 }
 function allArticles(){
   const news=S.feed.news.map(a=>normArt(a,'news'));
@@ -1774,10 +1787,15 @@ function vSpeak(){
 }
 function artItems(list, act){ return list.map((a,k)=>titem(k+1, a.title, `${kindVi(a.kind)}${a.date?' · '+esc(a.date):''} · ${wordCount(a.text)} từ`, lvTag(a.lv), act, `data-id="${esc(a.id)}"`, isDone('RA:'+a.id))).join(''); }
 function bneCard(){
-  const items=S.feed.bne.slice(0,50);
-  return `<section class="card stack"><div class="row"><h2 style="margin-right:auto">Breaking News English</h2><a class="ext small" href="https://breakingnewsenglish.com/" target="_blank" rel="noopener">${icon('link',16)} Mở trang</a></div>
-    <p class="small muted">${items.length?`${items.length} bài mới nhất, tự cập nhật mỗi ngày.`:'Danh sách sẽ tự cập nhật mỗi ngày.'} Bấm để mở trên trang gốc. Muốn luyện đọc to bài nào thì sao chép đoạn tin rồi dán vào mục <b>Bài của tôi</b>.</p>
-    ${items.length?`<div class="list">${items.map(b=>`<a class="titem" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="num">${icon('news',18)}</span><span class="grow"><b>${esc(b.title)}</b><span class="s">${esc(b.date||'')}</span></span>${icon('link',16)}</a>`).join('')}</div>`:''}</section>`;
+  /* every Breaking News English headline opens a lesson inside the app (an article Claude wrote in its own words about the same news) */
+  const items=S.feed.bne.slice(0,50), byUrl={};
+  allArticles().news.forEach(a=>{ if(a.bne) byUrl[a.bne]=a; });
+  const ready=items.filter(b=>byUrl[b.url]).length;
+  return `<section class="card stack"><div class="row"><h2 style="margin-right:auto">Breaking News English</h2>${items.length?`<span class="tag plain">${ready}/${items.length} bài có trong app</span>`:''}</div>
+    <p class="small muted">${items.length?'Bấm vào tin để học ngay trong app: nghe giọng số 1 với chữ chạy theo giọng, tra từ, câu hỏi đọc hiểu, luyện đọc to và từ mới có mẫu câu. Bài do Claude viết lại bằng lời mới dựa trên tin thật, nên câu chữ khác với trang gốc.':'Danh sách sẽ tự cập nhật.'}</p>
+    ${items.length?`<div class="list">${items.map((b,k)=>{ const a=byUrl[b.url];
+      return a ? titem(k+1, a.title, `${esc(b.date||'')} · ${wordCount(a.text)} từ · có giọng đọc`, lvTag(a.lv), 'rOpenArt', `data-id="${esc(a.id)}"`, isDone('RA:'+a.id))
+        : `<div class="titem pending"><span class="num">${icon('news',18)}</span><span class="grow"><b>${esc(b.title)}</b><span class="s">${esc(b.date||'')} · Bài trong app đang được soạn</span></span></div>`; }).join('')}</div>`:''}</section>`;
 }
 function vAloudPick(){
   const U=S.ui.speak, A=allArticles();
@@ -1892,7 +1910,7 @@ function vArticle(a){
   const U=S.ui.read;
   const aloud=`<button class="btn" data-act="rReadAloud" data-id="${esc(a.id)}">${icon('mic',16)} Luyện đọc to bài này</button>`;
   return `<div class="card stack arthead">${backBtn('Danh sách bài','rBackArt')}<div class="row"><span class="tag">${kindVi(a.kind)}</span>${lvTag(a.lv)}${a.date?`<span class="tag plain">${esc(a.date)}</span>`:''}<span class="tag plain">${wordCount(a.text)} từ</span><span class="pc-hide">${voiceTag(a)}</span></div><h1>${esc(a.title)}</h1>
-    ${a.kind==='news'?`<p class="src-note">Bản tin do Claude viết lại bằng tiếng Anh dễ đọc, dựa trên tin thật.${a.src&&a.src.url?` Nguồn: <a class="ext" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.title||a.src.url)}</a>`:''}</p>`:''}
+    ${a.kind==='news'?`<p class="src-note">Bản tin do Claude viết lại bằng tiếng Anh dễ đọc, dựa trên tin thật.${a.src&&a.src.url?` Nguồn: <a class="ext" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.title||a.src.url)}</a>`:''}${a.bne?' Tin này cũng có trên Breaking News English.':''}</p>`:''}
     ${(Player.prep('art:'+a.id, artLines(a), {rate:1}), playerHTML('art:'+a.id, 'Nghe cả bài'))}
     <div class="row aloud-top">${aloud}</div></div>
   <div class="card"><div class="passage">${a.text.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row aloud-end">${aloud}</div></div>

@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261029-oxford-street-traffic-free",
+  "date": "2026-10-29",
+  "lv": 2,
+  "title": "London's Oxford Street Says Goodbye to Traffic",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261029-oxford-street-pedestrianized.html",
+  "src": {"title": "Mayor of London", "url": "https://www.london.gov.uk/mayor-london-marks-momentous-new-era-for-oxford-street-as-it-goes-traffic-free"},
+  "text": "Oxford Street, one of the most famous shopping streets in the world, has become a place for people instead of cars. On Monday, October 26th, almost a kilometer of the busy London road was closed to traffic for good. The traffic-free section runs between Orchard Street and Great Portland Street, an area that includes some of the city's best-known department stores.\n\nThe change means that cars, buses, taxis and even bicycles are no longer allowed on this part of the street. Emergency vehicles and services such as street cleaning can still get through. Several bus routes have been sent along nearby roads instead, which may make some journeys a few minutes longer.\n\nThe Mayor of London, Sadiq Khan, called it a truly important moment for the capital. Plans to remove traffic from Oxford Street have been discussed for decades but were never carried out. This time, public consultations showed strong support, with around seven in ten people backing the idea. A weekend trial last year also helped. During that trial, two thirds of nearby businesses said that their sales were the same or higher than usual.\n\nThe work is far from finished. For now, the street has temporary seats, plants and security barriers. The full redesign is planned to begin in 2027 and will include more than fifty new trees, over one hundred seats and two public squares. Supporters hope that a calmer, cleaner street will encourage visitors to stay longer and spend more. Some critics, however, worry about extra traffic on the surrounding roads.",
+  "gl": [["for good", "vĩnh viễn"], ["section", "đoạn, phần"], ["department store", "cửa hàng bách hóa"], ["emergency vehicle", "xe cấp cứu, cứu hỏa, cảnh sát"], ["consultation", "cuộc lấy ý kiến"], ["back", "ủng hộ"], ["trial", "cuộc thử nghiệm"], ["temporary", "tạm thời"]],
+  "qs": [["Which vehicles are no longer allowed on this part of Oxford Street?", "Cars, buses, taxis and bicycles."], ["How many people supported the plan in the consultations?", "Around seven in ten."], ["What happened during last year's weekend trial?", "Two thirds of nearby businesses said their sales were the same or higher than usual."], ["What will the full redesign include?", "More than fifty new trees, over one hundred seats and two public squares."]]
+ },
+ "vocab_topic": "City life",
+ "vocab": [
+  ["pedestrian", "n", "người đi bộ", "This bridge is only for pedestrians and cyclists.", 1],
+  ["traffic-free", "adj", "không có xe cộ", "The old town center is completely traffic-free on Sundays.", 2],
+  ["consultation", "n", "cuộc tham vấn, lấy ý kiến", "The council held a public consultation about the new park.", 3],
+  ["temporary", "adj", "tạm thời", "She found a temporary job for the summer holidays.", 1],
+  ["redesign", "n", "sự thiết kế lại", "The website looks much cleaner after the redesign.", 2]
+ ],
+ "use": {
+  "pedestrian": [["a pedestrian + crossing / street / zone", "vạch qua đường / phố / khu dành cho người đi bộ", "Always cross the road at the pedestrian crossing.", "Hãy luôn qua đường ở vạch dành cho người đi bộ."], ["be safe / dangerous + for pedestrians", "an toàn / nguy hiểm cho người đi bộ", "This road is dangerous for pedestrians because there is no pavement.", "Con đường này nguy hiểm cho người đi bộ vì không có vỉa hè."]],
+  "traffic-free": [["a traffic-free + street / zone / day", "phố / khu / ngày không xe cộ", "The city holds a traffic-free day once a month.", "Thành phố tổ chức một ngày không xe cộ mỗi tháng."], ["make / turn + N + traffic-free", "biến … thành khu không xe", "The mayor wants to make the old quarter traffic-free.", "Thị trưởng muốn biến khu phố cổ thành nơi không có xe cộ."]],
+  "consultation": [["hold + a (public) consultation + on / about + N", "tổ chức lấy ý kiến về …", "The school held a consultation with parents about the new uniform.", "Nhà trường lấy ý kiến phụ huynh về đồng phục mới."], ["in consultation with + sb", "có tham khảo ý kiến của ai", "The plan was made in consultation with local residents.", "Kế hoạch được lập có tham khảo ý kiến của người dân địa phương."]],
+  "temporary": [["a temporary + job / solution / home", "công việc / giải pháp / chỗ ở tạm thời", "Tape is only a temporary solution for a broken window.", "Băng dính chỉ là giải pháp tạm thời cho cửa sổ vỡ."], ["on a temporary basis", "trên cơ sở tạm thời", "He is working here on a temporary basis until March.", "Anh ấy làm ở đây tạm thời đến tháng Ba."]],
+  "redesign": [["a complete / major + redesign + of + N", "sự thiết kế lại hoàn toàn / lớn của …", "The shop closed for a complete redesign of its interior.", "Cửa hàng đóng cửa để thiết kế lại toàn bộ nội thất."], ["redesign + N + to V", "thiết kế lại cái gì để …", "They redesigned the app to make it easier for older people.", "Họ thiết kế lại ứng dụng để người lớn tuổi dễ dùng hơn."]]
+ }
+}

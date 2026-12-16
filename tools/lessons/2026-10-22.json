@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261022-man-sells-everything-ai-partner",
+  "date": "2026-10-22",
+  "lv": 1,
+  "title": "A Man Sells Everything to Meet a Woman Who Doesn't Exist",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261022-ai-partner.html",
+  "src": {"title": "Cybernews", "url": "https://cybernews.com/ai-news/tiktok-deepfake-jessica-oliveira-tricks-man/"},
+  "text": "A man in Brazil sold all his belongings and traveled about 2,000 kilometers to meet the woman of his dreams. When he arrived, he discovered a painful truth. The woman was not real. She had been created by artificial intelligence.\n\nEdimar Rocha Martins, a 49-year-old builder from the city of Imperatriz, had been watching videos of a young woman on TikTok. The account had more than 300,000 followers. In the videos, the woman said she lived on a farm and was looking for a partner. She promised that the man who moved in with her would be looked after and would never have to work again.\n\nMr Martins believed every word. He left his job, sold his things to pay for a long bus journey, and arrived in the city of Belo Horizonte on October 11th. However, he could not find the woman anywhere. In the end, he asked a local radio station for help. Only then did he learn that the woman in the videos was a computer-generated character.\n\nHe returned home a few days later after another journey of more than fifty hours. Although he lost almost everything, he said he still hopes to find a real partner one day.\n\nThe story shows how realistic fake people online have become. It is wise to be careful with accounts that seem too good to be true, especially when they make big promises. If you have never spoken to someone in a live video call, or if they ask you for money or a big life decision, stop and check first.",
+  "gl": [["belongings", "đồ đạc, tài sản cá nhân"], ["artificial intelligence", "trí tuệ nhân tạo"], ["follower", "người theo dõi"], ["look after", "chăm sóc"], ["computer-generated", "do máy tính tạo ra"], ["realistic", "trông như thật"], ["too good to be true", "tốt đến mức khó tin"], ["wise", "khôn ngoan"]],
+  "qs": [["What did the woman in the videos promise?", "That the man who moved in with her would be looked after and would never have to work again."], ["What did Mr Martins do before his journey?", "He left his job and sold his things to pay for the bus journey."], ["How did he find out the truth?", "He asked a local radio station for help."], ["What should you do if an online account seems too good to be true?", "Be careful, and stop and check before giving money or making a big decision."]]
+ },
+ "vocab_topic": "Social media",
+ "vocab": [
+  ["belongings", "n", "đồ đạc, của cải cá nhân", "Please take all your belongings with you when you leave the train.", 2],
+  ["follower", "n", "người theo dõi (trên mạng xã hội)", "Her cooking channel now has over a million followers.", 1],
+  ["fake", "adj", "giả, không thật", "Be careful, there are many fake news stories online.", 1],
+  ["realistic", "adj", "giống thật; thực tế", "The robot dog looks surprisingly realistic.", 2],
+  ["too good to be true", "idiom", "tốt đến mức khó tin là thật", "A free holiday for answering one question sounds too good to be true.", 2]
+ ],
+ "use": {
+  "belongings": [["pack / collect + your belongings", "thu dọn đồ đạc", "We packed our belongings and left the hotel at noon.", "Chúng tôi thu dọn đồ đạc và rời khách sạn lúc trưa."], ["personal belongings", "đồ dùng cá nhân", "Please keep an eye on your personal belongings at all times.", "Vui lòng luôn để ý đến đồ dùng cá nhân của bạn."]],
+  "follower": [["have / gain + N + followers", "có / tăng thêm … người theo dõi", "Her account gained ten thousand followers in one week.", "Tài khoản của cô ấy tăng thêm mười nghìn người theo dõi trong một tuần."], ["a follower of + sb / sth", "người hâm mộ, theo dõi ai / cái gì", "My dad has been a follower of this football club for years.", "Bố tôi là người hâm mộ câu lạc bộ bóng đá này nhiều năm rồi."]],
+  "fake": [["a fake + account / profile / photo", "tài khoản / hồ sơ / ảnh giả", "Someone created a fake account using my name and photos.", "Ai đó đã tạo tài khoản giả bằng tên và ảnh của tôi."], ["It turned out to be fake", "hóa ra là đồ giả", "The expensive bag she bought online turned out to be fake.", "Chiếc túi đắt tiền cô ấy mua trên mạng hóa ra là hàng giả."]],
+  "realistic": [["look / seem + realistic", "trông / có vẻ như thật", "The fake flowers on the table look very realistic.", "Những bông hoa giả trên bàn trông rất như thật."], ["a realistic + goal / plan / price", "mục tiêu / kế hoạch / giá cả thực tế", "Set a realistic goal, like reading twenty pages a day.", "Hãy đặt mục tiêu thực tế, như đọc hai mươi trang mỗi ngày."]],
+  "too good to be true": [["sound / seem + too good to be true", "nghe / có vẻ tốt đến mức khó tin", "The price of that apartment seems too good to be true.", "Giá căn hộ đó có vẻ rẻ đến mức khó tin."], ["If it sounds too good to be true, it probably is", "nghe quá tốt thì có lẽ là lừa", "My mom always says if it sounds too good to be true, it probably is.", "Mẹ tôi luôn nói nếu nghe quá tốt thì có lẽ là lừa đảo."]]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261015-honey-bee-stinger-pump",
+  "date": "2026-10-15",
+  "lv": 3,
+  "title": "Why a Bee Sting Keeps Hurting After the Bee Has Gone",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261015-honey-bee-stinger.html",
+  "src": {"title": "ScienceBlog", "url": "https://scienceblog.com/?p=605164"},
+  "text": "Anyone who has been stung by a honey bee knows that the pain does not stop when the bee flies away. The stinger stays in the skin and keeps pushing venom into the body. Scientists have known for more than a hundred years that a bee's stinger contains tiny pumps. Now, researchers in Australia have finally shown exactly how those pumps keep working on their own.\n\nThe team, from Macquarie University and the University of New South Wales in Canberra, spent five years on the project. Their study was published on October 12th in the scientific journal PNAS. To watch the stinger in action, they placed stingers that had been removed from bees into a clear gel that behaves like skin. Then they filmed them with high-speed cameras and created detailed three-dimensional scans.\n\nThe videos revealed a clever design. A bee's stinger is made of two thin blades that slide up and down next to each other. Each blade carries a small, flexible valve inside a chamber full of venom. As the blades move, the valves change shape and act like two pistons. Because they move in opposite directions, one is always pushing venom forward. The same movement also drives the stinger deeper into the skin, so the pumping and the digging happen together.\n\nThe lead author, Dr Fiorella Ramirez-Esquivel, said the unusual shape of the valves is the key to the whole system. The researchers even recreated the design using a 3D printer. They hope the idea could one day inspire very small pumps for medical devices, although that has not been tested yet.",
+  "gl": [["sting", "đốt, chích"], ["venom", "nọc độc"], ["journal", "tạp chí (khoa học)"], ["high-speed camera", "máy quay tốc độ cao"], ["reveal", "tiết lộ, cho thấy"], ["valve", "van"], ["piston", "pít-tông"], ["inspire", "truyền cảm hứng"]],
+  "qs": [["What had scientists known for more than a hundred years?", "That a bee's stinger contains tiny pumps."], ["How did the researchers watch the stinger working?", "They placed removed stingers in a clear gel that behaves like skin and filmed them with high-speed cameras."], ["Why does the stinger pump venom all the time?", "Its two valves act like pistons moving in opposite directions, so one is always pushing venom forward."], ["What might the design inspire in the future?", "Very small pumps for medical devices."]]
+ },
+ "vocab_topic": "Science & Research",
+ "vocab": [
+  ["sting", "v", "đốt, chích (côn trùng)", "A wasp stung my brother on the arm at the picnic.", 1],
+  ["venom", "n", "nọc độc", "Some snakes use their venom to catch small animals.", 2],
+  ["reveal", "v", "tiết lộ, cho thấy", "The test revealed a small problem with the engine.", 2],
+  ["flexible", "adj", "dẻo, linh hoạt", "This phone case is made of soft, flexible plastic.", 2],
+  ["inspire", "v", "truyền cảm hứng", "Her teacher inspired her to become a scientist.", 2]
+ ],
+ "use": {
+  "sting": [["be / get stung + by + N", "bị cái gì đốt", "I got stung by a bee while I was picking flowers.", "Tôi bị ong đốt khi đang hái hoa."], ["Sth + stings", "(vết thương, mắt) rát, xót", "The soap got in my eyes and it really stings.", "Xà phòng dính vào mắt và rát quá."]],
+  "venom": [["inject / release + venom", "tiêm / tiết ra nọc độc", "The spider injects venom into its prey to stop it moving.", "Con nhện tiêm nọc độc vào con mồi để nó không cử động được."], ["snake / bee + venom", "nọc rắn / nọc ong", "Scientists are studying snake venom to make new medicines.", "Các nhà khoa học đang nghiên cứu nọc rắn để làm thuốc mới."]],
+  "reveal": [["reveal + that + mệnh đề", "cho thấy rằng …", "The report revealed that most students skip breakfast.", "Báo cáo cho thấy phần lớn học sinh bỏ bữa sáng."], ["reveal + a secret / the truth + to + sb", "tiết lộ bí mật / sự thật cho ai", "She finally revealed the secret to her best friend.", "Cuối cùng cô ấy cũng tiết lộ bí mật cho bạn thân."]],
+  "flexible": [["flexible + working hours / schedule", "giờ làm / lịch linh hoạt", "My new job has flexible working hours, so I can pick up my kids.", "Công việc mới có giờ làm linh hoạt nên tôi có thể đón con."], ["be flexible + about + N", "linh hoạt về việc gì", "We can be flexible about the date of the meeting.", "Chúng ta có thể linh hoạt về ngày họp."]],
+  "inspire": [["inspire + sb + to V", "truyền cảm hứng cho ai làm gì", "The documentary inspired me to stop using plastic bags.", "Bộ phim tài liệu truyền cảm hứng cho tôi ngừng dùng túi ni lông."], ["be inspired by + N", "được truyền cảm hứng bởi …", "The design of the building was inspired by a lotus flower.", "Thiết kế tòa nhà được lấy cảm hứng từ hoa sen."]]
+ }
+}

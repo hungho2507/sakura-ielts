@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261203-eu-winter-energy-prices",
+  "date": "2026-10-01",
+  "lv": 3,
+  "title": "Europe Prepares for a Costly Winter as Energy Prices Stay High",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261001-energy-price-crisis.html",
+  "src": {
+   "title": "RTÉ News",
+   "url": "https://www.rte.ie/news/business/2026/0929/1593394-eu-warns-of-very-high-energy-prices/"
+  },
+  "text": "Europe is bracing for an expensive winter. Dan Jørgensen, the European Commissioner for Energy and Housing, has warned that oil and gas prices are likely to remain very high in the coming months. He gave the warning at the end of September, after EU energy ministers held an informal meeting at Dublin Castle in Ireland.\n\nJørgensen stressed that the problem is cost rather than supply: Europe is not expected to run out of gas, but heating homes and running businesses will be expensive. He linked the rise in prices mainly to the conflict between the United States and Iran and to wider instability in the Middle East. According to the news agency AFP, he said the EU had already paid around 100 billion euros extra for energy this year without receiving any more gas or oil in return.\n\nIn mid-October, the European Commission repeated its concern, saying it expected an extremely difficult winter and describing the situation as an affordability crisis that was hard to predict. Jørgensen added that millions of families could find it harder to pay their heating bills.\n\nSeveral responses are on the table. The Commission has proposed targeted financial support for vulnerable households and companies, and it is considering a delay to part of its new rules on methane emissions in order to ease pressure on the energy market. In the longer term, Jørgensen argues that Europe must reduce its dependence on imported fossil fuels by producing more clean energy at home and using electricity in place of oil and gas wherever possible.",
+  "gl": [
+   [
+    "bracing for",
+    "chuẩn bị tinh thần đối phó với"
+   ],
+   [
+    "informal meeting",
+    "cuộc họp không chính thức"
+   ],
+   [
+    "instability",
+    "sự bất ổn"
+   ],
+   [
+    "affordability crisis",
+    "khủng hoảng về khả năng chi trả"
+   ],
+   [
+    "vulnerable",
+    "dễ bị tổn thương, yếu thế"
+   ],
+   [
+    "ease pressure",
+    "giảm bớt áp lực"
+   ],
+   [
+    "dependence on",
+    "sự phụ thuộc vào"
+   ]
+  ],
+  "qs": [
+   [
+    "Who gave the warning after the meeting at Dublin Castle?",
+    "Dan Jørgensen, the EU Commissioner for Energy and Housing."
+   ],
+   [
+    "Is Europe expected to run out of gas this winter?",
+    "No. The problem is high prices, not a lack of supply."
+   ],
+   [
+    "What long-term solution does Jørgensen suggest?",
+    "Relying less on imported fossil fuels by producing more clean energy at home and using more electricity."
+   ]
+  ]
+ },
+ "vocab_topic": "Energy",
+ "vocab": [
+  [
+   "brace for",
+   "phr v",
+   "chuẩn bị tinh thần đối phó với",
+   "Residents are bracing for a strong typhoon this weekend.",
+   3
+  ],
+  [
+   "instability",
+   "n",
+   "sự bất ổn",
+   "Political instability has scared away foreign investors.",
+   3
+  ],
+  [
+   "affordability",
+   "n",
+   "khả năng chi trả",
+   "The affordability of housing is a big problem in big cities.",
+   3
+  ],
+  [
+   "vulnerable",
+   "adj",
+   "dễ bị tổn thương, yếu thế",
+   "Old people are more vulnerable to the cold.",
+   2
+  ],
+  [
+   "dependence",
+   "n",
+   "sự phụ thuộc",
+   "We need to reduce our dependence on plastic.",
+   2
+  ]
+ ],
+ "use": {
+  "brace for": [
+   [
+    "brace (yourself) for + N",
+    "chuẩn bị tinh thần cho …",
+    "Brace yourself for some bad news about the exam results.",
+    "Hãy chuẩn bị tinh thần cho tin xấu về kết quả thi."
+   ],
+   [
+    "be braced for + N",
+    "đã sẵn sàng đối phó với …",
+    "The town is braced for heavy flooding tonight.",
+    "Thị trấn đã sẵn sàng đối phó với lũ lớn tối nay."
+   ]
+  ],
+  "instability": [
+   [
+    "political / economic + instability",
+    "bất ổn chính trị / kinh tế",
+    "Economic instability made it hard for families to plan ahead.",
+    "Bất ổn kinh tế khiến các gia đình khó lập kế hoạch."
+   ],
+   [
+    "a period of + instability",
+    "một giai đoạn bất ổn",
+    "The company went through a long period of instability.",
+    "Công ty trải qua một giai đoạn bất ổn kéo dài."
+   ]
+  ],
+  "affordability": [
+   [
+    "the affordability of + N",
+    "khả năng chi trả cho …",
+    "Students worry about the affordability of university education.",
+    "Sinh viên lo lắng về khả năng chi trả học phí đại học."
+   ],
+   [
+    "an affordability + crisis / problem",
+    "khủng hoảng / vấn đề về khả năng chi trả",
+    "Many cities are facing a housing affordability crisis.",
+    "Nhiều thành phố đang đối mặt khủng hoảng về giá nhà."
+   ]
+  ],
+  "vulnerable": [
+   [
+    "be vulnerable + to + N",
+    "dễ bị ảnh hưởng bởi …",
+    "Young children are vulnerable to infections in winter.",
+    "Trẻ nhỏ dễ bị nhiễm trùng vào mùa đông."
+   ],
+   [
+    "vulnerable + people / groups / households",
+    "người / nhóm / hộ yếu thế",
+    "The charity gives free meals to vulnerable people.",
+    "Tổ chức từ thiện phát bữa ăn miễn phí cho người yếu thế."
+   ]
+  ],
+  "dependence": [
+   [
+    "dependence + on + N",
+    "sự phụ thuộc vào …",
+    "His dependence on coffee is getting worse every year.",
+    "Sự phụ thuộc vào cà phê của anh ấy ngày càng tệ."
+   ],
+   [
+    "reduce / end + dependence",
+    "giảm / chấm dứt sự phụ thuộc",
+    "Solar panels can reduce our dependence on the power grid.",
+    "Pin mặt trời có thể giảm sự phụ thuộc của chúng ta vào lưới điện."
+   ]
+  ]
+ }
+}

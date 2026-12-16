@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261215-canada-foreign-spy-service",
+  "date": "2026-12-14",
+  "lv": 3,
+  "title": "Canada Creates Its First Foreign Spy Service",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2612/261214-canada-spy-service.html",
+  "src": {
+   "title": "Associated Press",
+   "url": "https://www.wsbtv.com/news/world/canada-will-create/4OHPHN4RZE33JJ2O2ND4EON3VA/"
+  },
+  "text": "Canada is setting up its own foreign intelligence service for the first time. Prime Minister Mark Carney made the announcement on Thursday, 10 December, at the headquarters of the Canadian Security Intelligence Service (CSIS). The new service will send officers abroad to collect information about trade, diplomacy and global politics, such as what another government hopes to win in a trade negotiation.\n\nUntil now, Canada has been the only member of the G7 group of wealthy nations without a foreign human intelligence service. CSIS already works overseas, but mainly on threats to Canada's own security, such as terrorism and foreign interference. A separate body, the Communications Security Establishment, gathers foreign intelligence by electronic means. Carney pointed out that Canada's rivals all run foreign spy agencies and use them against the country. He said officials began preparing for the new service about a year and a half ago, soon after his government took office.\n\nFor now, the service will operate inside CSIS, and the government will decide later whether it should become a separate agency. A bill to define its powers is expected in early 2027. When reporters asked whether Canada's new spies would have a \"licence to kill\", Carney said no and explained that their job is simply to gather information.\n\nAnalysts link the move to tense relations with the United States under President Donald Trump, including a trade war between the two neighbours. For decades, Canada has depended on its \"Five Eyes\" partners, the US, the UK, Australia and New Zealand, for much of its foreign intelligence. Carney said cooperation with the US will continue, but that Canada sometimes has different priorities and needs a Canadian view of world events.",
+  "gl": [
+   [
+    "intelligence service",
+    "cơ quan tình báo"
+   ],
+   [
+    "diplomacy",
+    "ngoại giao"
+   ],
+   [
+    "foreign interference",
+    "sự can thiệp của nước ngoài"
+   ],
+   [
+    "rivals",
+    "các đối thủ"
+   ],
+   [
+    "took office",
+    "nhậm chức"
+   ],
+   [
+    "define its powers",
+    "xác định quyền hạn của nó"
+   ],
+   [
+    "depended on",
+    "phụ thuộc vào"
+   ]
+  ],
+  "qs": [
+   [
+    "What kind of information will the new service collect abroad?",
+    "Information about trade, diplomacy and global politics."
+   ],
+   [
+    "What made Canada different from the other G7 countries?",
+    "It was the only one without a foreign human intelligence service."
+   ],
+   [
+    "Who are Canada's \"Five Eyes\" partners?",
+    "The US, the UK, Australia and New Zealand."
+   ]
+  ]
+ },
+ "vocab_topic": "Government & Tax",
+ "vocab": [
+  [
+   "intelligence",
+   "n",
+   "tình báo; thông tin tình báo",
+   "The police received intelligence about a planned robbery.",
+   3
+  ],
+  [
+   "diplomacy",
+   "n",
+   "ngoại giao",
+   "The conflict was finally solved through careful diplomacy.",
+   3
+  ],
+  [
+   "interference",
+   "n",
+   "sự can thiệp, xen vào",
+   "Teenagers often hate any interference from their parents.",
+   3
+  ],
+  [
+   "rival",
+   "n",
+   "đối thủ",
+   "The two companies have been rivals for many years.",
+   2
+  ],
+  [
+   "depend on",
+   "phr v",
+   "phụ thuộc vào, dựa vào",
+   "Many small villages depend on tourism to survive.",
+   1
+  ]
+ ],
+ "use": {
+  "intelligence": [
+   [
+    "gather / collect + intelligence",
+    "thu thập thông tin tình báo",
+    "The agency gathers intelligence to protect the country from attacks.",
+    "Cơ quan này thu thập tin tình báo để bảo vệ đất nước khỏi các cuộc tấn công."
+   ],
+   [
+    "an intelligence + service / agency / officer",
+    "cơ quan / sĩ quan tình báo",
+    "Her father worked as an intelligence officer for twenty years.",
+    "Bố cô ấy làm sĩ quan tình báo suốt hai mươi năm."
+   ]
+  ],
+  "diplomacy": [
+   [
+    "through + diplomacy",
+    "bằng con đường ngoại giao",
+    "Both sides hope to end the dispute through diplomacy, not war.",
+    "Hai bên hy vọng chấm dứt tranh chấp bằng ngoại giao, không phải chiến tranh."
+   ],
+   [
+    "use + diplomacy (khéo léo)",
+    "khéo léo trong cư xử",
+    "It took a lot of diplomacy to stop my two sisters arguing.",
+    "Phải rất khéo léo mới khiến hai chị em tôi thôi cãi nhau."
+   ]
+  ],
+  "interference": [
+   [
+    "interference + in / with + N",
+    "sự can thiệp vào …",
+    "The players complained about interference in their private lives.",
+    "Các cầu thủ phàn nàn về việc bị can thiệp vào đời tư."
+   ],
+   [
+    "without + interference + from + sb",
+    "không có sự can thiệp của ai",
+    "Children need time to play without interference from adults.",
+    "Trẻ em cần thời gian chơi mà không bị người lớn can thiệp."
+   ]
+  ],
+  "rival": [
+   [
+    "a rival + team / company / brand",
+    "đội / công ty / thương hiệu đối thủ",
+    "He left to work for a rival company across the street.",
+    "Anh ấy nghỉ việc để làm cho công ty đối thủ bên kia đường."
+   ],
+   [
+    "main / biggest + rival",
+    "đối thủ chính / lớn nhất",
+    "Our team beat its biggest rival in the final.",
+    "Đội chúng tôi đánh bại đối thủ lớn nhất trong trận chung kết."
+   ]
+  ],
+  "depend on": [
+   [
+    "depend on + sb / sth + for + N",
+    "dựa vào ai / cái gì để có …",
+    "Many students depend on their parents for money.",
+    "Nhiều sinh viên dựa vào bố mẹ để có tiền tiêu."
+   ],
+   [
+    "It depends on + N / wh-",
+    "còn tùy vào …",
+    "Whether we go to the beach depends on the weather.",
+    "Có đi biển hay không còn tùy vào thời tiết."
+   ]
+  ]
+ }
+}

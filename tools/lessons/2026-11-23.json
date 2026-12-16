@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261124-penny-law-signed",
+  "date": "2026-11-23",
+  "lv": 3,
+  "title": "America Says Goodbye to the Penny After More Than 230 Years",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2611/261123-penny-coin.html",
+  "src": {
+   "title": "Roll Call",
+   "url": "https://rollcall.com/2026/11/20/trump-signs-bill-to-halt-penny-production"
+  },
+  "text": "President Donald Trump signed the Common Cents Act into law on Friday, 20 November, officially ending the production of one-cent coins for everyday use in the United States. In practice, the law confirms a change that had already happened: the US Mint struck its final circulating penny in Philadelphia on 12 November 2025, following an executive order the president issued earlier that year.\n\nThe main argument against the coin was financial. A penny is made mostly of zinc with a thin copper coating, yet in recent years each one has cost the government roughly three to four cents to produce, far more than it is worth. Treasury officials estimate that stopping production will save about 56 million dollars a year in materials alone. In the Senate, the bill passed without any objection.\n\nPennies will not vanish from people's pockets overnight. Coins already in circulation remain legal tender, and the Mint may still produce special pennies for collectors. However, because fewer coins will be available, the law allows shops to round cash payments to the nearest five cents when they cannot give exact change. A bill of 18 dollars and 67 cents, for example, could become 18 dollars and 65 cents. Payments made by card or bank transfer are not affected.\n\nThe one-cent coin has been part of American life since 1793, and lawmakers have discussed abolishing it since at least 1989. Now, after more than two centuries, the small copper-coloured coin is slowly becoming a piece of history.",
+  "gl": [
+   [
+    "struck",
+    "đúc (tiền xu), quá khứ của strike"
+   ],
+   [
+    "circulating",
+    "đang lưu hành"
+   ],
+   [
+    "executive order",
+    "sắc lệnh hành pháp của tổng thống"
+   ],
+   [
+    "far more than it is worth",
+    "cao hơn nhiều so với giá trị của nó"
+   ],
+   [
+    "legal tender",
+    "tiền tệ hợp pháp, được dùng để thanh toán"
+   ],
+   [
+    "round",
+    "làm tròn (số tiền)"
+   ],
+   [
+    "exact change",
+    "tiền lẻ trả vừa đúng số tiền"
+   ]
+  ],
+  "qs": [
+   [
+    "When and where did the US Mint make its last penny for everyday use?",
+    "On 12 November 2025, in Philadelphia."
+   ],
+   [
+    "Why did the government want to stop making pennies?",
+    "Each penny cost about three to four cents to make, more than its value."
+   ],
+   [
+    "What can shops do with cash payments under the new law?",
+    "Round them to the nearest five cents when they cannot give exact change."
+   ]
+  ]
+ },
+ "vocab_topic": "Money & Finance",
+ "vocab": [
+  [
+   "coin",
+   "n",
+   "đồng xu",
+   "He keeps all his small coins in a glass jar.",
+   1
+  ],
+  [
+   "circulation",
+   "n",
+   "sự lưu hành",
+   "The old notes are no longer in circulation.",
+   3
+  ],
+  [
+   "round",
+   "v",
+   "làm tròn (số)",
+   "Please round the answer to two decimal places.",
+   2
+  ],
+  [
+   "abolish",
+   "v",
+   "bãi bỏ",
+   "The school abolished its strict rules about hairstyles.",
+   3
+  ],
+  [
+   "exact change",
+   "n",
+   "tiền vừa đủ, không cần thối",
+   "The bus driver asked passengers to have the exact change.",
+   2
+  ]
+ ],
+ "use": {
+  "coin": [
+   [
+    "toss / flip + a coin",
+    "tung đồng xu",
+    "We tossed a coin to decide who would pay for dinner.",
+    "Chúng tôi tung đồng xu để quyết định ai trả tiền ăn tối."
+   ],
+   [
+    "pay + in coins",
+    "trả bằng tiền xu",
+    "The little boy paid for his ice cream in coins.",
+    "Cậu bé trả tiền kem bằng tiền xu."
+   ]
+  ],
+  "circulation": [
+   [
+    "in / out of + circulation",
+    "đang / không còn lưu hành",
+    "Some old banknotes are now out of circulation.",
+    "Một số tờ tiền cũ hiện không còn lưu hành."
+   ],
+   [
+    "blood + circulation",
+    "sự tuần hoàn máu",
+    "Walking every day is good for your blood circulation.",
+    "Đi bộ mỗi ngày tốt cho tuần hoàn máu."
+   ]
+  ],
+  "round": [
+   [
+    "round + up / down + N (to + N)",
+    "làm tròn lên / xuống",
+    "The shop rounded the price down to the nearest thousand.",
+    "Cửa hàng làm tròn giá xuống đến hàng nghìn gần nhất."
+   ],
+   [
+    "round + N + to the nearest + N",
+    "làm tròn đến … gần nhất",
+    "Round your answer to the nearest whole number.",
+    "Hãy làm tròn đáp án đến số nguyên gần nhất."
+   ]
+  ],
+  "abolish": [
+   [
+    "abolish + a law / tax / system",
+    "bãi bỏ luật / thuế / hệ thống",
+    "Many people want the government to abolish the new tax.",
+    "Nhiều người muốn chính phủ bãi bỏ loại thuế mới."
+   ],
+   [
+    "be abolished + in + năm",
+    "bị bãi bỏ vào năm …",
+    "The old exam system was abolished in 2020.",
+    "Hệ thống thi cũ bị bãi bỏ vào năm 2020."
+   ]
+  ],
+  "exact change": [
+   [
+    "have / give + the exact change",
+    "có / đưa tiền vừa đủ",
+    "Please have the exact change ready when you get on.",
+    "Vui lòng chuẩn bị tiền vừa đủ khi lên xe."
+   ],
+   [
+    "Exact change only",
+    "chỉ nhận tiền vừa đủ (không thối)",
+    "The parking machine says exact change only.",
+    "Máy đỗ xe ghi chỉ nhận tiền vừa đủ."
+   ]
+  ]
+ }
+}

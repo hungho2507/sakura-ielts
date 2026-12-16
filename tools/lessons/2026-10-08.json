@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261008-plague-lab-worker-death",
+  "date": "2026-10-08",
+  "lv": 4,
+  "title": "A Lab Worker's Death in Siberia Raises Safety Questions",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261008-suspected-pneumonic-plague.html",
+  "src": {"title": "Lab Manager", "url": "https://www.labmanager.com/lab-worker-s-death-puts-biosafety-response-planning-in-focus-36072"},
+  "text": "The death of a young laboratory worker in Siberia has led to worried questions about safety at research centers that study dangerous diseases. The 28-year-old woman worked at an institute near the city of Irkutsk that carries out research on plague. She became ill in late September, was taken to hospital, and died on October 2nd from a severe form of pneumonia.\n\nWhat caused her illness is still not clear. Some media reports claimed that she had broken a test tube containing plague bacteria while she was working. A regional official also suggested at first that plague might be to blame. Plague can affect the lungs, and this form, called pneumonic plague, can spread from person to person and is very dangerous if it is not treated quickly with antibiotics. However, Russia's health authorities later said that they had found no evidence of an accident involving dangerous germs, and no proof that her death was connected to her work.\n\nAs a precaution, nearly 200 people who had been in contact with the woman were placed under medical observation, and some hospitals limited visits. A few days later, officials said that no plague cases had been found among these contacts, and most of the people were allowed to go home. The World Health Organization said that no cause of death had been officially confirmed and that tests were still being carried out.\n\nHealth agencies in other countries, including the United States, said they were following the situation closely. Experts say the case shows why openness matters. Laboratories that handle dangerous germs need strict safety rules, good training and a culture in which workers feel able to report mistakes immediately.",
+  "gl": [["laboratory", "phòng thí nghiệm"], ["plague", "bệnh dịch hạch"], ["pneumonia", "viêm phổi"], ["bacteria", "vi khuẩn"], ["antibiotic", "thuốc kháng sinh"], ["precaution", "biện pháp phòng ngừa"], ["under observation", "đang được theo dõi"], ["openness", "sự minh bạch, cởi mở"]],
+  "qs": [["What did the woman die from, according to official reports?", "A severe form of pneumonia."], ["What did Russia's health authorities say about the cause?", "They found no evidence of an accident with dangerous germs and no proof her death was linked to her work."], ["What happened to the people who had been in contact with her?", "About 200 were placed under medical observation; no plague cases were found and most went home."], ["What do experts say laboratories need?", "Strict safety rules, good training and a culture where workers report mistakes immediately."]]
+ },
+ "vocab_topic": "Health",
+ "vocab": [
+  ["precaution", "n", "biện pháp phòng ngừa", "As a precaution, wash your hands before every meal.", 2],
+  ["bacteria", "n", "vi khuẩn", "Cooking meat properly kills harmful bacteria.", 2],
+  ["antibiotic", "n", "thuốc kháng sinh", "The doctor gave me antibiotics for my throat infection.", 2],
+  ["evidence", "n", "bằng chứng", "There is no evidence that the drink improves your memory.", 2],
+  ["confirm", "v", "xác nhận", "Please call the hotel to confirm your booking.", 1]
+ ],
+ "use": {
+  "precaution": [["as a precaution", "để phòng ngừa", "As a precaution, the school closed early before the storm.", "Để phòng ngừa, trường cho nghỉ sớm trước cơn bão."], ["take + precautions + against + N", "thực hiện biện pháp phòng ngừa …", "Travelers should take precautions against mosquito bites.", "Du khách nên có biện pháp phòng chống muỗi đốt."]],
+  "bacteria": [["kill / spread + bacteria", "diệt / lây lan vi khuẩn", "Dirty towels can spread bacteria around the house.", "Khăn bẩn có thể làm lây lan vi khuẩn khắp nhà."], ["harmful / good + bacteria", "vi khuẩn có hại / có lợi", "Yogurt contains good bacteria that help digestion.", "Sữa chua chứa vi khuẩn có lợi giúp tiêu hóa."]],
+  "antibiotic": [["take / prescribe + antibiotics", "uống / kê đơn thuốc kháng sinh", "The doctor prescribed antibiotics for a week.", "Bác sĩ kê thuốc kháng sinh trong một tuần."], ["be on antibiotics", "đang dùng kháng sinh", "I can't drink alcohol because I'm on antibiotics.", "Tôi không thể uống rượu vì đang dùng kháng sinh."]],
+  "evidence": [["evidence + of / for + N", "bằng chứng về …", "Scientists found evidence of water on the planet.", "Các nhà khoa học tìm thấy bằng chứng về nước trên hành tinh đó."], ["There is no / little + evidence + that + mệnh đề", "không có / có ít bằng chứng rằng …", "There is little evidence that the new diet really works.", "Có rất ít bằng chứng cho thấy chế độ ăn mới thực sự hiệu quả."]],
+  "confirm": [["confirm + that + mệnh đề", "xác nhận rằng …", "The airline confirmed that our flight was on time.", "Hãng bay xác nhận chuyến bay của chúng tôi đúng giờ."], ["confirm + a booking / an appointment / an order", "xác nhận đặt chỗ / cuộc hẹn / đơn hàng", "You will get an email to confirm your order.", "Bạn sẽ nhận được email xác nhận đơn hàng."]]
+ }
+}

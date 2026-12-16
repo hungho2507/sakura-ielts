@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261207-african-youth-abroad",
+  "date": "2026-12-07",
+  "lv": 2,
+  "title": "Fewer Young Africans Plan to Leave Home, and More Look to China",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2612/261207-african-youth-survey.html",
+  "src": {
+   "title": "IOL",
+   "url": "https://iol.co.za/lifestyle/2026-12-04-the-surprising-shift-in-young-africans-plans-to-leave-home/"
+  },
+  "text": "Fewer young people in Africa are thinking about moving to another country, according to a large survey released in early December. The African Youth Survey, paid for by the Ichikowitz Family Foundation and carried out by the research company PSB Insights, interviewed 4,901 people aged 18 to 24 in 16 African countries. In the countries that have been tracked since 2020, the share of young people considering a move abroad within the next three years fell from 62 percent in 2024 to 52 percent this year.\n\nThe survey also asked where young people would most like to go. The United States is still the top choice, picked by 45 percent of those thinking of leaving. Other parts of North America, such as Canada, came next with 30 percent, followed by western Europe with 17 percent. China was just behind on 16 percent, up three points since 2024, so it now almost matches western Europe as a place to study and work. Inside Africa, South Africa is the most popular destination.\n\nMany young people do not plan to leave for good. About two thirds (68 percent) of those thinking about going abroad see it as a temporary step, while only 27 percent want to settle permanently. Jobs and money are still the main reason to go, mentioned by 49 percent, but more young people now hope to get a better education: 44 percent, compared with 39 percent two years ago.\n\nThe foundation's founder, Ivor Ichikowitz, said young Africans increasingly see time overseas as a stepping stone rather than a final goodbye. He said more should be done to create study and job opportunities, both at home and through short-term programmes abroad.",
+  "gl": [
+   [
+    "survey",
+    "cuộc khảo sát"
+   ],
+   [
+    "carried out",
+    "tiến hành, thực hiện"
+   ],
+   [
+    "considering",
+    "đang cân nhắc"
+   ],
+   [
+    "destination",
+    "điểm đến"
+   ],
+   [
+    "temporary",
+    "tạm thời"
+   ],
+   [
+    "settle permanently",
+    "định cư lâu dài"
+   ],
+   [
+    "stepping stone",
+    "bước đệm"
+   ]
+  ],
+  "qs": [
+   [
+    "How many young people took part in the survey, and how old were they?",
+    "4,901 people aged 18 to 24."
+   ],
+   [
+    "What share of young people were considering moving abroad in 2024, and what share in 2026?",
+    "62 percent in 2024 and 52 percent in 2026."
+   ],
+   [
+    "Which country is now almost as popular as western Europe as a destination, and what share chose it?",
+    "China, chosen by 16 percent."
+   ]
+  ]
+ },
+ "vocab_topic": "Population & Migration",
+ "vocab": [
+  [
+   "abroad",
+   "adv",
+   "ở nước ngoài, ra nước ngoài",
+   "My cousin wants to study abroad after high school.",
+   1
+  ],
+  [
+   "destination",
+   "n",
+   "điểm đến",
+   "Da Nang has become a popular destination for families.",
+   2
+  ],
+  [
+   "settle",
+   "v",
+   "định cư, ổn định cuộc sống",
+   "After years of travel, they decided to settle in a small town.",
+   2
+  ],
+  [
+   "permanently",
+   "adv",
+   "vĩnh viễn, lâu dài",
+   "The shop on the corner has closed permanently.",
+   2
+  ],
+  [
+   "stepping stone",
+   "n",
+   "bước đệm",
+   "This part-time job is a stepping stone to a better career.",
+   3
+  ]
+ ],
+ "use": {
+  "abroad": [
+   [
+    "study / work / travel + abroad",
+    "du học / làm việc / du lịch ở nước ngoài",
+    "She saved money for two years to travel abroad.",
+    "Cô ấy tiết kiệm tiền hai năm để đi du lịch nước ngoài."
+   ],
+   [
+    "from abroad",
+    "từ nước ngoài",
+    "Many students from abroad come here to learn Vietnamese.",
+    "Nhiều sinh viên từ nước ngoài đến đây học tiếng Việt."
+   ]
+  ],
+  "destination": [
+   [
+    "a popular / tourist + destination",
+    "điểm đến nổi tiếng / du lịch",
+    "Ha Long Bay is a popular destination for foreign visitors.",
+    "Vịnh Hạ Long là điểm đến được du khách nước ngoài yêu thích."
+   ],
+   [
+    "reach / arrive at + your destination",
+    "đến nơi",
+    "We finally reached our destination after a ten-hour drive.",
+    "Cuối cùng chúng tôi cũng đến nơi sau mười giờ lái xe."
+   ]
+  ],
+  "settle": [
+   [
+    "settle + in + nơi chốn",
+    "định cư ở đâu",
+    "My grandparents settled in Ho Chi Minh City in the 1980s.",
+    "Ông bà tôi định cư ở Thành phố Hồ Chí Minh vào thập niên 1980."
+   ],
+   [
+    "settle down",
+    "ổn định cuộc sống (lập gia đình, có nhà)",
+    "He wants to travel more before he settles down.",
+    "Anh ấy muốn đi du lịch thêm trước khi ổn định cuộc sống."
+   ]
+  ],
+  "permanently": [
+   [
+    "close / move / live + permanently",
+    "đóng cửa / chuyển / sống vĩnh viễn",
+    "They moved permanently to Canada last spring.",
+    "Họ chuyển hẳn sang Canada vào mùa xuân năm ngoái."
+   ],
+   [
+    "be permanently + damaged / closed",
+    "bị hỏng / đóng cửa vĩnh viễn",
+    "Loud music can leave your hearing permanently damaged.",
+    "Nhạc quá to có thể làm thính giác bị tổn thương vĩnh viễn."
+   ]
+  ],
+  "stepping stone": [
+   [
+    "a stepping stone + to / towards + N",
+    "bước đệm để đến …",
+    "Winning the local contest was a stepping stone to a national career.",
+    "Chiến thắng cuộc thi địa phương là bước đệm cho sự nghiệp toàn quốc."
+   ],
+   [
+    "use + sth + as a stepping stone",
+    "dùng cái gì làm bước đệm",
+    "Many people use their first job as a stepping stone.",
+    "Nhiều người dùng công việc đầu tiên làm bước đệm."
+   ]
+  ]
+ }
+}

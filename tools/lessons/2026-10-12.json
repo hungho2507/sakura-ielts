@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261012-china-halve-hybrid-exports-eu",
+  "date": "2026-10-12",
+  "lv": 4,
+  "title": "China Agrees to Cut Hybrid Car Exports to Europe",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2610/261012-hybrid-car-exports.html",
+  "src": {"title": "Automotive World", "url": "https://www.automotiveworld.com/intelligence/eu-china-hybrid-deal-promises-a-halving-but-not-the-how/"},
+  "text": "China has agreed to reduce the number of hybrid cars it sends to the European Union, in a move that could ease growing trade tensions between the two sides. The European trade commissioner, Maroš Šefčovič, announced the deal on October 9th after two days of talks in Beijing with China's commerce minister, Wang Wentao. He said that the agreement could cut Chinese exports of hybrid and plug-in hybrid vehicles to Europe by more than half over the next four years.\n\nTo understand the deal, it helps to look back. In 2024, the European Union placed high extra taxes on fully electric cars made in China, arguing that Chinese manufacturers received unfair support from their government. Chinese carmakers responded by shipping more hybrids, which use both a petrol engine and a battery and were not covered by those taxes. As a result, Chinese hybrid sales in Europe grew extremely quickly. In the first eight months of 2026, exports of plug-in hybrids to the EU almost tripled compared with the year before.\n\nEuropean governments have become alarmed. Their own car companies are struggling, and many factory workers have lost their jobs. Before the talks, Brussels had been preparing measures to limit Chinese hybrid imports. Instead, the two sides reached what they called a shared understanding. China also agreed to lower its import taxes on some European goods, such as car parts, olive oil and shoes, and to make it easier to export rare earth metals.\n\nHowever, many details remain unclear, including exactly how the exports will be limited. Mr Šefčovič described the agreement as only a first step, and EU leaders still need to approve it. The two sides are due to meet again in January.",
+  "gl": [["ease tensions", "làm dịu căng thẳng"], ["trade commissioner", "ủy viên phụ trách thương mại"], ["plug-in hybrid", "xe lai sạc điện"], ["manufacturer", "nhà sản xuất"], ["ship", "vận chuyển, xuất hàng"], ["alarmed", "lo ngại, hoảng hốt"], ["rare earth metals", "kim loại đất hiếm"], ["approve", "phê duyệt"]],
+  "qs": [["How much could Chinese hybrid exports to the EU be cut?", "By more than half over the next four years."], ["Why did Chinese carmakers start shipping more hybrids?", "Because the EU put high extra taxes on Chinese electric cars in 2024, and hybrids were not covered."], ["What else did China agree to do?", "Lower import taxes on some European goods and make it easier to export rare earth metals."], ["Is the deal final?", "No. It is only a first step and EU leaders still need to approve it."]]
+ },
+ "vocab_topic": "Business & Economy",
+ "vocab": [
+  ["export", "n", "hàng xuất khẩu; sự xuất khẩu", "Coffee is one of Vietnam's most important exports.", 2],
+  ["tension", "n", "sự căng thẳng", "There is growing tension between the two neighboring countries.", 2],
+  ["manufacturer", "n", "nhà sản xuất", "The manufacturer has recalled thousands of faulty phones.", 2],
+  ["unfair", "adj", "không công bằng", "It's unfair that he gets paid more for the same work.", 1],
+  ["approve", "v", "phê duyệt, tán thành", "The bank finally approved our loan for the new house.", 2]
+ ],
+ "use": {
+  "export": [["exports of + N + to + nước", "lượng xuất khẩu cái gì sang nước nào", "Exports of rice to Africa rose sharply last year.", "Xuất khẩu gạo sang châu Phi tăng mạnh năm ngoái."], ["export + N + to + nước (động từ)", "xuất khẩu cái gì sang nước nào", "The factory exports most of its furniture to Japan.", "Nhà máy xuất khẩu phần lớn đồ nội thất sang Nhật Bản."]],
+  "tension": [["tension + between + A + and + B", "căng thẳng giữa A và B", "There was some tension between the new manager and the staff.", "Có chút căng thẳng giữa quản lý mới và nhân viên."], ["ease / reduce + tension", "làm dịu căng thẳng", "A good joke can help ease the tension in a meeting.", "Một câu đùa hay có thể giúp làm dịu không khí căng thẳng trong cuộc họp."]],
+  "manufacturer": [["a car / phone / toy + manufacturer", "nhà sản xuất ô tô / điện thoại / đồ chơi", "My cousin works for a large car manufacturer in Germany.", "Anh họ tôi làm cho một hãng sản xuất ô tô lớn ở Đức."], ["contact + the manufacturer", "liên hệ nhà sản xuất", "If the machine breaks, contact the manufacturer for repairs.", "Nếu máy hỏng, hãy liên hệ nhà sản xuất để sửa."]],
+  "unfair": [["It is unfair + to V / that + mệnh đề", "thật không công bằng khi …", "It is unfair to blame her for something she didn't do.", "Thật không công bằng khi đổ lỗi cho cô ấy về việc cô không làm."], ["unfair + on / to + sb", "không công bằng với ai", "The new rule is unfair on students who live far away.", "Quy định mới không công bằng với học sinh ở xa."]],
+  "approve": [["approve + a plan / a request / a loan", "phê duyệt kế hoạch / yêu cầu / khoản vay", "The school approved our plan for a charity concert.", "Nhà trường phê duyệt kế hoạch tổ chức buổi hòa nhạc từ thiện của chúng tôi."], ["approve of + sb / V-ing", "tán thành ai / việc gì", "My parents don't approve of me staying out late.", "Bố mẹ tôi không đồng ý việc tôi đi chơi khuya."]]
+ }
+}

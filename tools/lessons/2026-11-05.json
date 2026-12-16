@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261105-man-completes-28-year-walk",
+  "date": "2026-11-05",
+  "lv": 2,
+  "title": "Home at Last: A 28-Year Walk Around the World Comes to an End",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2611/261105-walking-around-the-world.html",
+  "src": {"title": "Associated Press (via Boston 25 News)", "url": "https://www.boston25news.com/news/world/karl-bushby-returns/DHBPRQR6BQZE7JCZPMB2D3RQOU/"},
+  "text": "When Karl Bushby left his mother's house in Hull, in the north of England, he was a 29-year-old former soldier with a bold plan. He wanted to walk all the way home from the southern tip of South America without using any form of transport. On Monday, November 2nd, he finally knocked on the same door. He was now 57 years old, and his mother greeted him in tears.\n\nBushby set off from Punta Arenas in Chile on November 1st, 1998. Over the next 28 years, he covered around 50,000 kilometers on foot and passed through four continents and about 30 countries. He had expected the journey to take roughly twelve years, but almost everything took longer than planned. He walked through dangerous jungle between South and Central America, crossed the frozen Bering Strait between Alaska and Russia, and was arrested more than once for crossing borders without permission. Getting through Russia alone took almost ten years because of visa problems and harsh weather.\n\nHis strict rule of never using transport led to some remarkable moments. To avoid a war zone, he swam across the Caspian Sea, and later he swam across the English Channel instead of taking a ferry. Money was another constant challenge, especially after sponsors disappeared during the financial crisis of 2008.\n\nBushby says he could never have finished without help. He thanked the countless strangers who gave him food, shelter and support along the way. Back home, he met his granddaughter for the first time. He admitted that returning feels strange, almost like arriving in a foreign country, but he hopes his story will encourage others to dream bigger.",
+  "gl": [["bold", "táo bạo"], ["set off", "khởi hành"], ["cover", "đi được (quãng đường)"], ["border", "biên giới"], ["harsh", "khắc nghiệt"], ["remarkable", "đáng chú ý, phi thường"], ["sponsor", "nhà tài trợ"], ["shelter", "chỗ trú ẩn"]],
+  "qs": [["Where did Karl Bushby start his journey, and when?", "In Punta Arenas, Chile, on November 1st, 1998."], ["How long did he expect the journey to take?", "Roughly twelve years."], ["Why did he swim across the Caspian Sea?", "To avoid a war zone without breaking his rule of never using transport."], ["Who does he say helped him finish?", "Countless strangers who gave him food, shelter and support."]]
+ },
+ "vocab_topic": "Travel & Tourism",
+ "vocab": [
+  ["set off", "phr v", "khởi hành, lên đường", "We set off early to avoid the traffic.", 1],
+  ["border", "n", "biên giới", "You need to show your passport when you cross the border.", 1],
+  ["harsh", "adj", "khắc nghiệt, gay gắt", "Few plants can survive the harsh winters in the north.", 2],
+  ["remarkable", "adj", "đáng chú ý, phi thường", "It is remarkable how quickly children learn new languages.", 2],
+  ["sponsor", "n", "nhà tài trợ", "The team is looking for a new sponsor for next season.", 2]
+ ],
+ "use": {
+  "set off": [["set off + for + nơi đến", "lên đường đi đâu", "They set off for the beach right after breakfast.", "Họ lên đường ra biển ngay sau bữa sáng."], ["set off + on + a journey / trip", "bắt đầu một chuyến đi", "Next week my parents set off on a trip around Japan.", "Tuần sau bố mẹ tôi bắt đầu chuyến du lịch vòng quanh Nhật Bản."]],
+  "border": [["cross + the border (into + nước)", "vượt biên giới (vào nước nào)", "We crossed the border into Cambodia by bus.", "Chúng tôi qua biên giới vào Campuchia bằng xe buýt."], ["on / near + the border + with + nước", "ở / gần biên giới với nước nào", "The small town lies near the border with Laos.", "Thị trấn nhỏ nằm gần biên giới với Lào."]],
+  "harsh": [["harsh + weather / conditions / climate", "thời tiết / điều kiện / khí hậu khắc nghiệt", "The workers live in harsh conditions far from their families.", "Công nhân sống trong điều kiện khắc nghiệt xa gia đình."], ["be harsh + on + sb", "quá nghiêm khắc với ai", "Don't be too harsh on yourself; everyone makes mistakes.", "Đừng quá khắt khe với bản thân; ai cũng mắc lỗi."]],
+  "remarkable": [["It is remarkable + that / how + mệnh đề", "thật đáng chú ý là …", "It is remarkable how much the city has changed in ten years.", "Thật đáng kinh ngạc khi thành phố đã thay đổi nhiều thế trong mười năm."], ["a remarkable + achievement / story / recovery", "thành tích / câu chuyện / sự hồi phục phi thường", "Winning the race after a broken leg was a remarkable achievement.", "Thắng cuộc đua sau khi gãy chân là một thành tích phi thường."]],
+  "sponsor": [["find / look for + a sponsor", "tìm nhà tài trợ", "The students are looking for a sponsor for their science fair.", "Các bạn học sinh đang tìm nhà tài trợ cho hội chợ khoa học."], ["be sponsored by + N", "được tài trợ bởi …", "The music festival is sponsored by a local drinks company.", "Lễ hội âm nhạc được một công ty đồ uống địa phương tài trợ."]]
+ }
+}

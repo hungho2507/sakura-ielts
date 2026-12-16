@@ -1,0 +1,169 @@
+{
+ "article": {
+  "id": "20261201-kate-heal-documentary",
+  "date": "2026-11-30",
+  "lv": 2,
+  "title": "Princess of Wales Opens Up About Her Cancer in New Film",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2611/261130-kate-middleton-cancer.html",
+  "src": {
+   "title": "ABC News",
+   "url": "https://abcnews.com/GMA/Culture/kate-middleton-shares-new-details-cancer-journey-heal/story?id=138527973"
+  },
+  "text": "Catherine, the Princess of Wales, has spoken more openly than ever before about her fight with cancer. Her story is at the centre of Heal, a 30-minute documentary that was shown on BBC One in the UK on Sunday, 29 November. Viewers in the United States could watch it on NBC the following evening.\n\nIn the film, the princess looks back on the hardest part of her treatment. She explains that at times she was drifting in and out of consciousness, and she describes it as a very dark period of her life. She also remembers someone who held her hand during those difficult days and says she will always be thankful to that person.\n\nMuch of the documentary follows her as she takes on the National Three Peaks Challenge, which means climbing the highest mountains in Scotland, England and Wales within 24 hours. She did it to raise money for the Royal Marsden Cancer Charity, which supports the London hospital where she was treated. Her brother, James Middleton, appears in the film, and her three children, George, Charlotte and Louis, send her video messages along the way. She says her children gave her strength when things were hard. Other people living with cancer also share their experiences.\n\nThe princess announced in March 2024 that she had cancer and was having chemotherapy. In January 2025, she said she was in remission. She has never said what type of cancer she had. According to Kensington Palace, she hopes the film will help others cope with diagnosis, recovery and life after cancer.",
+  "gl": [
+   [
+    "in and out of consciousness",
+    "lúc tỉnh lúc mê"
+   ],
+   [
+    "thankful",
+    "biết ơn"
+   ],
+   [
+    "takes on",
+    "thử sức, nhận thử thách"
+   ],
+   [
+    "raise money",
+    "gây quỹ, quyên góp tiền"
+   ],
+   [
+    "remission",
+    "(bệnh) thuyên giảm"
+   ],
+   [
+    "cope with",
+    "đương đầu, vượt qua"
+   ],
+   [
+    "diagnosis",
+    "sự chẩn đoán (bệnh)"
+   ]
+  ],
+  "qs": [
+   [
+    "On which TV channel was Heal first shown in the UK?",
+    "BBC One, on 29 November."
+   ],
+   [
+    "What does the National Three Peaks Challenge involve?",
+    "Climbing the highest mountains in Scotland, England and Wales within 24 hours."
+   ],
+   [
+    "When did the princess say she was in remission?",
+    "In January 2025."
+   ]
+  ]
+ },
+ "vocab_topic": "Health",
+ "vocab": [
+  [
+   "documentary",
+   "n",
+   "phim tài liệu",
+   "We watched a documentary about life under the ocean.",
+   1
+  ],
+  [
+   "raise money",
+   "phr",
+   "gây quỹ, quyên góp tiền",
+   "The students ran ten kilometers to raise money for the hospital.",
+   1
+  ],
+  [
+   "remission",
+   "n",
+   "(bệnh) thuyên giảm",
+   "After a year of treatment, her cancer is in remission.",
+   3
+  ],
+  [
+   "cope with",
+   "phr v",
+   "đương đầu, đối phó với",
+   "She is learning to cope with stress at her new job.",
+   2
+  ],
+  [
+   "diagnosis",
+   "n",
+   "sự chẩn đoán",
+   "The doctor explained the diagnosis in simple words.",
+   3
+  ]
+ ],
+ "use": {
+  "documentary": [
+   [
+    "a documentary + about / on + N",
+    "phim tài liệu về …",
+    "I watched a fascinating documentary about elephants last night.",
+    "Tối qua tôi xem một phim tài liệu rất hay về voi."
+   ],
+   [
+    "make / film + a documentary",
+    "làm / quay phim tài liệu",
+    "My friend is making a documentary about street food.",
+    "Bạn tôi đang làm phim tài liệu về món ăn đường phố."
+   ]
+  ],
+  "raise money": [
+   [
+    "raise money + for + N",
+    "gây quỹ cho …",
+    "Our school sold cakes to raise money for flood victims.",
+    "Trường tôi bán bánh gây quỹ ủng hộ nạn nhân lũ lụt."
+   ],
+   [
+    "raise + an amount + for charity",
+    "quyên góp bao nhiêu cho từ thiện",
+    "The concert raised ten thousand dollars for charity.",
+    "Buổi hòa nhạc quyên góp được mười nghìn đô cho từ thiện."
+   ]
+  ],
+  "remission": [
+   [
+    "be in remission",
+    "(bệnh) đang thuyên giảm",
+    "My uncle's illness has been in remission for three years.",
+    "Bệnh của chú tôi đã thuyên giảm được ba năm."
+   ],
+   [
+    "go into remission",
+    "bước vào giai đoạn thuyên giảm",
+    "Doctors hope the disease will go into remission soon.",
+    "Các bác sĩ hy vọng bệnh sẽ sớm thuyên giảm."
+   ]
+  ],
+  "cope with": [
+   [
+    "cope with + stress / pressure / change",
+    "đối phó với căng thẳng / áp lực / thay đổi",
+    "Exercise helps me cope with stress during exam season.",
+    "Tập thể dục giúp tôi đối phó với căng thẳng mùa thi."
+   ],
+   [
+    "find it hard to cope (with + N)",
+    "thấy khó xoay xở",
+    "New parents often find it hard to cope with so little sleep.",
+    "Bố mẹ mới thường thấy khó xoay xở khi ngủ quá ít."
+   ]
+  ],
+  "diagnosis": [
+   [
+    "receive / get + a diagnosis",
+    "nhận chẩn đoán",
+    "She received a diagnosis of diabetes at the age of forty.",
+    "Bà ấy được chẩn đoán tiểu đường năm bốn mươi tuổi."
+   ],
+   [
+    "make + a diagnosis",
+    "đưa ra chẩn đoán",
+    "Doctors need more tests before they can make a diagnosis.",
+    "Bác sĩ cần thêm xét nghiệm trước khi đưa ra chẩn đoán."
+   ]
+  ]
+ }
+}

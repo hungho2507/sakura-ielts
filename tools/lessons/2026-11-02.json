@@ -1,0 +1,29 @@
+{
+ "article": {
+  "id": "20261102-pilots-microsleep-survey",
+  "date": "2026-11-02",
+  "lv": 2,
+  "title": "Three in Four Pilots Say They Have Dozed Off While Flying",
+  "voice": "buttery",
+  "bne": "https://breakingnewsenglish.com/2611/261102-pilot-fatigue.html",
+  "src": {"title": "Paddle Your Own Kanoo", "url": "https://www.paddleyourownkanoo.com/2026/10/26/three-in-four-pilots-accidentally-fell-asleep-in-the-cockpit-a-major-new-fatigue-study-has-found/"},
+  "text": "Most passengers expect the people flying their plane to be wide awake. However, a large new survey suggests that tiredness in the cockpit is far more common than many people think. More than three out of four European pilots said that they had accidentally fallen asleep for a few seconds while on duty during the previous four weeks.\n\nThe survey was carried out for the European Cockpit Association, which represents pilots across Europe. Nearly 7,200 captains and co-pilots from 32 countries answered the questions in August and September, which is the busiest time of year for airlines. The short periods of sleep they described are called microsleeps. A microsleep can last from a fraction of a second up to about half a minute, and it usually happens when a person is seriously short of sleep.\n\nThe report found other worrying results too. More than half of the pilots admitted that they had flown at least once when they felt too tired to fly safely, instead of telling their airline that they were unfit to work. Many said they were afraid of what might happen if they spoke up. The study also looked at rules that allow a pilot's working day to be made longer in certain situations.\n\nIt is important to understand what the survey does and does not show. The answers come from pilots describing their own experiences, so they do not prove that planes were left without an alert pilot, and modern aircraft have many safety systems. Even so, pilot groups say the findings are a clear warning. They hope European safety officials will use the evidence to introduce stricter limits on working hours.",
+  "gl": [["cockpit", "buồng lái"], ["accidentally", "vô tình"], ["on duty", "đang làm nhiệm vụ"], ["represent", "đại diện cho"], ["a fraction of a second", "một phần nhỏ của giây"], ["admit", "thừa nhận"], ["unfit", "không đủ sức khỏe / điều kiện"], ["alert", "tỉnh táo"]],
+  "qs": [["How many pilots took part in the survey?", "Nearly 7,200 captains and co-pilots from 32 countries."], ["What is a microsleep?", "A short period of sleep lasting from a fraction of a second up to about half a minute."], ["What did more than half of the pilots admit?", "They had flown when they felt too tired to fly safely."], ["Why do the results not prove that planes were unsafe?", "The answers are pilots' own descriptions, and modern aircraft have many safety systems."]]
+ },
+ "vocab_topic": "Sleep & Well-being",
+ "vocab": [
+  ["doze off", "phr v", "ngủ gật, thiếp đi", "Grandpa often dozes off in front of the TV after lunch.", 2],
+  ["survey", "n", "cuộc khảo sát", "A recent survey shows that most teenagers sleep less than eight hours.", 1],
+  ["admit", "v", "thừa nhận", "He admitted that he had forgotten to lock the door.", 1],
+  ["exhausted", "adj", "kiệt sức", "After the long hike, we were completely exhausted.", 2],
+  ["alert", "adj", "tỉnh táo, cảnh giác", "Drivers must stay alert, especially on long journeys at night.", 2]
+ ],
+ "use": {
+  "doze off": [["doze off + while / during + N / V-ing", "ngủ gật khi đang …", "I dozed off during the film and missed the ending.", "Tôi ngủ gật lúc xem phim và bỏ lỡ đoạn kết."], ["start to / begin to + doze off", "bắt đầu thiu thiu ngủ", "If you start to doze off at the wheel, stop the car and rest.", "Nếu bắt đầu buồn ngủ khi lái xe, hãy dừng lại nghỉ."]],
+  "survey": [["carry out / conduct + a survey", "tiến hành khảo sát", "Our class carried out a survey about students' favorite apps.", "Lớp tôi tiến hành khảo sát về các ứng dụng học sinh yêu thích."], ["A survey + shows / finds + that + mệnh đề", "khảo sát cho thấy rằng …", "The survey found that most customers prefer to pay by phone.", "Khảo sát cho thấy phần lớn khách hàng thích thanh toán bằng điện thoại."]],
+  "admit": [["admit + (that) + mệnh đề", "thừa nhận rằng …", "I have to admit that your idea is better than mine.", "Tôi phải thừa nhận ý tưởng của bạn hay hơn của tôi."], ["admit + V-ing / N", "thừa nhận đã làm gì", "The boy admitted breaking the window with his football.", "Cậu bé thừa nhận đã làm vỡ cửa sổ bằng quả bóng."]],
+  "exhausted": [["be / feel + exhausted + after + N / V-ing", "kiệt sức sau khi …", "I always feel exhausted after a long day at work.", "Tôi luôn thấy kiệt sức sau một ngày làm việc dài."], ["completely / absolutely + exhausted", "kiệt sức hoàn toàn", "The runners were absolutely exhausted when they crossed the finish line.", "Các vận động viên kiệt sức hoàn toàn khi về đích."]],
+  "alert": [["stay / remain + alert", "giữ tỉnh táo", "A cup of coffee helps me stay alert in the morning.", "Một tách cà phê giúp tôi tỉnh táo vào buổi sáng."], ["be alert + to + N (danger / risk)", "cảnh giác với …", "Parents should be alert to the dangers of online games.", "Cha mẹ nên cảnh giác với những nguy hiểm của trò chơi trực tuyến."]]
+ }
+}
