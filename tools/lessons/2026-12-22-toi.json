@@ -1,0 +1,244 @@
+{
+ "article": {
+  "id": "20261222-close-the-book-test-yourself",
+  "date": "2026-12-22",
+  "lv": 2,
+  "title": "Close the Book: Why Testing Yourself Beats Reading Again",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Psychological Science (Roediger & Karpicke, 2006)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+  },
+  "text": "Imagine two students on the night before an exam. The first one reads her notes again and again, until every line feels familiar. The second reads his notes once, closes the book, and tries to write down everything he can remember. He gets stuck. He feels terrible. So which of them will know more next week?\n\nIn 2006, two American psychologists, Henry Roediger and Jeffrey Karpicke, tested this idea. They asked 180 university students to learn short passages about the sun and sea otters. Some students spent four sessions studying the same passage. Others studied it in just one session, then spent three sessions recalling it from memory.\n\nFive minutes later, the readers were winning. They remembered 83 per cent of the passage, while the students who had tested themselves remembered 71 per cent. But one week later, everything had turned upside down. The readers had dropped to 40 per cent. The other group still had 61 per cent.\n\nHere is the strange part. It was the readers who felt most confident that they would remember. And that is the trap. When we read a page again, it feels easy, and we think that easy feeling is knowledge. But recognising an answer is not the same as finding it on your own. When you struggle to pull an idea out of your memory, you make it easier to find next time.\n\nThis matters if you are learning a language. You can look at a list of new words ten times and still have nothing to say in a speaking test. So try something different tonight. Read a page once. Close it. Then tell the story aloud, in your own words, to a friend, to the wall, or even to your cat. You will forget things, and that is fine. Open the book, check what you missed, and try again tomorrow. It will take more effort than reading, but that effort is what helps you remember.",
+  "gl": [
+   [
+    "familiar",
+    "quen thuộc"
+   ],
+   [
+    "gets stuck",
+    "bị bí, không nghĩ ra tiếp"
+   ],
+   [
+    "passages",
+    "các đoạn văn"
+   ],
+   [
+    "recalling",
+    "nhớ lại"
+   ],
+   [
+    "turned upside down",
+    "đảo ngược hoàn toàn"
+   ],
+   [
+    "trap",
+    "cái bẫy"
+   ],
+   [
+    "recognising",
+    "nhận ra"
+   ],
+   [
+    "struggle",
+    "chật vật, vất vả cố gắng"
+   ],
+   [
+    "in your own words",
+    "bằng lời của chính bạn"
+   ]
+  ],
+  "qs": [
+   [
+    "How did the two groups in the 2006 study learn the passages?",
+    "One group studied them in four sessions; the other studied them in one session and then recalled them from memory in three sessions."
+   ],
+   [
+    "What happened to the results after one week?",
+    "The readers remembered only 40 per cent, while the students who had tested themselves remembered 61 per cent."
+   ],
+   [
+    "Why does the writer call rereading a \"trap\"?",
+    "Because it feels easy, so we think we know the material when we may not be able to remember it on our own."
+   ],
+   [
+    "What does the writer suggest doing after reading a page once?",
+    "Closing it, telling the story aloud in your own words, and then checking what you missed."
+   ]
+  ]
+ },
+ "vocab_topic": "Education",
+ "vocab": [
+  [
+   "familiar",
+   "adj",
+   "quen thuộc",
+   "The song sounded familiar, but I forgot its name.",
+   1
+  ],
+  [
+   "get stuck",
+   "phr v",
+   "bị bí, bị mắc kẹt",
+   "If you get stuck on a question, move to the next one.",
+   1
+  ],
+  [
+   "psychologist",
+   "n",
+   "nhà tâm lý học",
+   "The psychologist studies how children learn new skills.",
+   2
+  ],
+  [
+   "passage",
+   "n",
+   "đoạn văn, bài đọc",
+   "Read the passage carefully before you answer the questions.",
+   2
+  ],
+  [
+   "recall",
+   "v",
+   "nhớ lại",
+   "I can't recall where I put my keys last night.",
+   3
+  ],
+  [
+   "recognise",
+   "v",
+   "nhận ra",
+   "I didn't recognise my old teacher at first.",
+   1
+  ],
+  [
+   "struggle",
+   "v",
+   "chật vật, gặp khó khăn",
+   "Many beginners struggle to understand fast speakers.",
+   2
+  ],
+  [
+   "effort",
+   "n",
+   "nỗ lực, công sức",
+   "Learning a language takes a lot of time and effort.",
+   1
+  ]
+ ],
+ "use": {
+  "familiar": [
+   [
+    "be familiar with + N",
+    "quen với, biết rõ cái gì",
+    "Are you familiar with the new software at your office?",
+    "Bạn đã quen với phần mềm mới ở văn phòng chưa?"
+   ],
+   [
+    "look / sound + familiar",
+    "trông / nghe quen quen",
+    "That man looks familiar, but I can't remember his name.",
+    "Người đàn ông đó trông quen quen, nhưng tôi không nhớ tên."
+   ]
+  ],
+  "get stuck": [
+   [
+    "get stuck + on + N",
+    "bị bí ở chỗ nào",
+    "I got stuck on the last question of my maths homework.",
+    "Tôi bị bí ở câu cuối của bài tập toán."
+   ],
+   [
+    "get stuck + in + N",
+    "bị kẹt trong (xe cộ, thang máy…)",
+    "We got stuck in traffic for an hour after work.",
+    "Chúng tôi bị kẹt xe một tiếng sau giờ làm."
+   ]
+  ],
+  "psychologist": [
+   [
+    "see / talk to + a psychologist",
+    "đi gặp nhà tâm lý",
+    "She decided to see a psychologist about her exam stress.",
+    "Cô ấy quyết định gặp nhà tâm lý vì bị căng thẳng thi cử."
+   ],
+   [
+    "a child / school / sports + psychologist",
+    "nhà tâm lý trẻ em / học đường / thể thao",
+    "The school psychologist helps students who feel worried or lonely.",
+    "Nhà tâm lý học đường giúp những học sinh hay lo lắng hoặc cô đơn."
+   ]
+  ],
+  "passage": [
+   [
+    "a reading / short + passage",
+    "bài đọc / đoạn văn ngắn",
+    "We read a short passage in class and discussed it together.",
+    "Chúng tôi đọc một đoạn văn ngắn trên lớp rồi cùng thảo luận."
+   ],
+   [
+    "a passage + from / about + N",
+    "đoạn trích từ / đoạn văn về …",
+    "He read us a funny passage from his favourite book.",
+    "Anh ấy đọc cho chúng tôi một đoạn vui trong cuốn sách anh thích."
+   ]
+  ],
+  "recall": [
+   [
+    "recall + V-ing",
+    "nhớ là đã làm gì",
+    "I don't recall meeting her at the party last year.",
+    "Tôi không nhớ là đã gặp cô ấy ở bữa tiệc năm ngoái."
+   ],
+   [
+    "can / can't recall + wh-",
+    "nhớ / không nhớ ra …",
+    "Grandma can still recall what she wore on her wedding day.",
+    "Bà vẫn nhớ hôm cưới bà mặc gì."
+   ]
+  ],
+  "recognise": [
+   [
+    "recognise + sb / sth + by / from + N",
+    "nhận ra ai / cái gì nhờ …",
+    "I recognised you from the photo on your website.",
+    "Tôi nhận ra bạn nhờ tấm ảnh trên trang web của bạn."
+   ],
+   [
+    "hardly / barely + recognise + sb / sth",
+    "gần như không nhận ra",
+    "The town has changed so much that I hardly recognise it.",
+    "Thị trấn thay đổi nhiều đến mức tôi gần như không nhận ra."
+   ]
+  ],
+  "struggle": [
+   [
+    "struggle + to + V",
+    "chật vật để làm gì",
+    "I always struggle to wake up early on cold mornings.",
+    "Tôi luôn chật vật dậy sớm vào những buổi sáng lạnh."
+   ],
+   [
+    "struggle + with + N",
+    "gặp khó khăn với cái gì",
+    "My brother struggles with spelling, but he loves telling stories.",
+    "Em trai tôi gặp khó khăn với chính tả nhưng rất thích kể chuyện."
+   ]
+  ],
+  "effort": [
+   [
+    "make an effort + to + V",
+    "cố gắng làm gì",
+    "He made an effort to speak English with his neighbours.",
+    "Anh ấy cố gắng nói tiếng Anh với hàng xóm."
+   ],
+   [
+    "be worth the effort",
+    "đáng công sức",
+    "The climb was hard, but the view was worth the effort.",
+    "Leo lên rất mệt, nhưng cảnh đẹp thật đáng công."
+   ]
+  ]
+ }
+}
