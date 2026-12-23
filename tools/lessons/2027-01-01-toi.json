@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270101-christmas-truce",
+  "date": "2027-01-01",
+  "at": "2027-01-01T18:00:00+07:00",
+  "lv": 1,
+  "title": "The Night the Enemies Sang",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Imperial War Museums",
+   "url": "https://www.iwm.org.uk/history/the-real-story-of-the-christmas-truce"
+  },
+  "text": "It is Christmas Eve, 1914. The First World War began in the summer. Now British and German soldiers are living in long holes in the ground, called trenches. It is cold and wet. The enemy is very close, just across a field.\n\nThen the British soldiers hear something strange. It is not the sound of guns. It is singing. On the other side, the Germans are singing Christmas songs. They have put lanterns and small trees along their trenches. Soon, men are shouting messages to each other in the dark.\n\nThe next morning, in some places, soldiers on both sides climbed out and walked across the field. They met in the middle and shook hands. They gave each other small gifts and took photographs. Some of them even kicked a football around. They also did something much sadder. They buried their dead friends. Today we call this the Christmas truce.\n\nIt did not happen everywhere. In other places the fighting did not stop, and men died on Christmas Day. And the peace was short. After a day or two, most of the meetings ended, and soldiers were given strict orders not to make friends with the enemy. The war continued for almost four more years.\n\nSo did the truce fail? I do not think so. For one day, men who had learned to hate each other found out that they loved the same songs. The singing could not end the war. But it reminded them that the enemy was a person too, with a family who was waiting for him at home.\n\nIs there someone you have stopped talking to? Perhaps you are both waiting for the other person to speak. You do not need the perfect words. Somebody just has to sing first.",
+  "gl": [
+   [
+    "trenches",
+    "chiến hào"
+   ],
+   [
+    "lanterns",
+    "đèn lồng"
+   ],
+   [
+    "shook hands",
+    "bắt tay"
+   ],
+   [
+    "buried",
+    "chôn cất"
+   ],
+   [
+    "truce",
+    "sự ngừng bắn tạm thời"
+   ],
+   [
+    "strict orders",
+    "mệnh lệnh nghiêm ngặt"
+   ],
+   [
+    "found out",
+    "phát hiện ra"
+   ],
+   [
+    "reminded them",
+    "nhắc họ nhớ"
+   ]
+  ],
+  "qs": [
+   [
+    "What did the British soldiers hear on Christmas Eve?",
+    "They heard the German soldiers singing Christmas songs."
+   ],
+   [
+    "Name three things the soldiers did together on Christmas Day.",
+    "They shook hands, gave each other gifts and took photographs. (Some also kicked a football around or buried their dead friends.)"
+   ],
+   [
+    "Did the truce happen everywhere?",
+    "No. In other places the fighting continued, and men died on Christmas Day."
+   ],
+   [
+    "What does \"Somebody just has to sing first\" mean?",
+    "Someone has to make the first friendly move to end an argument."
+   ]
+  ]
+ },
+ "vocab_topic": "History & Heritage",
+ "vocab": [
+  [
+   "enemy",
+   "n",
+   "kẻ thù, quân địch",
+   "The two countries were enemies for many years.",
+   1
+  ],
+  [
+   "soldier",
+   "n",
+   "người lính",
+   "My grandfather was a soldier when he was young.",
+   1
+  ],
+  [
+   "truce",
+   "n",
+   "thỏa thuận ngừng bắn, sự tạm ngừng cãi nhau",
+   "The two sides agreed on a truce for three days.",
+   4
+  ],
+  [
+   "bury",
+   "v",
+   "chôn, chôn cất",
+   "The dog buried a bone in the garden.",
+   2
+  ],
+  [
+   "strict",
+   "adj",
+   "nghiêm khắc, nghiêm ngặt",
+   "Our school has strict rules about phones.",
+   2
+  ],
+  [
+   "peace",
+   "n",
+   "hòa bình; sự yên tĩnh",
+   "People on both sides wanted peace.",
+   1
+  ],
+  [
+   "shake hands",
+   "phr v",
+   "bắt tay",
+   "The two players shook hands after the match.",
+   1
+  ],
+  [
+   "remind",
+   "v",
+   "nhắc nhở; làm nhớ lại",
+   "Please remind me to call the doctor tomorrow.",
+   1
+  ]
+ ],
+ "use": {
+  "enemy": [
+   [
+    "make + enemies",
+    "gây thù chuốc oán",
+    "He is so kind that he never makes enemies.",
+    "Anh ấy tốt bụng đến mức không bao giờ gây thù với ai."
+   ],
+   [
+    "sb's worst enemy",
+    "kẻ thù lớn nhất của ai",
+    "When it comes to money, I am my own worst enemy.",
+    "Về chuyện tiền bạc, tôi là kẻ thù lớn nhất của chính mình."
+   ]
+  ],
+  "soldier": [
+   [
+    "a young / wounded + soldier",
+    "người lính trẻ / bị thương",
+    "A nurse was helping a wounded soldier.",
+    "Một y tá đang giúp một người lính bị thương."
+   ],
+   [
+    "serve as + a soldier",
+    "phục vụ trong quân đội",
+    "He served as a soldier for two years after school.",
+    "Anh ấy đi lính hai năm sau khi học xong."
+   ]
+  ],
+  "truce": [
+   [
+    "call + a truce",
+    "tạm ngừng tranh cãi",
+    "My brother and I called a truce and shared the last cake.",
+    "Anh em tôi ngừng cãi nhau và chia đôi cái bánh cuối cùng."
+   ],
+   [
+    "break + a truce",
+    "phá vỡ thỏa thuận ngừng bắn",
+    "Neither side wanted to be the first to break the truce.",
+    "Không bên nào muốn là bên đầu tiên phá thỏa thuận ngừng bắn."
+   ]
+  ],
+  "bury": [
+   [
+    "be buried + in / next to",
+    "được chôn cất ở …",
+    "My grandmother is buried next to her parents.",
+    "Bà tôi được chôn cất cạnh cha mẹ của bà."
+   ],
+   [
+    "bury + one's face + in + N",
+    "vùi mặt vào …",
+    "She buried her face in the pillow and cried.",
+    "Cô ấy vùi mặt vào gối và khóc."
+   ]
+  ],
+  "strict": [
+   [
+    "be strict + with + sb",
+    "nghiêm khắc với ai",
+    "My parents were strict with me when I was a child.",
+    "Bố mẹ nghiêm khắc với tôi khi tôi còn nhỏ."
+   ],
+   [
+    "strict + rules / orders / diet",
+    "quy định / mệnh lệnh / chế độ ăn nghiêm ngặt",
+    "The hotel has strict rules about smoking in the rooms.",
+    "Khách sạn có quy định nghiêm ngặt về hút thuốc trong phòng."
+   ]
+  ],
+  "peace": [
+   [
+    "peace and quiet",
+    "sự yên tĩnh",
+    "I went to the park for some peace and quiet.",
+    "Tôi ra công viên để có chút yên tĩnh."
+   ],
+   [
+    "live in peace",
+    "sống trong hòa bình",
+    "The two families now live in peace.",
+    "Hai gia đình giờ sống hòa thuận."
+   ]
+  ],
+  "shake hands": [
+   [
+    "shake hands + with + sb",
+    "bắt tay với ai",
+    "He shook hands with everyone before the interview.",
+    "Anh ấy bắt tay mọi người trước buổi phỏng vấn."
+   ],
+   [
+    "shake hands + on + it / a deal",
+    "bắt tay đồng ý một thỏa thuận",
+    "They agreed on a price and shook hands on it.",
+    "Họ thống nhất giá và bắt tay đồng ý."
+   ]
+  ],
+  "remind": [
+   [
+    "remind + sb + to + V",
+    "nhắc ai làm gì",
+    "Can you remind me to buy milk on the way home?",
+    "Bạn nhắc tôi mua sữa trên đường về nhé?"
+   ],
+   [
+    "remind + sb + of + N",
+    "làm ai nhớ đến …",
+    "This song reminds me of our summer in Da Nang.",
+    "Bài hát này làm tôi nhớ mùa hè của chúng ta ở Đà Nẵng."
+   ]
+  ]
+ }
+}

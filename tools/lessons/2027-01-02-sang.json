@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270102-joy-of-giving",
+  "date": "2027-01-02",
+  "at": "2027-01-02T06:00:00+07:00",
+  "lv": 2,
+  "title": "The Best Gift Might Cost Five Dollars",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "National Geographic",
+   "url": "https://www.nationalgeographic.com/science/article/money-can-buy-happiness-if-you-spend-it-on-other-people"
+  },
+  "text": "Imagine that a stranger stops you in the street and gives you an envelope. Inside, there is some money and a note. The note says: spend this on yourself today. Lovely. But the person behind you gets an envelope, too, and that note is different. It says: spend this on somebody else. Which of you will be happier tonight?\n\nIn 2008, three researchers, Elizabeth Dunn, Lara Aknin and Michael Norton, published the results of an experiment like this. They gave 46 people either five dollars or twenty dollars. Some of them had to buy something for themselves. Others had to buy a gift for another person or give the money to charity. In the evening, the researchers asked everybody how they felt.\n\nThe people who had spent the money on others were happier. And the amount did not seem to matter. Five dollars worked just as well as twenty.\n\nThen the researchers asked a different group to guess the result, and most people guessed wrong. They expected that spending money on yourself would feel better, and that twenty dollars would feel better than five. It seems that we are not very good at knowing what makes us happy.\n\nOf course, 46 people is a small group, and giving cannot solve every problem. If you cannot pay your rent, you need money, not a lesson about kindness.\n\nBut think of the last time you found the perfect present for someone. You could not wait to see them open it. Perhaps you were more excited than they were. So try your own experiment today. Buy a friend a coffee. Take some fruit to the old lady next door. It does not have to be expensive. You may discover that the best gift of all is the one you give away.",
+  "gl": [
+   [
+    "stranger",
+    "người lạ"
+   ],
+   [
+    "envelope",
+    "phong bì"
+   ],
+   [
+    "charity",
+    "tổ chức từ thiện"
+   ],
+   [
+    "amount",
+    "số tiền, số lượng"
+   ],
+   [
+    "guess",
+    "đoán"
+   ],
+   [
+    "expected",
+    "nghĩ rằng, mong đợi"
+   ],
+   [
+    "rent",
+    "tiền thuê nhà"
+   ],
+   [
+    "give away",
+    "cho đi"
+   ]
+  ],
+  "qs": [
+   [
+    "What were the two groups told to do with the money?",
+    "One group had to spend it on themselves; the other had to buy a gift for someone or give it to charity."
+   ],
+   [
+    "Did the amount of money make a difference?",
+    "No. Five dollars worked just as well as twenty."
+   ],
+   [
+    "What did most people guess wrongly?",
+    "They thought that spending money on yourself, and having more money, would make people happier."
+   ],
+   [
+    "Why does the writer mention rent?",
+    "To show that giving cannot solve every problem, such as not having enough money to live."
+   ]
+  ]
+ },
+ "vocab_topic": "Charity & Volunteering",
+ "vocab": [
+  [
+   "stranger",
+   "n",
+   "người lạ",
+   "My mother told me not to talk to strangers.",
+   1
+  ],
+  [
+   "envelope",
+   "n",
+   "phong bì",
+   "She put the letter in an envelope and closed it.",
+   2
+  ],
+  [
+   "gift",
+   "n",
+   "món quà; năng khiếu",
+   "This watch was a gift from my father.",
+   1
+  ],
+  [
+   "charity",
+   "n",
+   "từ thiện, tổ chức từ thiện",
+   "All the money from the concert goes to charity.",
+   1
+  ],
+  [
+   "amount",
+   "n",
+   "số lượng, lượng",
+   "Add a small amount of salt to the soup.",
+   2
+  ],
+  [
+   "expect",
+   "v",
+   "mong đợi, nghĩ rằng sẽ",
+   "I expect the train will be late again.",
+   2
+  ],
+  [
+   "guess",
+   "v",
+   "đoán",
+   "Can you guess how old my teacher is?",
+   1
+  ],
+  [
+   "give away",
+   "phr v",
+   "cho đi, tặng",
+   "She gave away most of her old books.",
+   2
+  ]
+ ],
+ "use": {
+  "stranger": [
+   [
+    "a complete / total + stranger",
+    "người hoàn toàn xa lạ",
+    "A complete stranger helped me carry my suitcase upstairs.",
+    "Một người hoàn toàn xa lạ giúp tôi mang vali lên lầu."
+   ],
+   [
+    "be no stranger to + N",
+    "không lạ gì với …",
+    "She is no stranger to hard work.",
+    "Cô ấy không lạ gì với việc nặng nhọc."
+   ]
+  ],
+  "envelope": [
+   [
+    "open / seal + an envelope",
+    "mở / dán phong bì",
+    "He opened the envelope slowly because he was nervous.",
+    "Anh ấy mở phong bì chậm rãi vì hồi hộp."
+   ],
+   [
+    "a red / brown + envelope",
+    "bao lì xì / phong bì nâu",
+    "Children get money in red envelopes at Tet.",
+    "Trẻ em được lì xì trong bao đỏ dịp Tết."
+   ]
+  ],
+  "gift": [
+   [
+    "a gift + for / from + sb",
+    "quà cho / từ ai",
+    "I am looking for a gift for my best friend.",
+    "Tôi đang tìm quà cho bạn thân nhất."
+   ],
+   [
+    "have a gift for + N",
+    "có năng khiếu về …",
+    "Her daughter has a real gift for languages.",
+    "Con gái cô ấy thật sự có năng khiếu ngoại ngữ."
+   ]
+  ],
+  "charity": [
+   [
+    "give / donate + sth + to charity",
+    "cho, quyên góp cho từ thiện",
+    "We gave our old clothes to charity last weekend.",
+    "Cuối tuần trước chúng tôi cho quần áo cũ làm từ thiện."
+   ],
+   [
+    "raise money for + charity",
+    "gây quỹ từ thiện",
+    "The students ran ten kilometres to raise money for charity.",
+    "Học sinh chạy mười cây số để gây quỹ từ thiện."
+   ]
+  ],
+  "amount": [
+   [
+    "a large / small + amount + of + N",
+    "một lượng lớn / nhỏ …",
+    "He drinks a large amount of coffee every day.",
+    "Anh ấy uống một lượng lớn cà phê mỗi ngày."
+   ],
+   [
+    "the right amount + of + N",
+    "lượng … vừa đủ",
+    "The soup has just the right amount of pepper.",
+    "Món súp có lượng tiêu vừa đủ."
+   ]
+  ],
+  "expect": [
+   [
+    "expect + sb / sth + to + V",
+    "nghĩ rằng ai / cái gì sẽ …",
+    "I did not expect the test to be so easy.",
+    "Tôi không nghĩ bài kiểm tra lại dễ như vậy."
+   ],
+   [
+    "as expected",
+    "đúng như dự đoán",
+    "As expected, the tickets sold out in one hour.",
+    "Đúng như dự đoán, vé bán hết trong một tiếng."
+   ]
+  ],
+  "guess": [
+   [
+    "guess + wh- clause",
+    "đoán xem …",
+    "You will never guess who I met at the airport.",
+    "Bạn không bao giờ đoán được tôi gặp ai ở sân bay đâu."
+   ],
+   [
+    "guess + right / wrong",
+    "đoán đúng / sai",
+    "I guessed right, and my team won a small prize.",
+    "Tôi đoán đúng và đội tôi được một giải nhỏ."
+   ]
+  ],
+  "give away": [
+   [
+    "give + sth + away",
+    "đem cho cái gì",
+    "I gave my old bike away to my cousin.",
+    "Tôi đem cho em họ chiếc xe đạp cũ."
+   ],
+   [
+    "give away + a secret",
+    "để lộ bí mật",
+    "His smile gave away the secret before he said a word.",
+    "Nụ cười làm lộ bí mật trước khi anh ấy nói lời nào."
+   ]
+  ]
+ }
+}

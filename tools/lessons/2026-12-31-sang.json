@@ -1,0 +1,249 @@
+{
+ "article": {
+  "id": "20261231-medellin-city-shade",
+  "date": "2026-12-31",
+  "at": "2026-12-31T06:00:00+07:00",
+  "lv": 1,
+  "title": "How One Hot City Grew Its Own Shade",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Ashden Awards (số liệu năm 2026: Dialogue Earth)",
+   "url": "https://ashden.org/winners/alcaldia-de-medellin/"
+  },
+  "text": "Imagine a long walk through a city in the middle of summer. The sun is burning. The pavement is so hot that you can feel it through your shoes. Then you turn a corner, and suddenly there are trees. You step into the shade, and you can breathe again. What changed? Not a machine. Just leaves.\n\nThe city of Medellín, in Colombia, built a project on this simple idea. Concrete roads and buildings absorb heat all day and stay warm at night. So in 2016, the city started its Green Corridors. It turned the sides of 18 roads and 12 waterways into long lines of garden. On one busy avenue, more than two kilometres of paving became gardens.\n\nThe city planted more than 8,000 trees and about 350,000 bushes. The project changed people's lives, too. Seventy-five people learned to be gardeners, and some of them had been forced to leave their homes because of fighting. In 2019, the project won an international award. By then, temperatures in some places had reportedly fallen by two to three degrees.\n\nBut this story does not have a perfect ending. In July 2026, Medellín had record heat of 34.5 degrees. And the trees are not shared equally. The richer south of the city is much greener, while many residents in the north have few trees near their homes. For people who work outside all day, the heat can be unbearable.\n\nSo are trees the solution? Not on their own. A few gardens cannot stop the whole planet from getting warmer. But a tree can make one street a better place to walk. So look around your own neighbourhood today. Where is the shade? And who has to live without it?",
+  "gl": [
+   [
+    "pavement",
+    "vỉa hè"
+   ],
+   [
+    "shade",
+    "bóng râm"
+   ],
+   [
+    "absorb",
+    "hấp thụ"
+   ],
+   [
+    "waterways",
+    "kênh rạch, dòng nước"
+   ],
+   [
+    "bushes",
+    "bụi cây"
+   ],
+   [
+    "forced to leave",
+    "buộc phải rời đi"
+   ],
+   [
+    "reportedly",
+    "theo như được báo cáo"
+   ],
+   [
+    "record heat",
+    "nắng nóng kỷ lục"
+   ],
+   [
+    "unbearable",
+    "không chịu nổi"
+   ],
+   [
+    "on their own",
+    "chỉ riêng chúng, tự chúng"
+   ]
+  ],
+  "qs": [
+   [
+    "Why do cities stay warm at night?",
+    "Because concrete roads and buildings absorb heat all day and stay warm at night."
+   ],
+   [
+    "What did Medellín do in its Green Corridors project?",
+    "It turned the sides of 18 roads and 12 waterways into gardens, with thousands of trees and bushes."
+   ],
+   [
+    "Why does the writer say the story \"does not have a perfect ending\"?",
+    "Because the city still had record heat in 2026, and the trees are not shared equally between rich and poor areas."
+   ],
+   [
+    "Does the writer think trees are the full solution?",
+    "No. Trees cannot stop the planet from getting warmer, but they can make a street better to walk in."
+   ]
+  ]
+ },
+ "vocab_topic": "City life",
+ "vocab": [
+  [
+   "shade",
+   "n",
+   "bóng râm",
+   "Let's sit in the shade and have a cold drink.",
+   1
+  ],
+  [
+   "pavement",
+   "n",
+   "vỉa hè",
+   "Please walk on the pavement, not on the road.",
+   1
+  ],
+  [
+   "concrete",
+   "n",
+   "bê tông",
+   "The old wooden bridge was replaced with one made of concrete.",
+   2
+  ],
+  [
+   "absorb",
+   "v",
+   "hấp thụ, thấm hút",
+   "Dark clothes absorb more heat than white clothes.",
+   3
+  ],
+  [
+   "gardener",
+   "n",
+   "người làm vườn",
+   "The gardener waters the flowers early every morning.",
+   1
+  ],
+  [
+   "resident",
+   "n",
+   "cư dân, người dân sống ở đó",
+   "Local residents are unhappy about the noise at night.",
+   2
+  ],
+  [
+   "unbearable",
+   "adj",
+   "không chịu nổi",
+   "The heat in the kitchen was unbearable in July.",
+   3
+  ],
+  [
+   "neighbourhood",
+   "n",
+   "khu phố, khu dân cư",
+   "There is a nice bakery in my neighbourhood.",
+   1
+  ]
+ ],
+ "use": {
+  "shade": [
+   [
+    "in the shade (of + N)",
+    "trong bóng râm (của …)",
+    "We had lunch in the shade of a big old tree.",
+    "Chúng tôi ăn trưa dưới bóng một cây cổ thụ lớn."
+   ],
+   [
+    "give / provide + shade",
+    "cho bóng mát",
+    "These trees give plenty of shade in the summer.",
+    "Những cây này cho rất nhiều bóng mát vào mùa hè."
+   ]
+  ],
+  "pavement": [
+   [
+    "on the pavement",
+    "trên vỉa hè",
+    "Someone parked a motorbike on the pavement outside my house.",
+    "Có người đậu xe máy trên vỉa hè trước nhà tôi."
+   ],
+   [
+    "a narrow / wide / busy + pavement",
+    "vỉa hè hẹp / rộng / đông người",
+    "The pavement is too narrow for two people to walk together.",
+    "Vỉa hè quá hẹp, hai người không đi cạnh nhau được."
+   ]
+  ],
+  "concrete": [
+   [
+    "be made of concrete",
+    "được làm bằng bê tông",
+    "Our school building is made of concrete and glass.",
+    "Tòa nhà trường tôi được làm bằng bê tông và kính."
+   ],
+   [
+    "a concrete + wall / floor / building",
+    "tường / sàn / tòa nhà bê tông",
+    "The children painted flowers on the grey concrete wall.",
+    "Bọn trẻ vẽ hoa lên bức tường bê tông xám."
+   ]
+  ],
+  "absorb": [
+   [
+    "absorb + heat / water / light",
+    "hấp thụ nhiệt / nước / ánh sáng",
+    "This towel is so thin that it hardly absorbs any water.",
+    "Cái khăn này mỏng đến mức gần như không thấm nước."
+   ],
+   [
+    "absorb + information / ideas",
+    "tiếp thu thông tin / ý tưởng",
+    "Young children absorb new information very quickly.",
+    "Trẻ nhỏ tiếp thu thông tin mới rất nhanh."
+   ]
+  ],
+  "gardener": [
+   [
+    "a keen + gardener",
+    "người rất thích làm vườn",
+    "My grandfather is a keen gardener and grows his own tomatoes.",
+    "Ông tôi rất mê làm vườn và tự trồng cà chua."
+   ],
+   [
+    "work as + a gardener",
+    "làm nghề làm vườn",
+    "He works as a gardener at a hotel near the beach.",
+    "Anh ấy làm vườn cho một khách sạn gần biển."
+   ]
+  ],
+  "resident": [
+   [
+    "local + residents",
+    "người dân địa phương",
+    "Local residents asked the city to build a new playground.",
+    "Người dân địa phương đề nghị thành phố xây sân chơi mới."
+   ],
+   [
+    "a resident + of + N",
+    "cư dân của …",
+    "She has been a resident of this building for ten years.",
+    "Bà ấy là cư dân của tòa nhà này đã mười năm."
+   ]
+  ],
+  "unbearable": [
+   [
+    "find + sth + unbearable",
+    "thấy cái gì không chịu nổi",
+    "I find the noise from the building site unbearable.",
+    "Tôi thấy tiếng ồn từ công trường không chịu nổi."
+   ],
+   [
+    "become + unbearable",
+    "trở nên không chịu nổi",
+    "The pain became unbearable, so she went to the dentist.",
+    "Cơn đau trở nên không chịu nổi nên cô ấy đi nha sĩ."
+   ]
+  ],
+  "neighbourhood": [
+   [
+    "in + my / the + neighbourhood",
+    "trong khu phố của tôi / này",
+    "Everyone in the neighbourhood knows the man who sells noodles.",
+    "Cả khu phố ai cũng biết chú bán mì."
+   ],
+   [
+    "a quiet / friendly / safe + neighbourhood",
+    "khu phố yên tĩnh / thân thiện / an toàn",
+    "They want to raise their children in a quiet neighbourhood.",
+    "Họ muốn nuôi con ở một khu phố yên tĩnh."
+   ]
+  ]
+ }
+}

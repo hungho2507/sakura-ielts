@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270102-mountain-of-seeds",
+  "date": "2027-01-02",
+  "at": "2027-01-02T18:00:00+07:00",
+  "lv": 3,
+  "title": "The Mountain That Guards Our Food",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Crop Trust",
+   "url": "https://www.croptrust.org/work/svalbard-global-seed-vault"
+  },
+  "text": "Far to the north, halfway between Norway and the North Pole, there is a door in the side of a mountain. Behind it, a tunnel leads more than a hundred metres into the rock. And at the end of that tunnel lies one of the greatest treasures on Earth. It is not gold. It is not art. It is seeds.\n\nThis is the Svalbard Global Seed Vault. Since it opened in 2008, seed banks around the world have been sending it copies of their collections. Today it holds more than 1.4 million samples, frozen at minus eighteen degrees. Norway owns the building, but it does not own what is inside. Every box still belongs to the people who sent it, and nobody else is allowed to open it.\n\nWhy go to so much trouble? Because the plants we eat are more fragile than they look. A disease, a flood or a war can wipe out in one night what farmers have developed over centuries.\n\nThis is not just a theory. There used to be an important seed bank in Aleppo, in Syria. When war reached the city, it was forced to close. Fortunately, its scientists had already sent copies to the mountain. From 2015, they took some of those seeds back, planted them in Lebanon and Morocco, and built their collection again. Then they did something wonderful. They sent fresh copies back to Svalbard, for the next disaster.\n\nI love this story because it is about people who prepare for a day they hope will never come. It is quiet work, and it is rarely in the news. But somewhere in the future, a farmer may plant a field that exists only because a stranger once put a small packet into a box.\n\nSo let me ask you this. What are you keeping safe for people you will never meet?",
+  "gl": [
+   [
+    "vault",
+    "hầm chứa, kho an toàn"
+   ],
+   [
+    "treasures",
+    "kho báu"
+   ],
+   [
+    "samples",
+    "mẫu"
+   ],
+   [
+    "belongs to",
+    "thuộc về"
+   ],
+   [
+    "fragile",
+    "mong manh, dễ hỏng"
+   ],
+   [
+    "wipe out",
+    "xóa sổ"
+   ],
+   [
+    "seed bank",
+    "ngân hàng hạt giống"
+   ],
+   [
+    "disaster",
+    "thảm họa"
+   ]
+  ],
+  "qs": [
+   [
+    "What is kept inside the mountain?",
+    "More than 1.4 million samples of seeds, copies of collections from seed banks around the world."
+   ],
+   [
+    "Who owns the seeds in the boxes?",
+    "The people or seed banks who sent them, not Norway."
+   ],
+   [
+    "How did the vault help the seed bank from Aleppo?",
+    "It returned seeds that the scientists had sent earlier, so they could rebuild their collection in Lebanon and Morocco."
+   ],
+   [
+    "Why does the writer love this story?",
+    "Because it is about people who prepare quietly for a day they hope will never come."
+   ]
+  ]
+ },
+ "vocab_topic": "Agriculture",
+ "vocab": [
+  [
+   "seed",
+   "n",
+   "hạt giống",
+   "Plant the seeds in spring and water them every day.",
+   1
+  ],
+  [
+   "treasure",
+   "n",
+   "kho báu; vật quý",
+   "The children looked for treasure on the beach.",
+   2
+  ],
+  [
+   "sample",
+   "n",
+   "mẫu, mẫu thử",
+   "The nurse took a blood sample from my arm.",
+   2
+  ],
+  [
+   "belong to",
+   "phr v",
+   "thuộc về",
+   "This bag belongs to my sister.",
+   1
+  ],
+  [
+   "fragile",
+   "adj",
+   "dễ vỡ, mong manh",
+   "Be careful with that box. The glasses are fragile.",
+   3
+  ],
+  [
+   "wipe out",
+   "phr v",
+   "xóa sổ, quét sạch",
+   "The storm wiped out most of the rice crop.",
+   4
+  ],
+  [
+   "disaster",
+   "n",
+   "thảm họa",
+   "The country prepared for a natural disaster.",
+   2
+  ],
+  [
+   "tunnel",
+   "n",
+   "đường hầm",
+   "The train goes through a long tunnel under the mountain.",
+   1
+  ]
+ ],
+ "use": {
+  "seed": [
+   [
+    "plant / sow + seeds",
+    "gieo hạt",
+    "We planted some tomato seeds in a box on the balcony.",
+    "Chúng tôi gieo ít hạt cà chua trong thùng ngoài ban công."
+   ],
+   [
+    "grow + sth + from seed",
+    "trồng cái gì từ hạt",
+    "She grew all these flowers from seed.",
+    "Cô ấy trồng tất cả những bông hoa này từ hạt."
+   ]
+  ],
+  "treasure": [
+   [
+    "find / bury + treasure",
+    "tìm thấy / chôn kho báu",
+    "The story is about two boys who find treasure in a cave.",
+    "Truyện kể về hai cậu bé tìm thấy kho báu trong hang."
+   ],
+   [
+    "national + treasure",
+    "báu vật quốc gia",
+    "The old singer is seen as a national treasure.",
+    "Người ca sĩ lớn tuổi được xem như báu vật quốc gia."
+   ]
+  ],
+  "sample": [
+   [
+    "take + a sample + of + N",
+    "lấy mẫu …",
+    "They took a sample of water from the river to test it.",
+    "Họ lấy mẫu nước sông để kiểm tra."
+   ],
+   [
+    "a free sample",
+    "mẫu dùng thử miễn phí",
+    "The shop gave me a free sample of the new shampoo.",
+    "Cửa hàng tặng tôi mẫu dùng thử loại dầu gội mới."
+   ]
+  ],
+  "belong to": [
+   [
+    "belong to + sb",
+    "là của ai",
+    "Who does this umbrella belong to?",
+    "Cái ô này là của ai?"
+   ],
+   [
+    "belong to + a club / group",
+    "là thành viên của …",
+    "He belongs to a running club near his office.",
+    "Anh ấy là thành viên câu lạc bộ chạy bộ gần cơ quan."
+   ]
+  ],
+  "fragile": [
+   [
+    "fragile + items / health / peace",
+    "đồ dễ vỡ / sức khỏe yếu / hòa bình mong manh",
+    "Please put the fragile items in the smaller box.",
+    "Làm ơn để đồ dễ vỡ vào hộp nhỏ hơn."
+   ],
+   [
+    "look / feel + fragile",
+    "trông / thấy yếu ớt",
+    "He still looked fragile after two weeks in hospital.",
+    "Anh ấy trông vẫn yếu sau hai tuần nằm viện."
+   ]
+  ],
+  "wipe out": [
+   [
+    "be wiped out + by + N",
+    "bị … xóa sổ",
+    "The whole village was wiped out by a flood in 1953.",
+    "Cả ngôi làng bị một trận lụt xóa sổ năm 1953."
+   ],
+   [
+    "wipe out + sb's savings",
+    "làm tiêu tan tiền tiết kiệm",
+    "One hospital bill wiped out all of their savings.",
+    "Một hóa đơn viện phí làm tiêu tan hết tiền tiết kiệm của họ."
+   ]
+  ],
+  "disaster": [
+   [
+    "a natural disaster",
+    "thiên tai",
+    "The earthquake was the worst natural disaster in ten years.",
+    "Trận động đất là thiên tai tồi tệ nhất trong mười năm."
+   ],
+   [
+    "be a (complete) disaster",
+    "là một thất bại (hoàn toàn)",
+    "My first dinner party was a complete disaster.",
+    "Bữa tiệc tối đầu tiên của tôi là một thất bại hoàn toàn."
+   ]
+  ],
+  "tunnel": [
+   [
+    "go / drive + through + a tunnel",
+    "đi qua đường hầm",
+    "My phone never works when we drive through the tunnel.",
+    "Điện thoại tôi luôn mất sóng khi xe qua đường hầm."
+   ],
+   [
+    "light at the end of the tunnel",
+    "ánh sáng cuối đường hầm, hy vọng",
+    "After months of study, I can see light at the end of the tunnel.",
+    "Sau nhiều tháng học, tôi đã thấy ánh sáng cuối đường hầm."
+   ]
+  ]
+ }
+}

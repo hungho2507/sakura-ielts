@@ -33,6 +33,7 @@ Người dùng (chủ app) yêu cầu ngày 13/12/2026. Mọi bài mới, dù th
    - thêm từ vào `vocab.json` và mẫu câu vào `usage.json`
    - thu MP3 cho bài, từ, câu ví dụ và câu mẫu vào `audio/`, cập nhật `audio/index.json` (kèm mốc thời gian từng câu để chữ chạy theo giọng)
 5. Chỉ thêm, không xóa hay sửa bài cũ.
+6. **Hẹn giờ:** mỗi ngày có 2 bài. Đặt tên file `YYYY-MM-DD-sang.json` (6 giờ sáng) và `YYYY-MM-DD-toi.json` (6 giờ tối). Thêm trường `"at"` vào `article`, ví dụ `"at": "2026-12-24T18:00:00+07:00"`. Trang chỉ hiện bài và từ mới của bài từ giờ đó. Không có `"at"` thì bài hiện ngay. Bài đang chờ vẫn nằm công khai trong repo.
 
 ## 4. Nội dung
 - Viết bài hoàn toàn bằng lời của mình. Không chép hay diễn giải sát câu của nguồn nào, không chép bản ghi TED.

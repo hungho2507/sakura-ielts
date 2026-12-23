@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270104-man-who-planted-forest",
+  "date": "2027-01-04",
+  "at": "2027-01-04T18:00:00+07:00",
+  "lv": 0,
+  "title": "The Man Who Planted a Forest",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "NPR",
+   "url": "https://www.npr.org/sections/parallels/2017/12/26/572421590/hed-take-his-own-life-before-killing-a-tree-meet-india-s-forest-man"
+  },
+  "text": "Jadav Payeng is a farmer in the north-east of India. He is not a rich man, and he is not a scientist. But he made a forest.\n\nThe story began in 1979. Jadav lived near a very big river. One hot day, he was on a sandy island in the river, and he saw many dead snakes. There were no trees on the island, so there was no shade. It was too hot for the snakes. Jadav felt very sad. He thought, \"Today it is the snakes. One day it could be us.\"\n\nSo he began to plant. First, he planted bamboo. Then he planted many other kinds of trees. He went to the island almost every day, by boat and by bike. Some people said that he was crazy. He did not stop.\n\nThe trees began to grow. The wind, the birds and the river carried their seeds to new places, and more trees grew there. Then the animals came. Today there are deer, monkeys and many kinds of birds. There are even tigers. Sometimes a big group of wild elephants comes to visit.\n\nThe forest is now bigger than Central Park in New York. And it all began with one man, some bamboo, and a hot, empty island.\n\nHow do you plant a forest? You cannot do it in one day. Jadav planted one tree, and then he planted another one. He did this for more than thirty years.\n\nYou do not need an island, and you do not need a river. You can start with one small plant in a pot by your window. What will you plant this week?",
+  "gl": [
+   [
+    "sandy",
+    "có nhiều cát"
+   ],
+   [
+    "snakes",
+    "những con rắn"
+   ],
+   [
+    "bamboo",
+    "cây tre"
+   ],
+   [
+    "crazy",
+    "điên, gàn"
+   ],
+   [
+    "seeds",
+    "hạt giống"
+   ],
+   [
+    "deer",
+    "con hươu, nai"
+   ],
+   [
+    "wild",
+    "hoang dã"
+   ],
+   [
+    "in a pot",
+    "trong chậu"
+   ]
+  ],
+  "qs": [
+   [
+    "Why did Jadav feel sad in 1979?",
+    "He saw many dead snakes on a hot island with no trees."
+   ],
+   [
+    "What did he plant first?",
+    "He planted bamboo first."
+   ],
+   [
+    "Which animals live in or visit the forest now?",
+    "Deer, monkeys, birds, tigers and wild elephants."
+   ],
+   [
+    "What does the writer want you to do?",
+    "To plant something small this week, such as a plant in a pot."
+   ]
+  ]
+ },
+ "vocab_topic": "Environment",
+ "vocab": [
+  [
+   "forest",
+   "n",
+   "khu rừng",
+   "We walked in the forest and listened to the birds.",
+   0
+  ],
+  [
+   "island",
+   "n",
+   "hòn đảo",
+   "Phu Quoc is a big island in the south of Vietnam.",
+   0
+  ],
+  [
+   "farmer",
+   "n",
+   "người nông dân",
+   "The farmer gets up at five every morning.",
+   0
+  ],
+  [
+   "plant",
+   "v",
+   "trồng (cây)",
+   "We plant flowers in the garden every spring.",
+   0
+  ],
+  [
+   "wild",
+   "adj",
+   "hoang dã",
+   "Wild elephants live in this part of the country.",
+   1
+  ],
+  [
+   "sandy",
+   "adj",
+   "có cát, nhiều cát",
+   "The children played on the long, sandy beach.",
+   1
+  ],
+  [
+   "grow",
+   "v",
+   "mọc, lớn lên; trồng",
+   "These trees grow very fast in warm weather.",
+   0
+  ],
+  [
+   "carry",
+   "v",
+   "mang, chở, đưa đi",
+   "Can you help me carry this heavy bag?",
+   0
+  ]
+ ],
+ "use": {
+  "forest": [
+   [
+    "in the forest",
+    "trong rừng",
+    "Many animals live in the forest behind our village.",
+    "Nhiều con vật sống trong khu rừng sau làng tôi."
+   ],
+   [
+    "a forest fire",
+    "cháy rừng",
+    "The forest fire started on a hot, dry day.",
+    "Vụ cháy rừng bắt đầu vào một ngày nóng và khô."
+   ]
+  ],
+  "island": [
+   [
+    "on an island",
+    "trên một hòn đảo",
+    "My uncle lives on a small island with no cars.",
+    "Chú tôi sống trên một hòn đảo nhỏ không có ô tô."
+   ],
+   [
+    "a small / beautiful + island",
+    "hòn đảo nhỏ / đẹp",
+    "We went to a beautiful island by boat.",
+    "Chúng tôi đi thuyền ra một hòn đảo đẹp."
+   ]
+  ],
+  "farmer": [
+   [
+    "a rice / fruit + farmer",
+    "người trồng lúa / trồng trái cây",
+    "His father is a rice farmer in the Mekong Delta.",
+    "Bố anh ấy trồng lúa ở Đồng bằng sông Cửu Long."
+   ],
+   [
+    "work as + a farmer",
+    "làm nông",
+    "She left the city to work as a farmer.",
+    "Cô ấy rời thành phố để làm nông."
+   ]
+  ],
+  "plant": [
+   [
+    "plant + a tree / flowers",
+    "trồng cây / hoa",
+    "My class planted a tree in the school garden.",
+    "Lớp tôi trồng một cái cây trong vườn trường."
+   ],
+   [
+    "plant + sth + in + place",
+    "trồng cái gì ở …",
+    "I planted some mint in a pot in the kitchen.",
+    "Tôi trồng ít bạc hà trong chậu ở bếp."
+   ]
+  ],
+  "wild": [
+   [
+    "wild + animals / flowers",
+    "động vật hoang dã / hoa dại",
+    "Please do not feed the wild animals in the park.",
+    "Vui lòng không cho thú hoang trong công viên ăn."
+   ],
+   [
+    "grow wild",
+    "mọc hoang",
+    "Many small flowers grow wild near the lake.",
+    "Nhiều bông hoa nhỏ mọc hoang gần hồ."
+   ]
+  ],
+  "sandy": [
+   [
+    "a sandy beach",
+    "bãi biển cát",
+    "The hotel is next to a quiet, sandy beach.",
+    "Khách sạn nằm cạnh một bãi biển cát yên tĩnh."
+   ],
+   [
+    "sandy + shoes / feet",
+    "giày / chân dính cát",
+    "Take off your sandy shoes before you come in.",
+    "Cởi đôi giày dính cát ra trước khi vào nhà nhé."
+   ]
+  ],
+  "grow": [
+   [
+    "grow + vegetables / fruit",
+    "trồng rau / trái cây",
+    "My grandparents grow vegetables behind their house.",
+    "Ông bà tôi trồng rau sau nhà."
+   ],
+   [
+    "grow up",
+    "lớn lên",
+    "I grew up in a small town near the sea.",
+    "Tôi lớn lên ở một thị trấn nhỏ gần biển."
+   ]
+  ],
+  "carry": [
+   [
+    "carry + sth + to + place",
+    "mang cái gì đến …",
+    "He carried the boxes to the car for me.",
+    "Anh ấy mang mấy cái hộp ra xe giúp tôi."
+   ],
+   [
+    "carry + sth + in + one's hand",
+    "cầm cái gì trên tay",
+    "She was carrying a cup of tea in her hand.",
+    "Cô ấy đang cầm một tách trà trên tay."
+   ]
+  ]
+ }
+}

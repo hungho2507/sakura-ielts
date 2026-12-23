@@ -102,6 +102,7 @@ J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 fp = os.path.join(REPO, 'feed.json'); feed = open(fp, encoding='utf-8').read()
 if A['id'] not in feed:
     head = {k: A[k] for k in ('id', 'date', 'lv', 'title', 'voice', 'bne', 'src')}
+    if A.get('at'): head['at'] = A['at']   # giờ bài bắt đầu hiện trên trang, ví dụ 2026-12-24T06:00:00+07:00
     block = J(head)[:-1] + ',\n"text":' + J(A['text']) + ',\n"gl":' + J(A['gl']) + ',\n"qs":' + J(A['qs']) + '},\n'
     mark = '"news":{"articles":[\n'; assert feed.count(mark) == 1
     feed = feed.replace(mark, mark + block)
@@ -114,7 +115,7 @@ allw = {w[0].lower() for ln in lines if ln.startswith('{') for w in json.loads(l
 for i, ln in enumerate(lines):
     if ln.startswith('{"t":' + J(L['vocab_topic'])):
         comma = ln.endswith(','); topic = json.loads(ln.rstrip(','))
-        topic['w'] += [w for w in L['vocab'] if w[0].lower() not in allw]
+        topic['w'] += [(w[:5] + [None, A['at']] if A.get('at') else w) for w in L['vocab'] if w[0].lower() not in allw]
         lines[i] = J(topic) + (',' if comma else '')
 vtxt = '\n'.join(lines); json.loads(vtxt); open(vp, 'w', encoding='utf-8').write(vtxt)
 print('new clips:', len(made)); [print(' ', m) for m in made]

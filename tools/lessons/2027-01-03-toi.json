@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270103-ten-thousand-steps",
+  "date": "2027-01-03",
+  "at": "2027-01-03T18:00:00+07:00",
+  "lv": 3,
+  "title": "Who Decided on Ten Thousand Steps?",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Harvard Health Publishing",
+   "url": "https://www.health.harvard.edu/blog/10000-steps-a-day-or-fewer-2019071117305"
+  },
+  "text": "Every night, millions of people check the same number. Did I reach ten thousand steps? If the answer is yes, they feel proud. If it is no, some of them walk around the living room at eleven o'clock. But have you ever asked where that number came from?\n\nYou might imagine a team of doctors in white coats. The truth is less scientific. In 1965, a Japanese company made a small device that counted steps. Its name was Manpo-kei, which means \"ten thousand steps meter\". It was a great name, easy to say and easy to remember. It was also marketing.\n\nDecades later, researchers in the United States decided to test the idea. They studied more than sixteen thousand women, with an average age of seventy-two, who wore devices that recorded their movement. Women who took about 4,400 steps a day were 41 per cent less likely to die during the study than women who took about 2,700. Walking more brought more benefit, but only up to a point. At around 7,500 steps, the improvement levelled off.\n\nWe should be careful with these numbers. The study looked at older women, not at everybody, and it cannot prove that walking was the only reason. Perhaps healthier people simply walk more. Still, the message is encouraging. You do not have to reach a magic number before your body says thank you.\n\nThere is a bigger lesson here, too. We love round numbers, because they turn a messy life into a simple target. A target can motivate us. But it can also whisper that anything less is failure, and that is not true. If you walked to the shop today, it counted.\n\nSo before you obey a rule, ask two simple questions. Who decided this? And how do they know?",
+  "gl": [
+   [
+    "device",
+    "thiết bị"
+   ],
+   [
+    "marketing",
+    "tiếp thị, quảng bá"
+   ],
+   [
+    "average age",
+    "tuổi trung bình"
+   ],
+   [
+    "benefit",
+    "lợi ích"
+   ],
+   [
+    "levelled off",
+    "chững lại, không tăng nữa"
+   ],
+   [
+    "encouraging",
+    "đáng khích lệ"
+   ],
+   [
+    "target",
+    "mục tiêu"
+   ],
+   [
+    "obey",
+    "tuân theo"
+   ]
+  ],
+  "qs": [
+   [
+    "Where did the number ten thousand come from?",
+    "From the name of a step counter that a Japanese company made in 1965. It was a marketing idea."
+   ],
+   [
+    "At about how many steps did the improvement level off?",
+    "At around 7,500 steps a day."
+   ],
+   [
+    "Why should we be careful with the results?",
+    "The study was only about older women, and healthier people may simply walk more."
+   ],
+   [
+    "What does the writer say about targets?",
+    "They can motivate us, but they can also make us feel that anything less is failure."
+   ]
+  ]
+ },
+ "vocab_topic": "Sports & Fitness",
+ "vocab": [
+  [
+   "device",
+   "n",
+   "thiết bị",
+   "This device measures your heart rate while you sleep.",
+   2
+  ],
+  [
+   "marketing",
+   "n",
+   "tiếp thị, quảng bá",
+   "Good marketing can make a simple product famous.",
+   2
+  ],
+  [
+   "average",
+   "adj/n",
+   "trung bình",
+   "The average temperature in July is thirty degrees.",
+   2
+  ],
+  [
+   "benefit",
+   "n",
+   "lợi ích",
+   "Everyone knows the benefits of regular sleep.",
+   2
+  ],
+  [
+   "level off",
+   "phr v",
+   "chững lại, đi ngang",
+   "House prices rose quickly and then levelled off.",
+   4
+  ],
+  [
+   "encouraging",
+   "adj",
+   "đáng khích lệ",
+   "My teacher's comments were very encouraging.",
+   2
+  ],
+  [
+   "target",
+   "n",
+   "mục tiêu",
+   "Our target is to save five million dong this month.",
+   2
+  ],
+  [
+   "step",
+   "n",
+   "bước, bước chân",
+   "There are ninety steps to the top of the tower.",
+   0
+  ]
+ ],
+ "use": {
+  "device": [
+   [
+    "a mobile / electronic + device",
+    "thiết bị di động / điện tử",
+    "Please turn off all electronic devices during the exam.",
+    "Vui lòng tắt mọi thiết bị điện tử trong giờ thi."
+   ],
+   [
+    "a device + for + V-ing",
+    "thiết bị dùng để …",
+    "She bought a small device for cleaning vegetables.",
+    "Cô ấy mua một thiết bị nhỏ để rửa rau."
+   ]
+  ],
+  "marketing": [
+   [
+    "a marketing + campaign / strategy",
+    "chiến dịch / chiến lược tiếp thị",
+    "The marketing campaign used short videos and free samples.",
+    "Chiến dịch tiếp thị dùng video ngắn và mẫu thử miễn phí."
+   ],
+   [
+    "work in marketing",
+    "làm trong ngành tiếp thị",
+    "My cousin works in marketing for a coffee company.",
+    "Anh họ tôi làm tiếp thị cho một công ty cà phê."
+   ]
+  ],
+  "average": [
+   [
+    "on average",
+    "trung bình",
+    "On average, I spend forty minutes a day on the bus.",
+    "Trung bình mỗi ngày tôi mất bốn mươi phút trên xe buýt."
+   ],
+   [
+    "above / below + average",
+    "trên / dưới trung bình",
+    "Her maths score was well above average this term.",
+    "Điểm toán của em ấy học kỳ này cao hơn trung bình nhiều."
+   ]
+  ],
+  "benefit": [
+   [
+    "the benefits of + N / V-ing",
+    "lợi ích của …",
+    "We talked about the benefits of learning a second language.",
+    "Chúng tôi nói về lợi ích của việc học ngôn ngữ thứ hai."
+   ],
+   [
+    "for the benefit of + sb",
+    "vì lợi ích của ai",
+    "He repeated the question for the benefit of the people at the back.",
+    "Anh ấy nhắc lại câu hỏi cho những người ngồi phía sau."
+   ]
+  ],
+  "level off": [
+   [
+    "level off + at + number",
+    "chững lại ở mức …",
+    "Sales levelled off at about two hundred cakes a week.",
+    "Doanh số chững lại ở khoảng hai trăm cái bánh mỗi tuần."
+   ],
+   [
+    "begin / start + to level off",
+    "bắt đầu chững lại",
+    "The number of new students has started to level off.",
+    "Số học viên mới đã bắt đầu chững lại."
+   ]
+  ],
+  "encouraging": [
+   [
+    "an encouraging + sign / result",
+    "dấu hiệu / kết quả đáng khích lệ",
+    "He ate some soup today, which is an encouraging sign.",
+    "Hôm nay ông ăn được ít súp, đó là dấu hiệu đáng mừng."
+   ],
+   [
+    "find + it + encouraging + that",
+    "thấy đáng khích lệ khi …",
+    "I find it encouraging that so many young people came.",
+    "Tôi thấy thật đáng mừng khi nhiều bạn trẻ đến như vậy."
+   ]
+  ],
+  "target": [
+   [
+    "set / reach + a target",
+    "đặt ra / đạt mục tiêu",
+    "I set myself a target of ten new words a day.",
+    "Tôi đặt mục tiêu mỗi ngày học mười từ mới."
+   ],
+   [
+    "be on target + to + V",
+    "đang đúng tiến độ để …",
+    "The team is on target to finish by Friday.",
+    "Nhóm đang đúng tiến độ để xong trước thứ Sáu."
+   ]
+  ],
+  "step": [
+   [
+    "take + a step",
+    "bước một bước",
+    "The baby took her first steps yesterday.",
+    "Hôm qua em bé chập chững những bước đầu tiên."
+   ],
+   [
+    "step by step",
+    "từng bước một",
+    "This video shows you how to make bread step by step.",
+    "Video này chỉ bạn cách làm bánh mì từng bước một."
+   ]
+  ]
+ }
+}

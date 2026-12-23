@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270103-girl-who-listened",
+  "date": "2027-01-03",
+  "at": "2027-01-03T06:00:00+07:00",
+  "lv": 1,
+  "title": "The Girl Who Listened in Class",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "NBC News",
+   "url": "https://www.nbcnews.com/news/amp/wbna6777621"
+  },
+  "text": "On 26 December 2004, a British girl called Tilly Smith was on a beach in Phuket, Thailand, with her family. She was ten years old. It was a normal holiday morning. But Tilly was looking at the sea, and something was wrong.\n\nThere were bubbles on the water. Then the tide went out very, very fast. Many people on the beach just thought it was strange. But Tilly knew what it was. About two weeks before Christmas, her teacher, Andrew Kearney, had taught her class about tsunamis. A tsunami is a huge wave that can come after an earthquake under the sea.\n\nTilly told her family that they were in danger. People listened, and they began to warn others. Everyone left the beach. Only minutes later, a giant wave hit it. About a hundred people were safe because one child had remembered her homework.\n\nThat day, the same tsunami killed more than two hundred thousand people in countries around the Indian Ocean. It was one of the worst natural disasters of our time. Tilly could not save them all. But on one beach, one geography lesson was enough.\n\nI think there are two heroes in this story. The first is a girl who paid attention, and who was brave enough to speak. The second is a teacher who stood in front of his class on an ordinary day in December and explained how waves work. He did not know that it would matter so soon. Teachers never know which lesson will be the important one.\n\nSo the next time you sit in class and think, \"When will I ever need this?\", remember Tilly. And if you see that something is wrong, say it out loud. Say it even if you are the youngest person on the beach.",
+  "gl": [
+   [
+    "bubbles",
+    "bong bóng nước"
+   ],
+   [
+    "tide",
+    "thủy triều"
+   ],
+   [
+    "tsunamis",
+    "sóng thần"
+   ],
+   [
+    "earthquake",
+    "động đất"
+   ],
+   [
+    "warn",
+    "cảnh báo"
+   ],
+   [
+    "ordinary",
+    "bình thường"
+   ],
+   [
+    "paid attention",
+    "chú ý lắng nghe"
+   ],
+   [
+    "out loud",
+    "thành tiếng, to lên"
+   ]
+  ],
+  "qs": [
+   [
+    "What two strange things did Tilly see?",
+    "There were bubbles on the water, and the tide went out very fast."
+   ],
+   [
+    "How did she know about tsunamis?",
+    "Her teacher had taught her class about them about two weeks before Christmas."
+   ],
+   [
+    "Who is the second hero in the story?",
+    "Her geography teacher, Andrew Kearney."
+   ],
+   [
+    "What two lessons does the writer want us to learn?",
+    "Pay attention in class, and speak up when something is wrong, even if you are young."
+   ]
+  ]
+ },
+ "vocab_topic": "Weather & Climate",
+ "vocab": [
+  [
+   "tsunami",
+   "n",
+   "sóng thần",
+   "The town was badly damaged by a tsunami.",
+   2
+  ],
+  [
+   "earthquake",
+   "n",
+   "động đất",
+   "The earthquake lasted less than a minute.",
+   1
+  ],
+  [
+   "wave",
+   "n",
+   "con sóng",
+   "The waves were too big for swimming today.",
+   1
+  ],
+  [
+   "tide",
+   "n",
+   "thủy triều",
+   "At low tide, you can walk to the island.",
+   2
+  ],
+  [
+   "warn",
+   "v",
+   "cảnh báo",
+   "The doctor warned him about his smoking.",
+   2
+  ],
+  [
+   "brave",
+   "adj",
+   "dũng cảm",
+   "The brave firefighter saved two children.",
+   1
+  ],
+  [
+   "pay attention",
+   "phr v",
+   "chú ý",
+   "Please pay attention, because this part is important.",
+   1
+  ],
+  [
+   "danger",
+   "n",
+   "sự nguy hiểm",
+   "The sign says \"Danger! Deep water.\"",
+   1
+  ]
+ ],
+ "use": {
+  "tsunami": [
+   [
+    "a tsunami + hits + place",
+    "sóng thần ập vào …",
+    "A tsunami hit the coast an hour after the earthquake.",
+    "Sóng thần ập vào bờ biển một giờ sau trận động đất."
+   ],
+   [
+    "a tsunami warning",
+    "cảnh báo sóng thần",
+    "The hotel moved its guests after a tsunami warning.",
+    "Khách sạn di chuyển khách sau khi có cảnh báo sóng thần."
+   ]
+  ],
+  "earthquake": [
+   [
+    "a strong / small + earthquake",
+    "trận động đất mạnh / nhỏ",
+    "A small earthquake woke everybody up last night.",
+    "Một trận động đất nhỏ làm mọi người thức giấc tối qua."
+   ],
+   [
+    "survive + an earthquake",
+    "sống sót qua trận động đất",
+    "The old temple has survived many earthquakes.",
+    "Ngôi đền cổ đã đứng vững qua nhiều trận động đất."
+   ]
+  ],
+  "wave": [
+   [
+    "big / huge + waves",
+    "những con sóng lớn",
+    "Surfers love the big waves on this beach.",
+    "Dân lướt sóng mê những con sóng lớn ở bãi biển này."
+   ],
+   [
+    "a wave of + N",
+    "một làn sóng …",
+    "I felt a wave of happiness when I heard the news.",
+    "Tôi thấy một niềm vui dâng lên khi nghe tin."
+   ]
+  ],
+  "tide": [
+   [
+    "high / low + tide",
+    "thủy triều lên / xuống",
+    "We looked for shells on the sand at low tide.",
+    "Chúng tôi tìm vỏ sò trên cát lúc triều xuống."
+   ],
+   [
+    "the tide + comes in / goes out",
+    "thủy triều lên / rút",
+    "Move your towel, because the tide is coming in.",
+    "Dời khăn của bạn đi, thủy triều đang lên đấy."
+   ]
+  ],
+  "warn": [
+   [
+    "warn + sb + about + N",
+    "cảnh báo ai về …",
+    "My friends warned me about the traffic in this city.",
+    "Bạn bè cảnh báo tôi về giao thông ở thành phố này."
+   ],
+   [
+    "warn + sb + not to + V",
+    "cảnh báo ai đừng làm gì",
+    "The sign warns people not to swim here.",
+    "Tấm biển cảnh báo mọi người đừng bơi ở đây."
+   ]
+  ],
+  "brave": [
+   [
+    "be brave enough + to + V",
+    "đủ dũng cảm để …",
+    "I was not brave enough to jump into the cold water.",
+    "Tôi không đủ can đảm để nhảy xuống nước lạnh."
+   ],
+   [
+    "It is brave + of sb + to + V",
+    "ai đó thật dũng cảm khi …",
+    "It was brave of you to tell her the truth.",
+    "Bạn thật dũng cảm khi nói thật với cô ấy."
+   ]
+  ],
+  "pay attention": [
+   [
+    "pay attention + to + N",
+    "chú ý đến …",
+    "Pay attention to the small words when you listen.",
+    "Hãy chú ý đến những từ nhỏ khi bạn nghe."
+   ],
+   [
+    "not pay (any) attention",
+    "không chú ý (chút nào)",
+    "He was on his phone and did not pay any attention.",
+    "Anh ấy mải dùng điện thoại và không chú ý chút nào."
+   ]
+  ],
+  "danger": [
+   [
+    "be in danger",
+    "đang gặp nguy hiểm",
+    "Call this number if you are in danger.",
+    "Hãy gọi số này nếu bạn gặp nguy hiểm."
+   ],
+   [
+    "be out of danger",
+    "đã qua cơn nguy hiểm",
+    "The doctors say that he is now out of danger.",
+    "Bác sĩ nói giờ anh ấy đã qua cơn nguy hiểm."
+   ]
+  ]
+ }
+}

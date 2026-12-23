@@ -1070,7 +1070,9 @@ function accentVoice(role, def, force){
   if(ok(def)) return def; return rankedVoices().find(ok) || def;
 }
 /* newest news first, whatever order the feed file has */
-const byNewest = (a,b) => String(b&&b.date||'').localeCompare(String(a&&a.date||''));
+const byNewest = (a,b) => String(b&&(b.at||b.date)||'').localeCompare(String(a&&(a.at||a.date)||''));
+/* scheduled lessons: "at" is the time (with +07:00) a lesson, or a word (7th field), starts to show */
+const isOut = t => { if(!t) return true; const x=Date.parse(t); return isNaN(x) || x<=Date.now(); };
 async function loadAudioIndex(){ try{ const r=await fetch('audio/index.json', {cache:'no-cache'}); if(!r.ok) return; const d=await r.json(); AUD.f=d.f||{}; AUD.kv=d.kv||{}; AUD.tm=d.tm||{}; AUD.ok=Object.keys(AUD.f).length>0; }catch(e){} }
 const recOn = () => S.voicePref.rec!==false;
 const Voice = {
@@ -1364,13 +1366,15 @@ function makeWebDictation(){
 }
 async function fetchStaticFeed(){
   try{ const d=await fetch('feed.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
-    return {news:arr(d.news&&d.news.articles), bne:arr(d.bne&&d.bne.items)}; }catch(e){ return {news:[], bne:[]}; }
+    return {news:arr(d.news&&d.news.articles).filter(a=>a && isOut(a.at)), bne:arr(d.bne&&d.bne.items)}; }catch(e){ return {news:[], bne:[]}; }
 }
 const bneTime = b => { const t=Date.parse(b&&b.date||''); return isNaN(t)?0:t; };
 async function loadFeedStatic(){
   const f=await fetchStaticFeed(); S.feed.news=f.news.slice().sort(byNewest); S.feed.bne=f.bne.slice().sort((a,b)=>bneTime(b)-bneTime(a));
   S.feed.loaded=true;
 }
+/* page left open on Home: when it comes back into view, pick up lessons whose time has come */
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && S.web && S.ready && S.view==='home') fetchStaticFeed().then(f=>{ if(f.news.length>S.feed.news.length){ S.feed.news=f.news.slice().sort(byNewest); if(S.view==='home') render(); } }); });
 async function getClaude(){ if(!IN_FRAME && !window.claude) return null; for(let i=0;i<24;i++){ if(window.claude && typeof window.claude.use==='function') return window.claude; await new Promise(r=>setTimeout(r,150)); } return null; }
 async function initCaps(){
   S.gen=loadLS('sk_gen', []);
@@ -2073,7 +2077,7 @@ function validT1(t){
 /* ================= VOCABULARY ================= */
 const TIER=['B1','B2','C1'];
 const tierFocus = () => lvl()<=1?1:lvl()<=3?2:3;
-function vocabList(ti){ const T=C.vocab[ti]; if(!T) return []; const f=tierFocus(); const all=arr(T.w).concat(genOf('vocab').filter(g=>g.data.topic===T.t).flatMap(g=>arr(g.data.words))); return all.map((w,i)=>({w,i})).sort((a,b)=>Math.abs((a.w[4]||2)-f)-Math.abs((b.w[4]||2)-f)||a.i-b.i).map(x=>x.w); }
+function vocabList(ti){ const T=C.vocab[ti]; if(!T) return []; const f=tierFocus(); const all=arr(T.w).filter(w=>isOut(w[6])).concat(genOf('vocab').filter(g=>g.data.topic===T.t).flatMap(g=>arr(g.data.words))); return all.map((w,i)=>({w,i})).sort((a,b)=>Math.abs((a.w[4]||2)-f)-Math.abs((b.w[4]||2)-f)||a.i-b.i).map(x=>x.w); }
 function vVocab(){
   const U=S.ui.vocab;
   if(U.topic==null) return skillHead('Từ vựng',`${C.vocab.length} chủ đề hay gặp trong IELTS. Mỗi từ có 2 mẫu câu thông dụng kèm câu ví dụ đời thường, rồi bạn tự đặt câu theo mẫu để ${S.web?'kiểm tra':'Claude sửa lỗi'}.`)+notebookHTML()+
@@ -2423,7 +2427,7 @@ function localMatches(q){
   const n=norm(q), out=[], seen=new Set();
   const push=(w,pos,vi,ex,src)=>{ const k=norm(w); if(seen.has(k)) return; seen.add(k); out.push({w,pos,vi,ex,src}); };
   arr(S.prog.notebook).forEach(x=>{ if(norm(x.w)===n) push(x.w,'',x.vi,x.ex,'Sổ từ của bạn'); });
-  const all=arr(C.vocab).flatMap(t=>arr(t.w).map(w=>[w,t.t])).concat(genOf('vocab').flatMap(g=>arr(g.data.words).map(w=>[w,g.data.topic])));
+  const all=arr(C.vocab).flatMap(t=>arr(t.w).filter(w=>isOut(w[6])).map(w=>[w,t.t])).concat(genOf('vocab').flatMap(g=>arr(g.data.words).map(w=>[w,g.data.topic])));
   all.forEach(([w,t])=>{ const k=norm(w[0]); if(k===n || (n.length>3 && (k.split(' ').includes(n) || (n.includes(' ') && k.includes(n))))) push(w[0],w[1],w[2],w[3],'Chủ đề '+t); });
   const a=(S.view==='read'&&S.ui.read.artId&&findArt(S.ui.read.artId)) || (S.view==='speak'&&S.ui.speak.artId&&findArt(S.ui.speak.artId));
   if(a) a.gl.forEach(g=>{ if(norm(g[0])===n) push(g[0],'',g[1],'','Từ vựng trong bài'); });

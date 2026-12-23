@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270105-doctor-nobody-believed",
+  "date": "2027-01-05",
+  "at": "2027-01-05T18:00:00+07:00",
+  "lv": 4,
+  "title": "The Doctor Nobody Wanted to Believe",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Science History Institute",
+   "url": "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"
+  },
+  "text": "Vienna, in the 1840s. The great hospital of the city has two wards for women who are having babies. In one of them, the babies are delivered by midwives. In the other, they are delivered by doctors. You would expect the doctors' ward to be safer. It was not. Mothers there were dying of a mysterious fever about three times as often.\n\nA young Hungarian doctor called Ignaz Semmelweis could not accept this. Then, in 1847, a colleague of his cut his hand while he was examining a dead body. The man fell ill and died, and his symptoms were strangely similar to those of the mothers. Suddenly Semmelweis saw the connection. Doctors were going from the dead to the living, and something invisible was travelling on their hands.\n\nNobody understood germs yet. But he did not need a perfect theory in order to try a simple solution. He ordered doctors and students to wash their hands with a strong chemical before they touched a patient. The results were dramatic. At its worst, the death rate had been about eighteen per cent. By 1848 it had fallen to just over one per cent.\n\nYou might think that he became a hero. Instead, many of his colleagues were offended. After all, he was telling them that they had been carrying death from bed to bed. They resisted his advice. He lost his job in 1849, and he answered his critics with furious letters. Only after his death did medicine admit that he had been right.\n\nIt is easy to laugh at those doctors. But what do you do when somebody shows you that you have been causing harm without knowing it? Do you say thank you? Or do you search for a mistake in the evidence?\n\nSemmelweis leaves us one more lesson. Being right is not always enough. A hard truth needs to be carried gently, so that proud people can find the courage to accept it.",
+  "gl": [
+   [
+    "wards",
+    "các khoa, phòng bệnh"
+   ],
+   [
+    "midwives",
+    "các nữ hộ sinh"
+   ],
+   [
+    "symptoms",
+    "triệu chứng"
+   ],
+   [
+    "invisible",
+    "vô hình"
+   ],
+   [
+    "germs",
+    "vi trùng"
+   ],
+   [
+    "offended",
+    "bị xúc phạm, tự ái"
+   ],
+   [
+    "resisted",
+    "chống lại, không chịu nghe theo"
+   ],
+   [
+    "furious",
+    "giận dữ"
+   ]
+  ],
+  "qs": [
+   [
+    "What was surprising about the two wards?",
+    "More mothers died in the ward run by doctors than in the one run by midwives."
+   ],
+   [
+    "How did a colleague's death help Semmelweis?",
+    "His symptoms were similar to the mothers', so Semmelweis realised that doctors were carrying something from dead bodies on their hands."
+   ],
+   [
+    "Why were many doctors offended?",
+    "Because his idea meant that they themselves had been causing their patients' deaths."
+   ],
+   [
+    "What does the writer mean by \"A hard truth needs to be carried gently\"?",
+    "People accept difficult facts more easily when they are told in a kind and careful way."
+   ]
+  ]
+ },
+ "vocab_topic": "Health",
+ "vocab": [
+  [
+   "midwife",
+   "n",
+   "nữ hộ sinh, bà đỡ",
+   "The midwife stayed with her all night.",
+   3
+  ],
+  [
+   "ward",
+   "n",
+   "khoa, phòng bệnh",
+   "He was moved to a quieter ward.",
+   3
+  ],
+  [
+   "colleague",
+   "n",
+   "đồng nghiệp",
+   "She often has lunch with her colleagues.",
+   1
+  ],
+  [
+   "symptom",
+   "n",
+   "triệu chứng",
+   "A headache can be a symptom of stress.",
+   2
+  ],
+  [
+   "invisible",
+   "adj",
+   "vô hình, không nhìn thấy được",
+   "The writing was almost invisible on the dark paper.",
+   3
+  ],
+  [
+   "germ",
+   "n",
+   "vi trùng",
+   "Wash your hands to get rid of germs.",
+   2
+  ],
+  [
+   "offended",
+   "adj",
+   "bị xúc phạm, tự ái",
+   "She was offended because nobody asked for her opinion.",
+   3
+  ],
+  [
+   "resist",
+   "v",
+   "chống lại; cưỡng lại",
+   "Many workers resisted the new rules.",
+   3
+  ]
+ ],
+ "use": {
+  "midwife": [
+   [
+    "a trained / experienced + midwife",
+    "nữ hộ sinh được đào tạo / giàu kinh nghiệm",
+    "An experienced midwife helped my sister have her baby at home.",
+    "Một nữ hộ sinh giàu kinh nghiệm giúp chị tôi sinh con tại nhà."
+   ],
+   [
+    "train as + a midwife",
+    "học nghề hộ sinh",
+    "She is training as a midwife at the local hospital.",
+    "Cô ấy đang học nghề hộ sinh ở bệnh viện địa phương."
+   ]
+  ],
+  "ward": [
+   [
+    "a children's / maternity + ward",
+    "khoa nhi / khoa sản",
+    "My aunt works as a nurse on the children's ward.",
+    "Dì tôi là y tá ở khoa nhi."
+   ],
+   [
+    "on the ward",
+    "ở khoa, phòng bệnh",
+    "There are only two nurses on the ward at night.",
+    "Ban đêm chỉ có hai y tá trực ở khoa."
+   ]
+  ],
+  "colleague": [
+   [
+    "a former / close + colleague",
+    "đồng nghiệp cũ / thân",
+    "I met a former colleague at the supermarket yesterday.",
+    "Hôm qua tôi gặp một đồng nghiệp cũ ở siêu thị."
+   ],
+   [
+    "a colleague + of mine / his",
+    "một đồng nghiệp của tôi / anh ấy",
+    "A colleague of mine is moving to Hue next month.",
+    "Một đồng nghiệp của tôi sẽ chuyển ra Huế tháng sau."
+   ]
+  ],
+  "symptom": [
+   [
+    "symptoms + of + N",
+    "triệu chứng của …",
+    "A sore throat is a common symptom of a cold.",
+    "Đau họng là triệu chứng thường gặp khi bị cảm."
+   ],
+   [
+    "have / show + symptoms",
+    "có triệu chứng",
+    "Stay at home if you have any symptoms.",
+    "Hãy ở nhà nếu bạn có triệu chứng nào."
+   ]
+  ],
+  "invisible": [
+   [
+    "almost / nearly + invisible",
+    "gần như không nhìn thấy",
+    "The small hole in his shirt was almost invisible.",
+    "Cái lỗ nhỏ trên áo anh ấy gần như không thấy được."
+   ],
+   [
+    "feel + invisible",
+    "cảm thấy như vô hình",
+    "At my new school, I felt invisible for the first month.",
+    "Ở trường mới, tháng đầu tôi thấy mình như vô hình."
+   ]
+  ],
+  "germ": [
+   [
+    "spread + germs",
+    "làm lây vi trùng",
+    "Cover your mouth when you cough, or you will spread germs.",
+    "Hãy che miệng khi ho, nếu không bạn sẽ làm lây vi trùng."
+   ],
+   [
+    "kill + germs",
+    "diệt vi trùng",
+    "Hot water and soap kill most germs.",
+    "Nước nóng và xà phòng diệt được hầu hết vi trùng."
+   ]
+  ],
+  "offended": [
+   [
+    "be offended + by + N",
+    "bị xúc phạm vì …",
+    "He was offended by a joke about his cooking.",
+    "Anh ấy tự ái vì câu đùa về tài nấu ăn của mình."
+   ],
+   [
+    "feel / look + offended",
+    "cảm thấy / trông có vẻ tự ái",
+    "My aunt looked offended when I refused the soup.",
+    "Dì tôi có vẻ tự ái khi tôi từ chối món súp."
+   ]
+  ],
+  "resist": [
+   [
+    "cannot resist + N / V-ing",
+    "không cưỡng lại được …",
+    "I cannot resist fresh bread when it is still warm.",
+    "Tôi không cưỡng lại được bánh mì mới còn nóng."
+   ],
+   [
+    "resist + the temptation + to + V",
+    "cưỡng lại ý muốn làm gì",
+    "I resisted the temptation to check my phone in class.",
+    "Tôi cố không xem điện thoại trong lớp."
+   ]
+  ]
+ }
+}

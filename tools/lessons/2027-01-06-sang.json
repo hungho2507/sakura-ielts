@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270106-how-the-dutch-chose-bikes",
+  "date": "2027-01-06",
+  "at": "2027-01-06T06:00:00+07:00",
+  "lv": 2,
+  "title": "The Netherlands Was Not Born on a Bicycle",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "99% Invisible",
+   "url": "https://99percentinvisible.org/episode/531-de-fiets-is-niets/"
+  },
+  "text": "If you ever visit Amsterdam, be careful when you cross the street. There are bikes everywhere. Parents ride with two children and a bag of shopping. Business people ride in suits, in the rain. It is easy to think that the Dutch have always lived like this. They have not.\n\nIn the 1960s, the Netherlands was falling in love with the car. In only ten years, the number of cars grew four times. Planners said that the bicycle belonged to the past. One plan for Amsterdam would even have filled in a canal to build a highway with six lanes.\n\nBut this love had a terrible price. By the early 1970s, more than three thousand people were dying on the roads every year. Hundreds of them were children. In 1971, a six-year-old girl called Simone was killed by a speeding driver on her way to school. Her father was a journalist, and he asked other parents to act. They gave their movement a name that nobody could ignore: Stop Child Murder. Families blocked the roads and demanded safer streets.\n\nThen, in 1973, there was an oil crisis. To save fuel, the government banned cars on some Sundays. Suddenly the highways were empty, and children were riding their bikes on them. For a few hours, people could see a different country with their own eyes.\n\nNothing changed overnight. It took years of protests, new rules and careful design. But today the country has more than thirty thousand kilometres of cycle paths.\n\nSo the next time somebody says, \"That would never work in our city,\" tell them about Amsterdam. Cities are not born. They are made, one decision at a time. The street outside your window is a decision, too. Who was it made for?",
+  "gl": [
+   [
+    "canal",
+    "con kênh"
+   ],
+   [
+    "highway",
+    "đường cao tốc"
+   ],
+   [
+    "speeding driver",
+    "tài xế chạy quá tốc độ"
+   ],
+   [
+    "ignore",
+    "phớt lờ"
+   ],
+   [
+    "demanded",
+    "đòi, yêu cầu"
+   ],
+   [
+    "oil crisis",
+    "khủng hoảng dầu mỏ"
+   ],
+   [
+    "banned",
+    "cấm"
+   ],
+   [
+    "overnight",
+    "chỉ sau một đêm"
+   ]
+  ],
+  "qs": [
+   [
+    "How did the number of cars change in the 1960s?",
+    "It grew four times in only ten years."
+   ],
+   [
+    "Why did parents start the movement in 1971?",
+    "Because so many children were being killed on the roads, including a six-year-old girl called Simone."
+   ],
+   [
+    "What did people see on the car-free Sundays?",
+    "Empty highways with children riding their bikes on them."
+   ],
+   [
+    "What does the writer mean by \"Cities are not born\"?",
+    "Cities are the result of decisions that people make, so they can be changed."
+   ]
+  ]
+ },
+ "vocab_topic": "Transport",
+ "vocab": [
+  [
+   "highway",
+   "n",
+   "đường cao tốc",
+   "The highway was empty at five in the morning.",
+   2
+  ],
+  [
+   "canal",
+   "n",
+   "kênh đào, con kênh",
+   "We took a boat trip along the canal.",
+   2
+  ],
+  [
+   "speeding",
+   "n/adj",
+   "(việc) chạy quá tốc độ",
+   "He was stopped by the police for speeding.",
+   3
+  ],
+  [
+   "ignore",
+   "v",
+   "phớt lờ, bỏ qua",
+   "He ignored my message for three days.",
+   2
+  ],
+  [
+   "demand",
+   "v",
+   "đòi hỏi, yêu cầu",
+   "The customers demanded their money back.",
+   3
+  ],
+  [
+   "ban",
+   "v",
+   "cấm",
+   "The city banned cars from the old town.",
+   2
+  ],
+  [
+   "fuel",
+   "n",
+   "nhiên liệu",
+   "The car ran out of fuel near the bridge.",
+   2
+  ],
+  [
+   "overnight",
+   "adv",
+   "qua đêm; chỉ sau một đêm",
+   "You cannot learn a language overnight.",
+   3
+  ]
+ ],
+ "use": {
+  "highway": [
+   [
+    "on the highway",
+    "trên đường cao tốc",
+    "There was an accident on the highway this morning.",
+    "Sáng nay có tai nạn trên đường cao tốc."
+   ],
+   [
+    "a busy / six-lane + highway",
+    "đường cao tốc đông xe / sáu làn",
+    "They live in a noisy flat next to a busy highway.",
+    "Họ sống trong căn hộ ồn ào cạnh đường cao tốc đông xe."
+   ]
+  ],
+  "canal": [
+   [
+    "along the canal",
+    "dọc theo con kênh",
+    "I like walking along the canal in the evening.",
+    "Tôi thích đi dạo dọc con kênh buổi tối."
+   ],
+   [
+    "dig / build + a canal",
+    "đào kênh",
+    "It took ten years to dig the canal.",
+    "Mất mười năm để đào con kênh đó."
+   ]
+  ],
+  "speeding": [
+   [
+    "be fined / stopped + for speeding",
+    "bị phạt / bị chặn vì chạy quá tốc độ",
+    "My brother was fined for speeding on his way to work.",
+    "Anh tôi bị phạt vì chạy quá tốc độ trên đường đi làm."
+   ],
+   [
+    "a speeding + car / driver",
+    "ô tô / tài xế chạy quá tốc độ",
+    "A speeding car went through the red light.",
+    "Một chiếc xe chạy quá tốc độ vượt đèn đỏ."
+   ]
+  ],
+  "ignore": [
+   [
+    "ignore + sb's advice / a warning",
+    "phớt lờ lời khuyên / cảnh báo",
+    "She ignored the warning and swam too far from the beach.",
+    "Cô ấy phớt lờ cảnh báo và bơi quá xa bờ."
+   ],
+   [
+    "ignore + the fact that",
+    "bỏ qua sự thật rằng …",
+    "We cannot ignore the fact that the river is dirty.",
+    "Chúng ta không thể bỏ qua việc con sông bị bẩn."
+   ]
+  ],
+  "demand": [
+   [
+    "demand + to + V",
+    "đòi được làm gì",
+    "He demanded to see the manager of the restaurant.",
+    "Anh ấy đòi gặp quản lý nhà hàng."
+   ],
+   [
+    "demand + sth + from + sb",
+    "đòi ai cái gì",
+    "Parents demanded an answer from the school.",
+    "Phụ huynh đòi nhà trường phải trả lời."
+   ]
+  ],
+  "ban": [
+   [
+    "ban + sb + from + V-ing",
+    "cấm ai làm gì",
+    "The school banned students from using phones in class.",
+    "Trường cấm học sinh dùng điện thoại trong lớp."
+   ],
+   [
+    "be banned + in / from + place",
+    "bị cấm ở …",
+    "Smoking is banned in all restaurants here.",
+    "Hút thuốc bị cấm ở mọi nhà hàng tại đây."
+   ]
+  ],
+  "fuel": [
+   [
+    "run out of fuel",
+    "hết nhiên liệu",
+    "We ran out of fuel in the middle of nowhere.",
+    "Chúng tôi hết xăng ở một nơi đồng không mông quạnh."
+   ],
+   [
+    "save + fuel",
+    "tiết kiệm nhiên liệu",
+    "Driving slowly helps you to save fuel.",
+    "Lái xe chậm giúp bạn tiết kiệm nhiên liệu."
+   ]
+  ],
+  "overnight": [
+   [
+    "change / happen + overnight",
+    "thay đổi / xảy ra chỉ sau một đêm",
+    "Good habits do not happen overnight.",
+    "Thói quen tốt không tự có chỉ sau một đêm."
+   ],
+   [
+    "stay overnight",
+    "ở lại qua đêm",
+    "We stayed overnight at a small hotel near the airport.",
+    "Chúng tôi nghỉ lại một đêm ở khách sạn nhỏ gần sân bay."
+   ]
+  ]
+ }
+}

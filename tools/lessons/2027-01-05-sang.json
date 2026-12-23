@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270105-love-for-ugly-shelf",
+  "date": "2027-01-05",
+  "at": "2027-01-05T06:00:00+07:00",
+  "lv": 2,
+  "title": "Why You Love That Crooked Shelf",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "Wikipedia: IKEA effect (Norton, Mochon & Ariely)",
+   "url": "https://en.wikipedia.org/wiki/IKEA_effect"
+  },
+  "text": "Somewhere in your home, there may be a shelf that is not quite straight. You put it together yourself. It took three hours, and at the end there were two screws left on the floor. Your friends think it is ugly. You think it is beautiful. Why?\n\nThree researchers, Michael Norton, Daniel Mochon and Dan Ariely, wanted to find out. They gave people a piece of simple IKEA furniture. Some people had to build it. Others got one that was already built. Then the researchers asked how much they would pay for it. The builders were willing to pay 63 per cent more.\n\nIn another test, people folded paper into small shapes. The makers were beginners. But they were ready to pay about five times more for their own paper shapes than other people were. They valued their work almost as if an expert had made it.\n\nThe researchers called this the IKEA effect. When we put effort into something, we love it more. But there is one condition. We have to finish. People who had to stop halfway did not value their work in the same way.\n\nThere is a small warning here. We can fall in love with a bad idea, just because we worked hard on it. So when a good friend tells you that your plan has a problem, try to listen.\n\nBut there is good news, too. If you want people to care about something, let them help to build it. Let the children cook part of the dinner. Let the new person in the office change part of the plan. And the next time you see a crooked shelf in somebody's home, do not laugh. It is not bad furniture. It is proof that somebody tried.",
+  "gl": [
+   [
+    "crooked",
+    "bị lệch, cong"
+   ],
+   [
+    "screws",
+    "những con ốc vít"
+   ],
+   [
+    "put it together",
+    "lắp ráp nó"
+   ],
+   [
+    "willing to pay",
+    "sẵn lòng trả"
+   ],
+   [
+    "folded",
+    "gấp"
+   ],
+   [
+    "condition",
+    "điều kiện"
+   ],
+   [
+    "halfway",
+    "giữa chừng"
+   ],
+   [
+    "proof",
+    "bằng chứng"
+   ]
+  ],
+  "qs": [
+   [
+    "How much more were the builders willing to pay?",
+    "They were willing to pay 63 per cent more."
+   ],
+   [
+    "What is the \"IKEA effect\"?",
+    "We love and value something more when we have put effort into making it."
+   ],
+   [
+    "When does the effect not work in the same way?",
+    "When people have to stop halfway and do not finish their work."
+   ],
+   [
+    "What warning does the writer give?",
+    "We may love a bad idea only because we worked hard on it, so we should listen to good friends."
+   ]
+  ]
+ },
+ "vocab_topic": "Shopping & Consumerism",
+ "vocab": [
+  [
+   "shelf",
+   "n",
+   "cái kệ",
+   "The books on the top shelf are very old.",
+   1
+  ],
+  [
+   "furniture",
+   "n",
+   "đồ nội thất",
+   "We need some new furniture for the living room.",
+   1
+  ],
+  [
+   "put together",
+   "phr v",
+   "lắp ráp; tập hợp",
+   "It took me two hours to put the bed together.",
+   2
+  ],
+  [
+   "willing",
+   "adj",
+   "sẵn lòng",
+   "He is always willing to help his neighbours.",
+   2
+  ],
+  [
+   "fold",
+   "v",
+   "gấp",
+   "Please fold your clothes and put them away.",
+   2
+  ],
+  [
+   "beginner",
+   "n",
+   "người mới bắt đầu",
+   "This guitar course is for complete beginners.",
+   1
+  ],
+  [
+   "value",
+   "v",
+   "coi trọng, đánh giá cao",
+   "I really value your advice.",
+   3
+  ],
+  [
+   "proof",
+   "n",
+   "bằng chứng",
+   "Do you have any proof that he took the money?",
+   3
+  ]
+ ],
+ "use": {
+  "shelf": [
+   [
+    "on the top / bottom + shelf",
+    "trên kệ trên cùng / dưới cùng",
+    "The sugar is on the top shelf, behind the tea.",
+    "Đường ở kệ trên cùng, sau hộp trà."
+   ],
+   [
+    "put up + a shelf",
+    "lắp kệ lên tường",
+    "Dad put up a shelf for my school books.",
+    "Bố lắp một cái kệ để sách vở cho tôi."
+   ]
+  ],
+  "furniture": [
+   [
+    "a piece of furniture",
+    "một món đồ nội thất",
+    "This desk is my favourite piece of furniture.",
+    "Cái bàn này là món đồ nội thất tôi thích nhất."
+   ],
+   [
+    "second-hand / wooden + furniture",
+    "đồ nội thất cũ / bằng gỗ",
+    "They bought second-hand furniture for their first flat.",
+    "Họ mua đồ nội thất cũ cho căn hộ đầu tiên."
+   ]
+  ],
+  "put together": [
+   [
+    "put + sth + together",
+    "lắp ráp cái gì",
+    "Can you help me put this table together?",
+    "Bạn giúp tôi lắp cái bàn này được không?"
+   ],
+   [
+    "put together + a team / a plan",
+    "lập nhóm / kế hoạch",
+    "She put together a great team in only one week.",
+    "Cô ấy lập được một đội tuyệt vời chỉ trong một tuần."
+   ]
+  ],
+  "willing": [
+   [
+    "be willing + to + V",
+    "sẵn lòng làm gì",
+    "Are you willing to work at weekends?",
+    "Bạn có sẵn lòng làm việc cuối tuần không?"
+   ],
+   [
+    "be perfectly / quite + willing",
+    "hoàn toàn sẵn lòng",
+    "I am perfectly willing to wait for another hour.",
+    "Tôi hoàn toàn sẵn lòng đợi thêm một tiếng."
+   ]
+  ],
+  "fold": [
+   [
+    "fold + sth + in half",
+    "gấp đôi cái gì",
+    "Fold the paper in half and write your name on it.",
+    "Gấp đôi tờ giấy lại và viết tên bạn lên đó."
+   ],
+   [
+    "fold + one's arms",
+    "khoanh tay",
+    "The teacher folded her arms and waited for silence.",
+    "Cô giáo khoanh tay và đợi lớp im lặng."
+   ]
+  ],
+  "beginner": [
+   [
+    "a complete + beginner",
+    "người mới hoàn toàn",
+    "I was a complete beginner when I joined the class.",
+    "Tôi là người mới hoàn toàn khi vào lớp."
+   ],
+   [
+    "beginner's luck",
+    "may mắn của người mới",
+    "I won my first game, but it was only beginner's luck.",
+    "Tôi thắng ván đầu, nhưng chỉ là may mắn của người mới."
+   ]
+  ],
+  "value": [
+   [
+    "value + sb / sth + highly",
+    "đánh giá cao ai / cái gì",
+    "This company values its staff highly.",
+    "Công ty này rất coi trọng nhân viên."
+   ],
+   [
+    "value + sb's + opinion / friendship",
+    "coi trọng ý kiến / tình bạn của ai",
+    "I value her opinion more than anyone else's.",
+    "Tôi coi trọng ý kiến của cô ấy hơn bất kỳ ai."
+   ]
+  ],
+  "proof": [
+   [
+    "proof + of + N",
+    "bằng chứng về …",
+    "You need to show proof of your address.",
+    "Bạn cần đưa giấy tờ chứng minh địa chỉ."
+   ],
+   [
+    "proof + that + clause",
+    "bằng chứng rằng …",
+    "This photo is proof that we really met him.",
+    "Tấm ảnh này là bằng chứng chúng tôi gặp anh ấy thật."
+   ]
+  ]
+ }
+}

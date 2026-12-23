@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270101-earthrise-photo",
+  "date": "2027-01-01",
+  "at": "2027-01-01T06:00:00+07:00",
+  "lv": 2,
+  "title": "The Photo That Almost Did Not Happen",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "History.com",
+   "url": "https://www.history.com/articles/earthrise-photo-apollo-8-anders-1968"
+  },
+  "text": "On 24 December 1968, three men were flying around the Moon. Frank Borman, Jim Lovell and Bill Anders were the crew of Apollo 8, and no human being had ever travelled so far from home. Below them was the surface of the Moon. It was grey, empty and silent.\n\nThen the spacecraft came out from behind the Moon, and Anders looked through a side window. \"Oh my God, look at that picture over there!\" he said. Above the dead, grey horizon, something was rising. It was small and round. It was blue and white, and it was shining in the dark. It was the Earth.\n\nAnders took a photograph, but there was black and white film in his camera. He quickly asked Lovell for a roll of colour film. A moment later, he took one of the most famous pictures in history. Today we call it Earthrise.\n\nThink about that for a moment. They had gone all that way to look at the Moon, and the most beautiful thing they found was home. Many people say that the photo helped to wake up the environmental movement, because it showed how small and delicate our planet looks in the darkness of space. There are no borders in the picture. You cannot see which country is rich and which is poor.\n\nSometimes we have to travel a long way to see our own home clearly. You do not need a rocket for that. Perhaps you have spent a month in another city, and then come back to your own street and noticed the trees for the first time. So try this tonight. Take one step back. If you could see your life from far away, what would look small? And what would shine?",
+  "gl": [
+   [
+    "crew",
+    "phi hành đoàn"
+   ],
+   [
+    "spacecraft",
+    "tàu vũ trụ"
+   ],
+   [
+    "horizon",
+    "đường chân trời"
+   ],
+   [
+    "a roll of colour film",
+    "một cuộn phim màu"
+   ],
+   [
+    "environmental movement",
+    "phong trào bảo vệ môi trường"
+   ],
+   [
+    "delicate",
+    "mong manh"
+   ],
+   [
+    "borders",
+    "biên giới"
+   ],
+   [
+    "noticed",
+    "để ý thấy"
+   ]
+  ],
+  "qs": [
+   [
+    "What did Bill Anders see through the side window?",
+    "He saw the Earth rising above the Moon's horizon."
+   ],
+   [
+    "Why did he ask Lovell for help?",
+    "Because his camera had black and white film, and he needed colour film."
+   ],
+   [
+    "Why was the photo important, according to many people?",
+    "It showed how small and delicate our planet looks, and helped the environmental movement."
+   ],
+   [
+    "What is the writer's main message?",
+    "We sometimes see our home and our life more clearly when we look from far away."
+   ]
+  ]
+ },
+ "vocab_topic": "Space exploration",
+ "vocab": [
+  [
+   "crew",
+   "n",
+   "phi hành đoàn, thủy thủ đoàn, đội làm việc",
+   "The crew helped the passengers leave the plane safely.",
+   2
+  ],
+  [
+   "spacecraft",
+   "n",
+   "tàu vũ trụ",
+   "The spacecraft landed safely in the sea.",
+   2
+  ],
+  [
+   "surface",
+   "n",
+   "bề mặt",
+   "The surface of the table is covered with scratches.",
+   2
+  ],
+  [
+   "horizon",
+   "n",
+   "đường chân trời",
+   "The sun slowly disappeared below the horizon.",
+   3
+  ],
+  [
+   "delicate",
+   "adj",
+   "mong manh, dễ vỡ; tế nhị",
+   "These glasses are very delicate, so wash them by hand.",
+   3
+  ],
+  [
+   "planet",
+   "n",
+   "hành tinh",
+   "Mars is a cold, red planet.",
+   1
+  ],
+  [
+   "notice",
+   "v",
+   "để ý thấy, nhận thấy",
+   "Did you notice her new haircut?",
+   1
+  ],
+  [
+   "shine",
+   "v",
+   "tỏa sáng, chiếu sáng",
+   "The sun was shining when we woke up.",
+   1
+  ]
+ ],
+ "use": {
+  "crew": [
+   [
+    "a crew member",
+    "thành viên phi hành đoàn",
+    "A crew member showed us how to use the life jacket.",
+    "Một thành viên phi hành đoàn chỉ chúng tôi cách dùng áo phao."
+   ],
+   [
+    "a film / cabin / ship's + crew",
+    "đoàn làm phim / tiếp viên / thủy thủ",
+    "The film crew worked in our street for three days.",
+    "Đoàn làm phim làm việc ở phố tôi ba ngày."
+   ]
+  ],
+  "spacecraft": [
+   [
+    "launch + a spacecraft",
+    "phóng tàu vũ trụ",
+    "The country plans to launch a new spacecraft next year.",
+    "Nước này dự định phóng một tàu vũ trụ mới vào năm sau."
+   ],
+   [
+    "on board + a spacecraft",
+    "trên tàu vũ trụ",
+    "Life on board a spacecraft is not very comfortable.",
+    "Cuộc sống trên tàu vũ trụ không thoải mái lắm."
+   ]
+  ],
+  "surface": [
+   [
+    "on / below + the surface",
+    "trên / dưới bề mặt",
+    "Leaves were floating on the surface of the lake.",
+    "Lá cây trôi trên mặt hồ."
+   ],
+   [
+    "a smooth / hard / flat + surface",
+    "bề mặt nhẵn / cứng / phẳng",
+    "Put your phone on a flat surface before you film.",
+    "Đặt điện thoại lên mặt phẳng trước khi quay."
+   ]
+  ],
+  "horizon": [
+   [
+    "on the horizon",
+    "ở chân trời; sắp xảy ra",
+    "We could see a small ship on the horizon.",
+    "Chúng tôi thấy một con tàu nhỏ ở chân trời."
+   ],
+   [
+    "above / below + the horizon",
+    "trên / dưới đường chân trời",
+    "The moon was already high above the horizon.",
+    "Mặt trăng đã lên cao trên đường chân trời."
+   ]
+  ],
+  "delicate": [
+   [
+    "delicate + skin / flowers / glass",
+    "làn da / hoa / thủy tinh mỏng manh",
+    "Babies have delicate skin, so use a gentle soap.",
+    "Da em bé rất mỏng manh nên hãy dùng xà phòng dịu nhẹ."
+   ],
+   [
+    "a delicate + subject / situation",
+    "chủ đề / tình huống tế nhị",
+    "Money is a delicate subject in many families.",
+    "Tiền bạc là chủ đề tế nhị trong nhiều gia đình."
+   ]
+  ],
+  "planet": [
+   [
+    "on the planet",
+    "trên hành tinh này",
+    "This is one of the driest places on the planet.",
+    "Đây là một trong những nơi khô nhất hành tinh."
+   ],
+   [
+    "save / protect + the planet",
+    "bảo vệ hành tinh",
+    "Children often ask how they can help to protect the planet.",
+    "Trẻ em hay hỏi làm sao để giúp bảo vệ hành tinh."
+   ]
+  ],
+  "notice": [
+   [
+    "notice + that + clause",
+    "nhận thấy rằng …",
+    "I noticed that the door was open when I came home.",
+    "Tôi nhận thấy cửa mở khi về đến nhà."
+   ],
+   [
+    "notice + sb + V-ing",
+    "để ý thấy ai đang làm gì",
+    "She noticed a man standing outside the shop.",
+    "Cô ấy để ý thấy một người đàn ông đứng ngoài cửa hàng."
+   ]
+  ],
+  "shine": [
+   [
+    "the sun / moon + shines",
+    "mặt trời / trăng chiếu sáng",
+    "The moon was shining brightly over the river.",
+    "Mặt trăng chiếu sáng rực trên sông."
+   ],
+   [
+    "sb's eyes + shine + with + N",
+    "mắt ai sáng lên vì …",
+    "Her eyes shone with joy when she opened the box.",
+    "Mắt cô bé sáng lên vì vui khi mở hộp quà."
+   ]
+  ]
+ }
+}

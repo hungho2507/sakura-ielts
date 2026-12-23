@@ -1,0 +1,241 @@
+{
+ "article": {
+  "id": "20270106-eighty-years-of-questions",
+  "date": "2027-01-06",
+  "at": "2027-01-06T18:00:00+07:00",
+  "lv": 3,
+  "title": "What Eighty Years of Questions Taught Us",
+  "voice": "buttery",
+  "bne": "",
+  "src": {
+   "title": "The Harvard Gazette",
+   "url": "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"
+  },
+  "text": "Suppose you could follow the same people through their whole lives, from their first exam to their last birthday. What would you learn about a good life?\n\nOne group of scientists has really done this. In 1938, researchers at Harvard began to study 268 male students. Later, men from poorer parts of Boston joined the study, and then wives and children did, too. Year after year, these people answered questions, gave interviews and let doctors examine them. The first scientists grew old and retired. Others took over, and the questions continued.\n\nWhen we try to guess the secret of a happy life, most of us think of money, fame or a brilliant career. But the strongest message from all those years was about something else. It was about relationships. The people who were most satisfied with their relationships at fifty were the healthiest at eighty. Loneliness, on the other hand, was linked to an earlier death.\n\nWe should be honest about the limits. The study began with a small group of men in one American city, so it cannot speak for everybody. And a link is not the same as a cause. It may simply be easier to keep your friends when you are healthy.\n\nStill, look at how we spend our days. We make plans for our careers. We make plans for our savings, and even for our holidays. How many of us have a plan for our friendships? We say, \"We must meet soon,\" and then another year goes by.\n\nSo here is one small thing to do tonight. Think of someone you miss. Do not wait for a birthday. Send a short message that says, \"I was just thinking about you.\" It will take ten seconds. After more than eighty years of questions, it seems that very few things are a better use of your time.",
+  "gl": [
+   [
+    "examine",
+    "khám, kiểm tra"
+   ],
+   [
+    "retired",
+    "nghỉ hưu"
+   ],
+   [
+    "took over",
+    "tiếp quản"
+   ],
+   [
+    "fame",
+    "sự nổi tiếng"
+   ],
+   [
+    "satisfied",
+    "hài lòng"
+   ],
+   [
+    "loneliness",
+    "sự cô đơn"
+   ],
+   [
+    "linked to",
+    "có liên quan đến"
+   ],
+   [
+    "savings",
+    "tiền tiết kiệm"
+   ]
+  ],
+  "qs": [
+   [
+    "Who were the first people in the study?",
+    "268 male students at Harvard, in 1938."
+   ],
+   [
+    "What was the strongest message of the study?",
+    "Good relationships matter more for a happy and healthy life than money, fame or career."
+   ],
+   [
+    "Give one limit of the study that the writer mentions.",
+    "It began with a small group of men in one American city. (Or: a link is not the same as a cause.)"
+   ],
+   [
+    "What does the writer ask readers to do tonight?",
+    "To send a short message to someone they miss."
+   ]
+  ]
+ },
+ "vocab_topic": "Friendship & Relationships",
+ "vocab": [
+  [
+   "retire",
+   "v",
+   "nghỉ hưu",
+   "My father retired at the age of sixty.",
+   2
+  ],
+  [
+   "take over",
+   "phr v",
+   "tiếp quản",
+   "Her son took over the family restaurant.",
+   3
+  ],
+  [
+   "satisfied",
+   "adj",
+   "hài lòng",
+   "I am not satisfied with my test score.",
+   2
+  ],
+  [
+   "loneliness",
+   "n",
+   "sự cô đơn",
+   "Loneliness is common among old people in big cities.",
+   2
+  ],
+  [
+   "career",
+   "n",
+   "sự nghiệp",
+   "She has had a long career in television.",
+   1
+  ],
+  [
+   "miss",
+   "v",
+   "nhớ (ai); lỡ",
+   "I miss my family when I travel.",
+   1
+  ],
+  [
+   "be linked to",
+   "phr",
+   "có liên quan đến",
+   "Poor sleep is linked to many health problems.",
+   3
+  ],
+  [
+   "examine",
+   "v",
+   "kiểm tra, khám",
+   "The dentist examined my teeth carefully.",
+   3
+  ]
+ ],
+ "use": {
+  "retire": [
+   [
+    "retire + from + N",
+    "nghỉ hưu khỏi …",
+    "She retired from teaching after thirty years.",
+    "Cô ấy nghỉ dạy học sau ba mươi năm."
+   ],
+   [
+    "retire + at / early",
+    "nghỉ hưu ở tuổi … / sớm",
+    "He wants to retire early and grow coffee.",
+    "Anh ấy muốn nghỉ hưu sớm và trồng cà phê."
+   ]
+  ],
+  "take over": [
+   [
+    "take over + from + sb",
+    "tiếp quản từ ai",
+    "A new manager will take over from Mrs Lan in June.",
+    "Quản lý mới sẽ thay cô Lan vào tháng Sáu."
+   ],
+   [
+    "take over + a business / a job",
+    "tiếp quản doanh nghiệp / công việc",
+    "He took over the shop when his parents retired.",
+    "Anh ấy tiếp quản cửa hàng khi bố mẹ nghỉ hưu."
+   ]
+  ],
+  "satisfied": [
+   [
+    "be satisfied + with + N",
+    "hài lòng với …",
+    "Most customers are satisfied with the service here.",
+    "Hầu hết khách hài lòng với dịch vụ ở đây."
+   ],
+   [
+    "a satisfied + customer / smile",
+    "khách hàng / nụ cười hài lòng",
+    "He closed the book with a satisfied smile.",
+    "Anh ấy gập sách lại với nụ cười hài lòng."
+   ]
+  ],
+  "loneliness": [
+   [
+    "feelings of loneliness",
+    "cảm giác cô đơn",
+    "A pet can help to reduce feelings of loneliness.",
+    "Thú cưng có thể giúp giảm cảm giác cô đơn."
+   ],
+   [
+    "suffer from loneliness",
+    "khổ vì cô đơn",
+    "Many new students suffer from loneliness in their first term.",
+    "Nhiều sinh viên mới thấy cô đơn trong học kỳ đầu."
+   ]
+  ],
+  "career": [
+   [
+    "a career + in + N",
+    "sự nghiệp trong ngành …",
+    "He wants a career in medicine.",
+    "Anh ấy muốn theo ngành y."
+   ],
+   [
+    "change + careers",
+    "đổi nghề",
+    "She changed careers at forty and became a chef.",
+    "Cô ấy đổi nghề năm bốn mươi tuổi và trở thành đầu bếp."
+   ]
+  ],
+  "miss": [
+   [
+    "miss + sb / V-ing",
+    "nhớ ai / nhớ việc gì",
+    "I miss having breakfast with my grandmother.",
+    "Tôi nhớ những bữa sáng cùng bà."
+   ],
+   [
+    "miss + the bus / a chance",
+    "lỡ xe buýt / cơ hội",
+    "Hurry up, or we will miss the last bus.",
+    "Nhanh lên, không thì lỡ chuyến xe buýt cuối."
+   ]
+  ],
+  "be linked to": [
+   [
+    "be closely / strongly + linked to",
+    "liên quan chặt chẽ đến",
+    "Stress is closely linked to poor sleep.",
+    "Căng thẳng liên quan chặt chẽ đến việc ngủ kém."
+   ],
+   [
+    "be linked to + a higher risk of + N",
+    "liên quan đến nguy cơ … cao hơn",
+    "Smoking is linked to a higher risk of heart disease.",
+    "Hút thuốc liên quan đến nguy cơ bệnh tim cao hơn."
+   ]
+  ],
+  "examine": [
+   [
+    "examine + sth + closely / carefully",
+    "xem xét kỹ cái gì",
+    "Examine the car carefully before you buy it.",
+    "Hãy kiểm tra kỹ chiếc xe trước khi mua."
+   ],
+   [
+    "be examined + by + sb",
+    "được ai khám",
+    "He was examined by two doctors after the accident.",
+    "Anh ấy được hai bác sĩ khám sau tai nạn."
+   ]
+  ]
+ }
+}
