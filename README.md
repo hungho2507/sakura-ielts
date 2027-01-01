@@ -41,3 +41,9 @@ Giọng đọc được tạo bằng mô hình Kokoro-82M (giấy phép Apache 2
 - Thẻ từ vựng hiện 2 mẫu này, rồi cho người học tự đặt câu theo mẫu. App kiểm tra câu đó (trong Claude thì Claude chấm).
 
 Bài đọc, đề và bản tin đều là nội dung tự soạn. App chỉ lưu tiêu đề và link của Breaking News English, không chép bài gốc.
+
+## Tiến độ học (từ 01/01/2027)
+- App dành cho một người học: chủ app.
+- Bản trong Claude (https://claude.ai/artifact/C1ja6pLvHaEat5wfg5vv9Q) tự lưu tiến độ của chủ app vào cơ sở dữ liệu, tài liệu `me/progress` (chỉ chủ app đọc và ghi được). Lưu sau mỗi bước, khi ẩn hoặc đóng app, và tự gộp tiến độ giữa các máy.
+- Trên website, tiến độ chỉ nằm trong trình duyệt. Thẻ "Giữ tiến độ học" ở trang chủ có nút mở bản trong Claude, tải file sao lưu và khôi phục từ file.
+- Tiến độ trước 01/01/2027 đã được nhập lại: Viết → Dịch, 5 chủ đề đầu (đến "Nhà hàng & ăn uống") đã làm, chủ đề tiếp theo là "Du lịch".

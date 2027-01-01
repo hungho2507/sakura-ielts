@@ -889,9 +889,12 @@ const getPos = k => { const v=(S.prog.pos||{})[k]; return typeof v==='number' &&
 function savePos(k, i){ if(!S.prog.pos) S.prog.pos={}; if(S.prog.pos[k]===i) return; S.prog.pos[k]=i; saveProg(); }
 
 let progT=null, progWriting=false, progDirty=false;
-function saveProg(){ saveLS('sk_prog', S.prog); clearTimeout(progT); progT=setTimeout(flushProg, 1500); }
+document.addEventListener('visibilitychange', ()=>{ if(!Cloud.on) return; if(document.visibilityState==='hidden'){ clearTimeout(progT); cloudPush(); } else cloudPull(); });
+window.addEventListener('pagehide', ()=>{ if(Cloud.on){ clearTimeout(progT); cloudPush(); } });
+function saveProg(){ S.prog.ts=Date.now(); saveLS('sk_prog', S.prog); clearTimeout(progT); progT=setTimeout(flushProg, 1500); }
 async function flushProg(){
-  const db=S.caps.db; if(!db || !S.me.id) return;
+  if(Cloud.on){ cloudPush(); return; }
+  const db=S.caps.db; if(!db || !S.me.id || S.single) return;
   if(progWriting){ progDirty=true; return; }
   progWriting=true;
   try{ await db.doc(`data/users/${S.me.id}/progress`).set(clone(S.prog)); }catch(e){}
@@ -1387,15 +1390,17 @@ async function initCaps(){
   const c=await getClaude();
   if(!c){
     S.web=!IN_FRAME;
-    if(S.web){ const d=makeWebDictation(); if(d){ S.caps.dict=d; wireDictation(d); } keepStorage(); await loadFeedStatic(); }
+    if(S.web){ const d=makeWebDictation(); if(d){ S.caps.dict=d; wireDictation(d); } keepStorage(); if(!loadLS('sk_seed_20270101', 0)){ S.prog=mergeProg(S.prog, EARLIER_PROGRESS); saveLS('sk_prog', S.prog); saveLS('sk_seed_20270101', 1); } await loadFeedStatic(); }
     S.ready=true; render(); return;
   }
   const use=n=>Promise.resolve().then(()=>c.use(n)).catch(()=>null);
   const [db,user,sample,tts,dict]=await Promise.all(['db','user','sample','tts','dictation'].map(use));
   Object.assign(S.caps,{db,user,sample,tts,dict});
   if(dict) wireDictation(dict);
-  if(user){ try{ S.me.id=await user.id(); }catch(e){} }
+  if(user){ try{ S.me.id=await user.id(); }catch(e){} try{ S.owner=!!(await user.isOwner()); }catch(e){ S.owner=false; } }
   S.online=!!(db && S.me.id);
+  /* the app is for one learner: the owner. Their progress is saved to their Claude account after every step. */
+  S.single=true; Cloud.on=!!(db && S.owner);
   if(db){ loadFeed(); } else { loadFeedStatic().then(()=>{ if(['home','read','speak'].includes(S.view)) render(); }); }
   if(S.online){
     try{
@@ -1403,10 +1408,10 @@ async function initCaps(){
       const recs=[]; let remote=null;
       snap.docs.forEach(d=>{ const v=d.data()||{}; if(d.id==='progress') remote=v; else if(v.kind) recs.push(v); });
       if(recs.length){ const ids=new Set(recs.map(r=>r.id)); S.gen=recs.concat(S.gen.filter(g=>!ids.has(g.id))); }
-      if(remote){ remote=Object.assign(defaultProg(), remote); if((S.prog.xp||0)>(remote.xp||0)) saveProg(); else { S.prog=remote; saveLS('sk_prog', S.prog); } }
-      else if(S.prog.xp>0) saveProg();
+      if(remote && S.owner){ S.prog=mergeProg(S.prog, remote); saveLS('sk_prog', S.prog); }
     }catch(e){}
   }
+  if(Cloud.on) await cloudPull();
   S.ready=true; render();
 }
 async function loadFeed(){
@@ -1619,40 +1624,87 @@ async function backupProg(){
   toast(shared?'Đã tạo file sao lưu. Chọn "Lưu vào Tệp" hoặc gửi cho chính bạn.':'Đã tải file sao lưu về máy.');
   if(S.view==='home') render();
 }
-/* combine a backup with what is on this device; nothing already done is ever lost */
+/* combine two copies of the progress (this device + cloud, or + a backup file). Work done only ever grows,
+   so done/known/cur/ted are joined; positions, level and the word/formula lists follow the newer copy. */
 function mergeProg(a, b){
-  const o=Object.assign(defaultProg(), a);
-  const num=v=>typeof v==='number'?v:0;
+  a=Object.assign(defaultProg(), a||{}); b=Object.assign(defaultProg(), b||{});
+  const num=v=>typeof v==='number'?v:0, aNew=num(a.ts)>=num(b.ts), N=aNew?a:b, O=aNew?b:a;
+  const o=Object.assign(defaultProg(), N);
   o.xp=Math.max(num(a.xp), num(b.xp));
-  if(o.level==null && b.level!=null) o.level=b.level;
-  o.done=Object.assign({}, b.done||{});
-  Object.entries(a.done||{}).forEach(([k,v])=>{ const w=o.done[k]; o.done[k]=(typeof v==='number' && typeof w==='number') ? Math.max(v,w) : (v||w); });
-  ['known','cur','ted'].forEach(k=>{ o[k]=Object.assign({}, b[k]||{}, a[k]||{}); });
-  o.pos=Object.assign({}, a.pos||{}); Object.entries(b.pos||{}).forEach(([k,v])=>{ if(typeof v==='number' && !(typeof o.pos[k]==='number' && o.pos[k]>=v)) o.pos[k]=v; });
-  const seen=new Set(); o.notebook=arr(a.notebook).concat(arr(b.notebook)).filter(x=>{ const k=String(x&&x.w||'').toLowerCase(); if(!k||seen.has(k)) return false; seen.add(k); return true; });
-  const fs=new Set(); o.myFormulas=arr(a.myFormulas).concat(arr(b.myFormulas)).filter(x=>{ const k=JSON.stringify(x); if(fs.has(k)) return false; fs.add(k); return true; });
-  if(String(b.lastDay||'')>String(a.lastDay||'')){ o.streak=b.streak; o.lastDay=b.lastDay; }
-  if(b.day && b.day===a.day) o.dayXP=Math.max(num(a.dayXP), num(b.dayXP)); else if(String(b.day||'')>String(a.day||'')){ o.day=b.day; o.dayXP=num(b.dayXP); }
+  o.level = N.level!=null ? N.level : O.level;
+  o.done=Object.assign({}, O.done||{});
+  Object.entries(N.done||{}).forEach(([k,v])=>{ const w=o.done[k]; o.done[k]=(typeof v==='number' && typeof w==='number') ? Math.max(v,w) : (v||w); });
+  ['known','cur','ted','pos'].forEach(k=>{ o[k]=Object.assign({}, O[k]||{}, N[k]||{}); });
+  ['notebook','myFormulas'].forEach(k=>{ o[k]=arr(N[k]).length ? arr(N[k]) : arr(O[k]); });
+  if(String(O.lastDay||'')>String(N.lastDay||'')){ o.streak=O.streak; o.lastDay=O.lastDay; }
+  if(O.day && O.day===N.day) o.dayXP=Math.max(num(a.dayXP), num(b.dayXP)); else if(String(O.day||'')>String(N.day||'')){ o.day=O.day; o.dayXP=num(O.dayXP); }
+  o.ts=Math.max(num(a.ts), num(b.ts));
   return o;
 }
+/* ---------- saving to the owner's Claude account (Claude version): one learner, one copy of the progress ---------- */
+const CLOUD_DOC='me/progress';
+const Cloud={on:false, ready:false, busy:false, again:false, state:'', at:0, tries:0};
+const withTimeout=(p, ms)=>Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]);
+function setCloud(st){ Cloud.state=st; if(st==='saved') Cloud.at=Date.now(); const el=$('#cloudState'); if(el) el.textContent=cloudText(); }
+function cloudText(){
+  if(Cloud.state==='saving') return 'Đang lưu…';
+  if(Cloud.state==='error') return 'Chưa lưu được lên tài khoản (mất mạng?). App sẽ tự thử lại; tiến độ vẫn nằm trên máy này.';
+  if(Cloud.at){ const d=new Date(Cloud.at); return `Đã lưu lên tài khoản lúc ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}.`; }
+  return Cloud.ready ? 'Đã tải tiến độ từ tài khoản.' : 'Đang tải tiến độ từ tài khoản…';
+}
+async function cloudRead(){
+  const snap=await withTimeout(S.caps.db.doc(CLOUD_DOC).get(), 10000);
+  if(!snap.exists && snap.metadata && snap.metadata.fromCache) throw new Error('cache only');
+  return snap.exists ? (snap.data()||null) : null;
+}
+/* read the account copy and join it with this device; nothing is written until this has worked once */
+async function cloudPull(){
+  if(!Cloud.on) return false;
+  try{
+    const remote=await cloudRead();
+    if(remote){ const before=progCount(); S.prog=mergeProg(S.prog, remote); saveLS('sk_prog', S.prog); if(progCount()!==before && S.ready) render(); }
+    const first=!Cloud.ready; Cloud.ready=true; Cloud.tries=0;
+    if(first || !remote || JSON.stringify(remote.done||{}).length!==JSON.stringify(S.prog.done||{}).length) cloudPush();
+    else setCloud(Cloud.state||'');
+    return true;
+  }catch(e){ setCloud('error'); if(Cloud.tries++<6) setTimeout(cloudPull, 15000); return false; }
+}
+async function cloudPush(){
+  if(!Cloud.on) return;
+  if(!Cloud.ready){ cloudPull(); return; }
+  if(Cloud.busy){ Cloud.again=true; return; }
+  Cloud.busy=true; setCloud('saving');
+  try{
+    const remote=await cloudRead().catch(()=>null);
+    if(remote) S.prog=mergeProg(S.prog, remote);
+    await withTimeout(S.caps.db.doc(CLOUD_DOC).set(clone(S.prog)), 15000);
+    saveLS('sk_prog', S.prog); setCloud('saved');
+  }catch(e){ setCloud('error'); setTimeout(()=>{ if(Cloud.state==='error') cloudPush(); }, 20000); }
+  Cloud.busy=false;
+  if(Cloud.again){ Cloud.again=false; cloudPush(); }
+}
+/* what the owner had already done before progress was saved to the account (restored 01/01/2027) */
+const EARLIER_PROGRESS = {ts:1, done:Object.fromEntries([0,1,2,3,4].flatMap(t=>[0,1,2,3,4].map(k=>[`T:${t}:${k}`,1]))), pos:{'W:t':5}};
 function restoreFromText(txt){
   let d=null; try{ d=JSON.parse(txt); }catch(e){}
   const p=d && (d.app==='sakura-ielts' ? d.prog : (d.done ? d : null));
   if(!p || typeof p!=='object' || typeof p.done!=='object'){ toast('File này không phải file sao lưu của Sakura IELTS.'); return false; }
-  const before=progCount(); S.prog=mergeProg(S.prog, p); saveProg();
+  const before=progCount(); S.prog=mergeProg(S.prog, Object.assign({}, p, {ts:Math.min(+p.ts||1, 1)})); saveProg();
   closeModal(); render(true);
   toast(`Đã khôi phục: ${progCount()} bài và câu đã làm (thêm ${Math.max(0, progCount()-before)}).`);
   return true;
 }
+const CLAUDE_APP_URL='https://claude.ai/artifact/C1ja6pLvHaEat5wfg5vv9Q';
 function keepCard(){
-  if(!S.web) return '';
-  const apple=isAppleTouch(), app=isStandalone();
-  const why = apple && !app
-    ? 'Tiến độ chỉ lưu trong trình duyệt của máy này. Trên iPad và iPhone, Safari tự xóa dữ liệu của trang nếu bạn không mở trang trong 7 ngày. Thêm app vào Màn hình chính để không bị xóa, và thỉnh thoảng tải file sao lưu.'
-    : 'Tiến độ chỉ lưu trong trình duyệt của máy này. Thỉnh thoảng tải file sao lưu để không mất tiến độ khi dữ liệu trình duyệt bị xóa hoặc khi đổi máy.';
+  if(Cloud.on) return `<section class="card stack keepcard"><div class="row"><h2 style="margin-right:auto">Tiến độ tự lưu</h2><span class="tag ok">${progCount()} bài và câu đã làm</span></div>
+    <p class="small muted" style="margin:0">App này dành riêng cho bạn. Làm tới đâu, tiến độ tự lưu vào tài khoản Claude của bạn tới đó. Mở app trên iPad, điện thoại hay máy tính đều làm tiếp đúng chỗ, không bị mất.</p>
+    <p class="small" id="cloudState" style="margin:0">${esc(cloudText())}</p></section>`;
+  if(!S.web) return S.caps.db ? `<section class="card stack keepcard"><h2>App dành riêng cho một người học</h2><p class="small muted" style="margin:0">Bạn đang xem app của người khác. Bạn vẫn học được, nhưng tiến độ chỉ lưu trên máy này.</p></section>`
+    : `<section class="card stack keepcard"><h2>Chưa lưu lên tài khoản</h2><p class="small muted" style="margin:0">Bạn chưa đăng nhập Claude nên tiến độ chỉ lưu trên máy này. Mở app trong Claude khi đã đăng nhập để tiến độ tự lưu.</p></section>`;
   return `<section class="card stack keepcard"><div class="row"><h2 style="margin-right:auto">Giữ tiến độ học</h2><span class="tag plain">${progCount()} bài và câu đã làm</span></div>
-    <p class="small muted" style="margin:0">${why}</p><p class="small" style="margin:0">${esc(lastBackupText())}</p>
-    <div class="row"><button class="btn sm" data-act="backupProg">${icon('check',16)} Tải file sao lưu</button><button class="btn line sm" data-act="restoreProg">Khôi phục từ file</button>${apple&&!app?'<button class="btn line sm" data-act="a2hsHelp">Thêm vào Màn hình chính</button>':''}</div></section>`;
+    <p class="small muted" style="margin:0">Trên trang web này, tiến độ chỉ lưu trong trình duyệt, và Safari trên iPad có thể tự xóa sau 7 ngày không mở. Học bằng <b>Sakura IELTS trong Claude</b> thì làm tới đâu tự lưu tới đó vào tài khoản của bạn, mở máy nào cũng làm tiếp được.</p>
+    <div class="row"><a class="btn sm" href="${CLAUDE_APP_URL}" target="_blank" rel="noopener">Mở Sakura IELTS trong Claude</a><button class="btn line sm" data-act="backupProg">Tải file sao lưu</button><button class="btn line sm" data-act="restoreProg">Khôi phục từ file</button></div>
+    <p class="small muted" style="margin:0">${esc(lastBackupText())}</p></section>`;
 }
 /* the translation topic to continue: the last one opened if it isn't finished, else the first unfinished one */
 function transResume(){
