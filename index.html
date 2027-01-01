@@ -6,6 +6,11 @@
 <title>Sakura IELTS</title>
 <meta name="description" content="Sakura IELTS – app tự học IELTS 4 kỹ năng: nghe chép chính tả, đọc to chữ chạy, đọc báo, viết theo công thức, 54 chủ đề từ vựng. Mức band 5.0 đến 8.0.">
 <meta name="theme-color" content="#C8202F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sakura IELTS">
 <meta property="og:title" content="Sakura IELTS – tự học IELTS 4 kỹ năng">
 <meta property="og:description" content="Nghe, Nói, Đọc, Viết và Từ vựng theo 6 mức band từ 5.0 đến 8.0.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg stroke='%23C8202F' stroke-width='3.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-16V16M-13.9-8L13.9 8M-13.9 8L13.9-8'/%3E%3Cpath d='M-4-12L0-8L4-12M-4 12L0 8L4 12'/%3E%3C/g%3E%3Ccircle r='3.2' fill='%23D4A017'/%3E%3C/svg%3E">
@@ -159,6 +164,7 @@ hr.soft{border:0;border-top:1.5px dashed var(--line);margin:4px 0}
 
 /* lists */
 .list{display:grid;gap:10px}
+.item.resume{width:100%;text-align:left;border-color:var(--accent,#C8202F)}
 .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;text-align:left;width:100%;transition:transform .12s,border-color .12s}
 .item:hover{border-color:var(--line-strong);transform:translateX(3px)}
 .item .ibox{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-ink);flex:none}
@@ -1381,7 +1387,7 @@ async function initCaps(){
   const c=await getClaude();
   if(!c){
     S.web=!IN_FRAME;
-    if(S.web){ const d=makeWebDictation(); if(d){ S.caps.dict=d; wireDictation(d); } await loadFeedStatic(); }
+    if(S.web){ const d=makeWebDictation(); if(d){ S.caps.dict=d; wireDictation(d); } keepStorage(); await loadFeedStatic(); }
     S.ready=true; render(); return;
   }
   const use=n=>Promise.resolve().then(()=>c.use(n)).catch(()=>null);
@@ -1593,6 +1599,70 @@ const titem = (num, title, sub, tags, act, attrs, done) => `<button class="titem
 function doneTag(v){ if(!v) return ''; if(typeof v==='object' && v.t) return `<span class="tag ${v.s/v.t>=.8?'ok':v.s/v.t>=.5?'warn':'bad'}">${v.s}/${v.t}</span>`; return '<span class="tag ok">Đã làm</span>'; }
 function filterSeg(act, cur, n){ return seg(act, cur, [['all','Tất cả'],['todo','Chưa làm'],['done',`Đã làm (${n})`]]); }
 
+/* ================= KEEPING PROGRESS =================
+   On the website, progress lives only in this browser's storage. Safari on iPad/iPhone deletes a site's storage
+   after 7 days without a visit (not for an app added to the Home Screen), so learners can save a backup file. */
+const isStandalone = () => { try{ return !!(navigator.standalone || matchMedia('(display-mode: standalone)').matches); }catch(e){ return false; } };
+const isAppleTouch = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+async function keepStorage(){ try{ if(navigator.storage && navigator.storage.persist) S.persisted = (await navigator.storage.persisted()) || (await navigator.storage.persist()); }catch(e){} }
+function progCount(p=S.prog){ return Object.keys((p&&p.done)||{}).length; }
+const isoDay = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function lastBackupText(){ const t=loadLS('sk_backup_at', 0); if(!t) return 'Bạn chưa sao lưu lần nào.'; const d=new Date(t), days=Math.floor((Date.now()-t)/864e5); return `Sao lưu gần nhất: ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}${days>=7?` (${days} ngày trước)`:''}.`; }
+async function backupProg(){
+  const name=`sakura-ielts-tien-do-${isoDay()}.json`;
+  const blob=new Blob([JSON.stringify({app:'sakura-ielts', v:1, savedAt:new Date().toISOString(), prog:S.prog})], {type:'application/json'});
+  let shared=false;
+  try{ const f=new File([blob], name, {type:'application/json'}); if(isAppleTouch() && navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Sakura IELTS: tiến độ học'}); shared=true; } }
+  catch(e){ if(e && e.name==='AbortError') return; }
+  if(!shared){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  saveLS('sk_backup_at', Date.now());
+  toast(shared?'Đã tạo file sao lưu. Chọn "Lưu vào Tệp" hoặc gửi cho chính bạn.':'Đã tải file sao lưu về máy.');
+  if(S.view==='home') render();
+}
+/* combine a backup with what is on this device; nothing already done is ever lost */
+function mergeProg(a, b){
+  const o=Object.assign(defaultProg(), a);
+  const num=v=>typeof v==='number'?v:0;
+  o.xp=Math.max(num(a.xp), num(b.xp));
+  if(o.level==null && b.level!=null) o.level=b.level;
+  o.done=Object.assign({}, b.done||{});
+  Object.entries(a.done||{}).forEach(([k,v])=>{ const w=o.done[k]; o.done[k]=(typeof v==='number' && typeof w==='number') ? Math.max(v,w) : (v||w); });
+  ['known','cur','ted'].forEach(k=>{ o[k]=Object.assign({}, b[k]||{}, a[k]||{}); });
+  o.pos=Object.assign({}, a.pos||{}); Object.entries(b.pos||{}).forEach(([k,v])=>{ if(typeof v==='number' && !(typeof o.pos[k]==='number' && o.pos[k]>=v)) o.pos[k]=v; });
+  const seen=new Set(); o.notebook=arr(a.notebook).concat(arr(b.notebook)).filter(x=>{ const k=String(x&&x.w||'').toLowerCase(); if(!k||seen.has(k)) return false; seen.add(k); return true; });
+  const fs=new Set(); o.myFormulas=arr(a.myFormulas).concat(arr(b.myFormulas)).filter(x=>{ const k=JSON.stringify(x); if(fs.has(k)) return false; fs.add(k); return true; });
+  if(String(b.lastDay||'')>String(a.lastDay||'')){ o.streak=b.streak; o.lastDay=b.lastDay; }
+  if(b.day && b.day===a.day) o.dayXP=Math.max(num(a.dayXP), num(b.dayXP)); else if(String(b.day||'')>String(a.day||'')){ o.day=b.day; o.dayXP=num(b.dayXP); }
+  return o;
+}
+function restoreFromText(txt){
+  let d=null; try{ d=JSON.parse(txt); }catch(e){}
+  const p=d && (d.app==='sakura-ielts' ? d.prog : (d.done ? d : null));
+  if(!p || typeof p!=='object' || typeof p.done!=='object'){ toast('File này không phải file sao lưu của Sakura IELTS.'); return false; }
+  const before=progCount(); S.prog=mergeProg(S.prog, p); saveProg();
+  closeModal(); render(true);
+  toast(`Đã khôi phục: ${progCount()} bài và câu đã làm (thêm ${Math.max(0, progCount()-before)}).`);
+  return true;
+}
+function keepCard(){
+  if(!S.web) return '';
+  const apple=isAppleTouch(), app=isStandalone();
+  const why = apple && !app
+    ? 'Tiến độ chỉ lưu trong trình duyệt của máy này. Trên iPad và iPhone, Safari tự xóa dữ liệu của trang nếu bạn không mở trang trong 7 ngày. Thêm app vào Màn hình chính để không bị xóa, và thỉnh thoảng tải file sao lưu.'
+    : 'Tiến độ chỉ lưu trong trình duyệt của máy này. Thỉnh thoảng tải file sao lưu để không mất tiến độ khi dữ liệu trình duyệt bị xóa hoặc khi đổi máy.';
+  return `<section class="card stack keepcard"><div class="row"><h2 style="margin-right:auto">Giữ tiến độ học</h2><span class="tag plain">${progCount()} bài và câu đã làm</span></div>
+    <p class="small muted" style="margin:0">${why}</p><p class="small" style="margin:0">${esc(lastBackupText())}</p>
+    <div class="row"><button class="btn sm" data-act="backupProg">${icon('check',16)} Tải file sao lưu</button><button class="btn line sm" data-act="restoreProg">Khôi phục từ file</button>${apple&&!app?'<button class="btn line sm" data-act="a2hsHelp">Thêm vào Màn hình chính</button>':''}</div></section>`;
+}
+/* the translation topic to continue: the last one opened if it isn't finished, else the first unfinished one */
+function transResume(){
+  if(!C.trans.length) return null;
+  const left=i=>{ const l=transList(i); return l.filter((x,k)=>!isDone(`T:${i}:${k}`)).length; };
+  const last=getPos('W:t');
+  if(last!=null && C.trans[last] && left(last)>0) return {i:last, again:true};
+  const i=C.trans.findIndex((T,k)=>left(k)>0); return i<0?null:{i, again:false};
+}
+
 /* ================= HOME ================= */
 function vHome(){
   const pct=Math.min(1, dayXP()/DAILY_GOAL), lvSet=S.prog.level!=null;
@@ -1604,13 +1674,15 @@ function vHome(){
   if(nextT) sug.push(['listen','headphones','Đề nghe tiếp theo',nextT.title,'lOpenTest',`data-id="${nextT.id}"`]);
   if(art) sug.push(['read','news',art.kind==='news'?'Bản tin mới nhất':'Bài đọc hôm nay',art.title,'rOpenArt',`data-id="${esc(art.id)}"`]);
   if(C.vocab[topicI]) sug.push(['vocab','cards','Chủ đề từ vựng hôm nay',C.vocab[topicI].t,'vTopic',`data-i="${topicI}"`]);
+  const tr=transResume(); if(tr){ const l=transList(tr.i), d=l.filter((x,k)=>isDone(`T:${tr.i}:${k}`)).length; sug.push(['write','pen','Dịch Việt → Anh',`${tr.again?'Làm tiếp':'Chủ đề tiếp theo'}: ${C.trans[tr.i].t} · ${d}/${l.length} câu`,'wResume',`data-i="${tr.i}"`]); }
   return `<section class="hero"><div><p class="eyebrow">${esc(dateVN())}</p><h1>Chào bạn! <span>Hôm nay mình luyện kỹ năng nào nè?</span></h1>
     <div class="goal"><div class="ring">${ringSVG(pct)}<b>${Math.round(pct*100)}%</b></div><div class="statline"><strong>${dayXP()}/${DAILY_GOAL} XP hôm nay</strong><span class="muted small">Chuỗi ${streakNow()} ngày · tổng ${S.prog.xp} XP</span>
     ${lvSet?`<span class="small"><b>Mức của bạn:</b> ${lvlText(lvl())} · ${L().cefr} <button class="back" style="display:inline-flex;padding:0 4px" data-act="pickLevel">Đổi mức</button></span>`:''}</div></div></div>${mochiBlock()}</section>
   ${!lvSet?`<section class="card stack"><h2>Bạn đang ở mức nào?</h2><p class="muted">Chọn mức band hiện tại và mục tiêu. Bài nghe, đọc, từ vựng và nhận xét của Claude sẽ theo mức này. Đổi lại lúc nào cũng được.</p>${lvPicker()}</section>`:''}
   ${S.contentReady?`<section><div class="sec-head"><h2>Gợi ý hôm nay</h2></div><div class="grid2">${sug.map(([v,ic,t,sub,act,attrs])=>`<button class="item" data-act="${act}" ${attrs}><span class="ibox">${icon(ic,22)}</span><span class="grow"><span class="t">${esc(t)}</span><span class="s">${esc(sub)}</span></span>${icon('next',18)}</button>`).join('')}</div></section>`:`<div class="card">${thinking('Đang tải bài học…')}</div>`}
   ${S.contentErr?'<div class="banner">Không tải được ngân hàng bài học. Kiểm tra mạng rồi tải lại trang nhé.</div>':''}
-  <section><div class="sec-head"><h2>Luyện 4 kỹ năng</h2></div>${tiles()}</section>`;
+  <section><div class="sec-head"><h2>Luyện 4 kỹ năng</h2></div>${tiles()}</section>
+  ${keepCard()}`;
 }
 
 /* ================= LISTENING ================= */
@@ -1974,7 +2046,9 @@ function vWrite(){
 function transList(ti){ const T=C.trans[ti]; if(!T) return []; return arr(T.s).concat(genOf('trans').filter(g=>g.data.topic===T.t).flatMap(g=>arr(g.data.items))); }
 function vTrans(){
   const U=S.ui.write;
-  if(U.topic==null) return `<div class="card stack"><h2>Chọn chủ đề (${C.trans.length})</h2><p class="small muted">Mỗi chủ đề có những câu hay dùng nhất trong đời sống và bài thi. Dịch xong bấm Kiểm tra để được sửa lỗi.</p>
+  const tr=U.topic==null?transResume():null, trD=tr?transList(tr.i).filter((x,k)=>isDone(`T:${tr.i}:${k}`)).length:0;
+  if(U.topic==null) return `<div class="card stack"><h2>Chọn chủ đề (${C.trans.length})</h2><p class="small muted">Mỗi chủ đề có những câu hay dùng nhất trong đời sống và bài thi. Dịch xong bấm Kiểm tra để được sửa lỗi. Bấm chủ đề nào cũng được, không cần làm theo thứ tự.</p>
+    ${tr?`<button class="item resume" data-act="tTopic" data-i="${tr.i}"><span class="ibox">${icon('pen',22)}</span><span class="grow"><span class="t">${tr.again?'Làm tiếp':'Chủ đề tiếp theo'}: ${esc(C.trans[tr.i].t)}</span><span class="s">${trD}/${transList(tr.i).length} câu đã làm</span></span>${icon('next',18)}</button>`:''}
     <div class="topics">${C.trans.map((T,i)=>{ const l=transList(i), d=l.filter((x,k)=>isDone(`T:${i}:${k}`)).length; return `<button class="topic" data-act="tTopic" data-i="${i}"><b>${esc(T.t)}</b><span class="small muted">${d}/${l.length} câu</span><div class="bar ok"><i style="width:${l.length?d/l.length*100:0}%"></i></div></button>`; }).join('')}</div></div>`;
   const list=transList(U.topic), n=list.length||1, i=U.ti%n, s=list[i]||['','',1], key=`T:${U.topic}:${i}`;
   return `<div class="card stack">${backBtn('Tất cả chủ đề','tBack')}<div class="row"><h2 style="margin-right:auto">${esc(C.trans[U.topic].t)}</h2><span class="tag">Câu ${i+1}/${list.length}</span>${isDone(key)?'<span class="tag ok">Đã làm</span>':''}</div>
@@ -2189,6 +2263,18 @@ const curWP = () => writePrompts().find(x=>x.id===S.ui.write.promptId);
 /* ================= ACTIONS ================= */
 const A = {
   nav: el => go(el.dataset.view),
+  backupProg: () => backupProg(),
+  restoreProg: () => {
+    openModal(`<h2>Khôi phục tiến độ</h2><p class="muted">Chọn file sao lưu <b>sakura-ielts-tien-do-….json</b> bạn đã tải trước đây. Tiến độ trong file được gộp với tiến độ hiện có, không mất bài nào đã làm.</p>
+      <input type="file" id="restoreIn" accept=".json,application/json" aria-label="Chọn file sao lưu">
+      <div class="row" style="justify-content:flex-end"><button class="btn line sm" data-act="closeModal">Đóng</button></div>`);
+    const inp=$('#restoreIn'); if(inp) inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>restoreFromText(String(r.result||'')); r.onerror=()=>toast('Không đọc được file này.'); r.readAsText(f); };
+  },
+  a2hsHelp: () => openModal(`<h2>Thêm Sakura IELTS vào Màn hình chính</h2>
+    <ol class="steps"><li>Mở trang này bằng <b>Safari</b> (hoặc Chrome) trên iPad.</li><li>Bấm nút <b>Chia sẻ</b>: ô vuông có mũi tên chỉ lên, ở góc trên bên phải.</li><li>Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li><li>Từ nay mở app bằng biểu tượng bông tuyết đỏ <b>Sakura IELTS</b> trên Màn hình chính.</li></ol>
+    <p class="small muted">App trên Màn hình chính không bị tự xóa dữ liệu sau 7 ngày. App này có bộ nhớ riêng, tách khỏi Safari: nếu đã có tiến độ trong Safari, hãy bấm <b>Tải file sao lưu</b> trước, rồi mở app và bấm <b>Khôi phục từ file</b>.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn sm" data-act="closeModal">Đã hiểu</button></div>`),
+  wResume: el => { const U=S.ui.write; U.mode='trans'; A.tTopic(el); go('write'); },
   goMode: el => { const v=el.dataset.view; if(S.ui[v]) S.ui[v].mode=el.dataset.mode; go(v); },
   toggleSound: () => { S.sound=!S.sound; saveLS('sk_sound', S.sound); updateTop(); if(S.sound) SFX.ok(); },
   mochi: () => { S.tip=(S.tip+1)%MOCHI_TIPS.length; const b=$('#bubble'); if(b){ b.textContent=MOCHI_TIPS[S.tip]; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } mochiJoy(); },
@@ -2301,7 +2387,7 @@ const A = {
 
   /* writing */
   wMode: el => { S.ui.write.mode=el.dataset.k; Timer.stop(); render(); },
-  tTopic: el => { const U=S.ui.write; U.topic=+el.dataset.i; const list=transList(U.topic), k=list.findIndex((x,j)=>!isDone(`T:${U.topic}:${j}`)); U.ti=k<0?0:k; U.tIn=''; U.tRes=null; render(true); },
+  tTopic: el => { const U=S.ui.write; U.topic=+el.dataset.i; savePos('W:t', U.topic); const list=transList(U.topic), k=list.findIndex((x,j)=>!isDone(`T:${U.topic}:${j}`)); U.ti=k<0?0:k; U.tIn=''; U.tRes=null; render(true); },
   tBack: () => { S.ui.write.topic=null; render(true); },
   tShow: () => { const U=S.ui.write, list=transList(U.topic), s=list[U.ti%list.length]; U.tRes={local:true, acc:U.tIn.trim()?diffWords(s[1],U.tIn).acc:0}; render(); },
   tCheck: () => { const U=S.ui.write, list=transList(U.topic), i=U.ti%list.length, s=list[i], key=`T:${U.topic}:${i}`; if(!U.tIn.trim()){ toast('Viết câu dịch trước nhé.'); return; }
